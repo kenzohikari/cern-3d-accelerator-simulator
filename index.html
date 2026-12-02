@@ -7,6 +7,7 @@
   <meta name="description" content="Interactive single-file WebGL2 3D Particle Accelerator &amp; CERN/FCC Complex Simulator featuring Higgs/ttbar/QGP relativistic collision physics, Antimatter Factory (AD + ELENA + Penning Trap), Site &amp; Cavern Cutaway Daylight Diorama, and 60 FPS canvas video recording." />
   <meta name="theme-color" id="meta-theme-color" content="#030712" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kenzohikari.github.io/cern-3d-accelerator-simulator/" />
   <meta property="og:title" content="3D Particle Accelerator Collision Simulator — CERN, FCC &amp; Antimatter" />
   <meta property="og:description" content="Explore the 27 km LHC &amp; 91 km FCC complex, underground cavern cutaways, AD/ELENA Antimatter Factory, and real-time 13.6–100 TeV relativistic particle collisions in WebGL2." />
   <meta name="twitter:card" content="summary_large_image" />
@@ -645,6 +646,8 @@
       position: relative;
       z-index: 1;
       border: none;
+      padding: 0;
+      min-width: 0;
       background: transparent;
       color: rgba(248, 250, 252, 0.88);
       font-weight: 600;
@@ -1354,8 +1357,40 @@
       box-shadow: 0 0 8px #38BDF8;
     }
 
-    body.aa-mobile-only #btn-ssaa {
+    body.aa-mobile-only #btn-ssaa,
+    body.aa-mobile-only #btn-kbd-help {
       display: none !important;
+    }
+
+    .mobile-close-only {
+      display: none;
+    }
+
+    .mobile-inspector-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .mobile-inspector-pill .info-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38BDF8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+    }
+
+    body.diorama-daylight .mobile-inspector-pill {
+      color: #0F172A;
+      background: rgba(255, 255, 255, 0.90);
+      border-color: rgba(15, 23, 42, 0.16);
     }
 
     /* Export Liquid Glass Modal / Popover */
@@ -1560,42 +1595,60 @@
         display: inline-flex;
       }
 
-      .brand-sub, .status-dock {
+      .mobile-close-only {
+        display: inline-flex;
+      }
+
+      .brand-pill, .brand-sub, .status-dock {
         display: none;
       }
 
       .top-bar {
+        top: max(8px, env(safe-area-inset-top));
         left: 8px;
         right: 8px;
         flex-direction: column;
         align-items: stretch;
-        gap: 6px;
-      }
-
-      .brand-pill {
-        align-self: flex-start;
-        padding: 5px 11px;
-        max-width: 100%;
-      }
-
-      .brand-title {
-        font-size: 12px;
-        max-width: none;
+        gap: 0;
       }
 
       .top-actions {
         width: 100%;
-        justify-content: space-between;
+        justify-content: flex-start;
         flex-wrap: wrap;
         gap: 4px;
-        padding: 4px;
-        border-radius: 20px;
+        padding: 0;
+        border-radius: 0;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      .top-actions .btn-pill,
+      .top-actions .segmented {
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: 0 4px 14px rgba(2, 6, 23, 0.32);
+      }
+
+      body.diorama-daylight .top-actions .segmented,
+      body.diorama-daylight .top-actions .btn-pill:not(.primary):not(.btn-rec) {
+        background: rgba(15, 23, 42, 0.80);
+        border-color: rgba(255, 255, 255, 0.22);
+        color: #F8FAFC;
+      }
+
+      body.diorama-daylight .top-actions .btn-rec {
+        background: rgba(127, 29, 29, 0.85);
+        border-color: rgba(248, 113, 113, 0.58);
       }
 
       .btn-pill {
-        min-height: 40px;
-        padding: 6px 7px;
-        font-size: 11px;
+        min-height: 30px;
+        padding: 0 7px;
+        font-size: 10.5px;
       }
 
       #btn-export span[data-i18n="btnExport"] {
@@ -1603,27 +1656,29 @@
       }
 
       #btn-export {
-        min-width: 38px;
-        padding: 6px;
+        min-width: 30px;
+        width: 30px;
+        padding: 0;
       }
 
       .btn-mini {
-        min-height: 30px;
-        padding: 4px 9px;
+        min-height: 26px;
+        padding: 0 8px;
       }
 
       .lang-toggle {
-        width: 56px;
-        height: 40px;
+        margin-left: auto;
+        width: 54px;
+        height: 30px;
       }
 
       .control-panel {
-        top: auto;
+        top: max(84px, calc(env(safe-area-inset-top) + 76px));
         left: 8px;
         right: 8px;
-        bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px));
+        bottom: max(70px, calc(env(safe-area-inset-bottom) + 62px));
         width: auto;
-        max-height: 54vh;
+        max-height: calc(100dvh - 154px);
         border-radius: 22px;
         transform: translateY(0);
       }
@@ -1633,18 +1688,36 @@
         opacity: 0;
       }
 
+      .control-panel:not(.collapsed) ~ .right-hud {
+        opacity: 0;
+        pointer-events: none;
+      }
+
       .right-hud {
-        top: max(144px, calc(env(safe-area-inset-top) + 136px));
+        top: max(84px, calc(env(safe-area-inset-top) + 76px));
         right: 8px;
         left: 8px;
         bottom: auto;
         width: auto;
+        max-height: calc(100dvh - 160px);
         overflow: visible;
         align-items: flex-end;
+        transition: opacity 0.2s ease;
+      }
+
+      body:not(.mobile-inspector-open) .mobile-inspector-pill {
+        display: inline-flex;
+      }
+
+      body:not(.mobile-inspector-open) #telemetry-card,
+      body:not(.mobile-inspector-open) #facility-card,
+      body:not(.mobile-inspector-open) #cavern-card,
+      body:not(.mobile-inspector-open) #antimatter-card {
+        display: none !important;
       }
 
       #telemetry-card {
-        width: min(252px, 100%);
+        width: min(290px, 100%);
         max-height: 190px;
         overflow-y: auto;
         touch-action: pan-y;
@@ -1661,7 +1734,7 @@
         right: 8px;
         left: 8px;
         bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px));
-        max-width: 310px;
+        max-width: 320px;
         margin-left: auto;
         z-index: 29;
       }
@@ -1675,6 +1748,20 @@
       .time-readout {
         min-width: 56px;
         font-size: 11px;
+      }
+
+      .export-backdrop {
+        padding: 12px;
+      }
+
+      .export-modal {
+        max-height: calc(100dvh - 28px);
+        border-radius: 22px;
+        padding: 14px;
+      }
+
+      .export-item {
+        padding: 9px 11px;
       }
 
       .export-row-split {
@@ -2181,30 +2268,32 @@
 
     @media (max-width: 768px) {
       .btn-pill {
-        height: 38px;
-        min-height: 38px;
-        padding: 0 8px;
-        font-size: 11px;
+        height: 30px;
+        min-height: 30px;
+        padding: 0 7px;
+        font-size: 10.5px;
       }
       .btn-mini {
-        height: 28px;
-        min-height: 28px;
-        padding: 0 9px;
+        height: 26px;
+        min-height: 26px;
+        padding: 0 8px;
         font-size: 10.5px;
       }
       .lang-toggle {
-        width: 58px;
-        height: 38px;
+        width: 54px;
+        height: 30px;
       }
       .lang-toggle button {
         font-size: 10.5px;
+        padding: 0;
       }
       #btn-rec .rec-btn-label {
         display: none;
       }
       #btn-rec {
-        min-width: 38px;
-        padding: 0 6px;
+        min-width: 30px;
+        width: 30px;
+        padding: 0;
       }
       .rec-popover {
         width: min(252px, calc(100vw - 16px));
@@ -2222,19 +2311,102 @@
         font-size: 10.5px;
       }
       .view-toggle {
-        width: 224px;
-        height: 38px;
+        flex: 1 1 100%;
+        width: 100%;
+        height: 34px;
       }
       .view-toggle button {
-        font-size: 10px;
-        padding: 0 3px;
+        font-size: 11px;
+        padding: 0 4px;
       }
       body.complex-view #facility-card,
       body.cavern-view #cavern-card,
       body.antimatter-view #antimatter-card {
-        width: min(275px, 100%);
-        max-height: 230px;
+        width: min(300px, 100%);
+        max-height: 210px;
         overflow-y: auto;
+      }
+    }
+
+    /* Mobile Desktop Site Mode (width ~980px + coarse touch + portrait) */
+    body.mobile-desktop-site .mobile-close-only {
+      display: inline-flex;
+    }
+
+    body.mobile-desktop-site .brand-sub {
+      display: none;
+    }
+
+    body.mobile-desktop-site .brand-pill {
+      max-width: 210px;
+      padding: 6px 12px;
+    }
+
+    body.mobile-desktop-site .top-actions {
+      gap: 5px;
+    }
+
+    body.mobile-desktop-site .btn-pill,
+    body.mobile-desktop-site .view-toggle,
+    body.mobile-desktop-site .lang-toggle {
+      height: 38px;
+      min-height: 38px;
+    }
+
+    body.mobile-desktop-site .btn-pill {
+      font-size: 12px;
+      padding: 0 11px;
+    }
+
+    body.mobile-desktop-site .view-toggle {
+      width: 324px;
+    }
+
+    body.mobile-desktop-site .view-toggle button {
+      font-size: 12px;
+      padding: 0 6px;
+    }
+
+    body.mobile-desktop-site .lang-toggle {
+      width: 68px;
+    }
+
+    body.mobile-desktop-site .lang-toggle button {
+      font-size: 11.5px;
+    }
+
+    body.mobile-desktop-site #btn-export {
+      width: auto;
+      min-width: auto;
+      padding: 0 11px;
+    }
+
+    body.mobile-desktop-site #btn-export span[data-i18n="btnExport"] {
+      display: inline;
+    }
+
+    body.mobile-desktop-site .control-panel {
+      bottom: auto;
+      max-height: min(68vh, calc(100vh - 160px));
+      height: auto;
+    }
+
+    body.mobile-desktop-site .right-hud {
+      width: 256px;
+      bottom: auto;
+      max-height: min(68vh, calc(100vh - 160px));
+    }
+
+    @media (max-width: 1080px) {
+      body.mobile-desktop-site .top-bar {
+        justify-content: center;
+      }
+      body.mobile-desktop-site .brand-pill {
+        display: none;
+      }
+      body.mobile-desktop-site .control-panel:not(.collapsed) ~ .right-hud {
+        opacity: 0;
+        pointer-events: none;
       }
     }
   </style>
@@ -2346,6 +2518,7 @@
       <div style="display:flex;align-items:center;gap:5px;">
         <button id="btn-kbd-help" class="btn-pill btn-mini" title="Pintasan Keyboard (?) / Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">⌨</button>
         <button id="btn-reset-cam" class="btn-pill btn-mini"><span data-i18n="btnReset">Reset</span></button>
+        <button id="btn-drawer-close" class="btn-pill btn-mini mobile-close-only" aria-label="Tutup Panel / Close">✕</button>
       </div>
     </div>
 
@@ -2693,10 +2866,18 @@
 
   <!-- Right HUD: Telemetry + Cumulative Histogram + 2D Transverse View + Complex/Antimatter Cards -->
   <section class="right-hud">
+    <button id="btn-info-mobile" type="button" class="mobile-inspector-pill glass">
+      <span class="info-dot"></span>
+      <span id="info-mobile-label" data-i18n="btnInfoPill">Inspeksi &amp; Info</span>
+    </button>
+
     <div id="facility-card" class="hud-card glass">
       <div class="card-top">
         <span class="card-title" data-i18n="cxFacTitle">Inspektor Fasilitas</span>
-        <span id="fac-type-badge" class="mode-pill-badge reco">LHC</span>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <span id="fac-type-badge" class="mode-pill-badge reco">LHC</span>
+          <button type="button" class="btn-pill btn-mini mobile-only btn-card-min" aria-label="Minimize">✕</button>
+        </div>
       </div>
       <div id="facility-body"></div>
     </div>
@@ -2704,7 +2885,10 @@
     <div id="cavern-card" class="hud-card glass">
       <div class="card-top">
         <span class="card-title" data-i18n="cvTelTitle">Inspektor Situs &amp; Cavern</span>
-        <span id="cv-site-badge" class="mode-pill-badge reco">POINT 8</span>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <span id="cv-site-badge" class="mode-pill-badge reco">POINT 8</span>
+          <button type="button" class="btn-pill btn-mini mobile-only btn-card-min" aria-label="Minimize">✕</button>
+        </div>
       </div>
       <div id="cavern-body"></div>
     </div>
@@ -2712,7 +2896,10 @@
     <div id="antimatter-card" class="hud-card glass">
       <div class="card-top">
         <span class="card-title" data-i18n="amTelTitle">Telemetri Antimatter</span>
-        <span id="am-stage-badge" class="mode-pill-badge reco">AD / ELENA</span>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <span id="am-stage-badge" class="mode-pill-badge reco">AD / ELENA</span>
+          <button type="button" class="btn-pill btn-mini mobile-only btn-card-min" aria-label="Minimize">✕</button>
+        </div>
       </div>
       <div id="antimatter-body"></div>
     </div>
@@ -2722,6 +2909,7 @@
         <div style="display:flex;align-items:center;gap:5px;">
           <span id="tel-mode-badge" class="mode-pill-badge reco">RECO</span>
           <button id="btn-multiselect" class="btn-pill btn-mini" data-i18n="btnMulti">Multi</button>
+          <button type="button" class="btn-pill btn-mini mobile-only btn-card-min" aria-label="Minimize">✕</button>
         </div>
       </div>
       <div id="telemetry-body"></div>
@@ -2834,7 +3022,7 @@
           <div class="export-item-left">
             <span class="export-icon rec">REC</span>
             <div class="export-text">
-              <strong id="exp-video-title" data-i18n="expVidStartTitle">Rekam Video Kanvas 60 FPS</strong>
+              <strong id="exp-video-title" data-i18n="expVidStartTitle">Rekam Video Kanvas</strong>
               <span id="exp-video-desc" data-i18n="expVidStartDesc">Mulai rekam animasi tumbukan (MP4/WebM) dan unduh otomatis saat berhenti.</span>
             </div>
           </div>
@@ -2990,7 +3178,8 @@
         expCsvHistDesc: 'Tabel massa kumulatif',
         expPngTitle: 'Snapshot HD Kanvas 3D',
         expPngDesc: 'Render ulang sinkron langsung ke gambar PNG resolusi penuh.',
-        expVidStartTitle: 'Rekam Video Kanvas 60 FPS',
+        expVidStartTitle: 'Rekam Video Kanvas',
+        btnInfoPill: 'Inspeksi & Info',
         expVidStartDesc: 'Mulai rekam animasi tumbukan (MP4/WebM) dan unduh otomatis saat berhenti.',
         expVidStopTitle: 'Hentikan & Unduh Video',
         expVidStopDesc: 'Rekaman sedang berjalan. Klik untuk menyimpan video ke perangkat.',
@@ -3052,7 +3241,7 @@
         cxLblSize: 'Keliling / Skala',
         cxLblEnergy: 'Energi Berkas',
         cxLblDepth: 'Kedalaman',
-        complexNote: `<strong>Kompleks CERN &amp; FCC (Fase 1):</strong> Skema 3D berlapis kedalaman menampilkan rantai injektor (Linac 4/3 → Booster/LEIR → PS → SPS → LHC 27 km), cabang riset (AD/ELENA Antimatter Factory, ISOLDE, n_TOF, AWAKE, HiRadMat), serta overlay <strong>FCC 91 km</strong> lengkap dengan poros akses, galeri klystron, &amp; beam dump.`,
+        complexNote: `<strong>Kompleks CERN &amp; FCC:</strong> Skema 3D berlapis kedalaman menampilkan rantai injektor (Linac 4/3 → Booster/LEIR → PS → SPS → LHC 27 km), cabang riset (AD/ELENA Antimatter Factory, ISOLDE, n_TOF, AWAKE, HiRadMat), serta overlay <strong>FCC 91 km</strong> lengkap dengan poros akses, galeri klystron, &amp; beam dump.`,
         amSecCycle: 'Siklus Deselerasi & Perangkap',
         amSt0Title: '1. Produksi Target Iridium',
         amSt0Sub: 'Proton 26 GeV PS → p̄',
@@ -3090,7 +3279,7 @@
         amLblReqPower: 'Daya Kontinu',
         amLblReqEnergy: 'Energi / Bulan',
         amLblAnnihYield: 'Energi 2mc²',
-        antimatterNote: `<strong>Antimatter Factory (Fase 2):</strong> Proton 26 GeV PS menumbuk target iridium menghasilkan antiproton (3.5 GeV), diperlambat di <strong>AD (182 m)</strong> &amp; <strong>ELENA (31 m)</strong> hingga 100 keV, lalu dicampur positron di <strong>Penning Trap</strong> membentuk antihidrogen (H̄). Saat terlepas ke dinding, anihilasi p̄p melepaskan energi diam ≈ 1.877 GeV menjadi bintang pion &amp; foton.`,
+        antimatterNote: `<strong>Antimatter Factory:</strong> Proton 26 GeV PS menumbuk target iridium menghasilkan antiproton (3.5 GeV), diperlambat di <strong>AD (182 m)</strong> &amp; <strong>ELENA (31 m)</strong> hingga 100 keV, lalu dicampur positron di <strong>Penning Trap</strong> membentuk antihidrogen (H̄). Saat terlepas ke dinding, anihilasi p̄p melepaskan energi diam ≈ 1.877 GeV menjadi bintang pion &amp; foton.`,
         cvSecSite: 'Pilih Situs Eksperimen (Cutaway)',
         cvSiteLhcbSub: '−100 m • Forward Wedge',
         cvSiteCmsSub: '−100 m • Solenoid 14 kt',
@@ -3114,7 +3303,7 @@
         cvCamTunnel: 'Terowongan',
         cvTelTitle: 'Inspektor Situs & Cavern',
         cvEnterDetector: 'Masuk ke Simulasi Detektor (Level 3) →',
-        cavernNote: `<strong>Site &amp; Cavern Cutaway (Fase 3):</strong> Potongan vertikal gedung permukaan (kriogenik He cair + overhead crane), poros akses 56–200 m, gua eksperimen (UX), service cavern (US) dengan dinding pelindung radiasi, serta terowongan magnet dipol superkonduktor &amp; bypass.`
+        cavernNote: `<strong>Site &amp; Cavern Cutaway:</strong> Potongan vertikal gedung permukaan (kriogenik He cair + overhead crane), poros akses 56–200 m, gua eksperimen (UX), service cavern (US) dengan dinding pelindung radiasi, serta terowongan magnet dipol superkonduktor &amp; bypass.`
       },
       en: {
         appTitle: '3D Particle Accelerator Simulator',
@@ -3202,7 +3391,8 @@
         expCsvHistDesc: 'Cumulative mass table',
         expPngTitle: 'HD 3D Canvas Snapshot',
         expPngDesc: 'Synchronously renders a fresh WebGL2 frame directly to full-res PNG.',
-        expVidStartTitle: 'Record 60 FPS Canvas Video',
+        expVidStartTitle: 'Record Canvas Video',
+        btnInfoPill: 'Inspect & Info',
         expVidStartDesc: 'Capture live collision animation (MP4/WebM) and download automatically on stop.',
         expVidStopTitle: 'Stop & Download Video',
         expVidStopDesc: 'Recording in progress. Click to finalize and save video to your device.',
@@ -3264,7 +3454,7 @@
         cxLblSize: 'Circumference / Size',
         cxLblEnergy: 'Beam Energy',
         cxLblDepth: 'Depth',
-        complexNote: `<strong>CERN &amp; FCC Complex (Phase 1):</strong> Depth-layered 3D topology of the injector chain (Linac 4/3 → Booster/LEIR → PS → SPS → 27 km LHC), branch facilities (AD/ELENA Antimatter Factory, ISOLDE, n_TOF, AWAKE, HiRadMat), and the <strong>91 km FCC</strong> overlay with access shafts, klystron galleries, &amp; beam dump.`,
+        complexNote: `<strong>CERN &amp; FCC Complex:</strong> Depth-layered 3D topology of the injector chain (Linac 4/3 → Booster/LEIR → PS → SPS → 27 km LHC), branch facilities (AD/ELENA Antimatter Factory, ISOLDE, n_TOF, AWAKE, HiRadMat), and the <strong>91 km FCC</strong> overlay with access shafts, klystron galleries, &amp; beam dump.`,
         amSecCycle: 'Deceleration & Trapping Cycle',
         amSt0Title: '1. Iridium Target Production',
         amSt0Sub: '26 GeV PS Protons → p̄',
@@ -3302,7 +3492,7 @@
         amLblReqPower: 'Continuous Power',
         amLblReqEnergy: 'Energy / Month',
         amLblAnnihYield: '2mc² Yield',
-        antimatterNote: `<strong>Antimatter Factory (Phase 2):</strong> 26 GeV PS protons strike an iridium target producing 3.5 GeV antiprotons, decelerated in <strong>AD (182 m)</strong> &amp; <strong>ELENA (31 m)</strong> down to 100 keV, then mixed with positrons inside a <strong>Penning Trap</strong> to synthesize antihydrogen (H̄). On wall release, p̄p annihilation converts 2m_p ≈ 1.877 GeV into a curved pion &amp; photon star.`,
+        antimatterNote: `<strong>Antimatter Factory:</strong> 26 GeV PS protons strike an iridium target producing 3.5 GeV antiprotons, decelerated in <strong>AD (182 m)</strong> &amp; <strong>ELENA (31 m)</strong> down to 100 keV, then mixed with positrons inside a <strong>Penning Trap</strong> to synthesize antihydrogen (H̄). On wall release, p̄p annihilation converts 2m_p ≈ 1.877 GeV into a curved pion &amp; photon star.`,
         cvSecSite: 'Select Experiment Site (Cutaway)',
         cvSiteLhcbSub: '−100 m • Forward Wedge',
         cvSiteCmsSub: '−100 m • 14 kt Solenoid',
@@ -3326,7 +3516,7 @@
         cvCamTunnel: 'Dipole Tunnel',
         cvTelTitle: 'Site & Cavern Inspector',
         cvEnterDetector: 'Enter Detector Simulation (Level 3) →',
-        cavernNote: `<strong>Site &amp; Cavern Cutaway (Phase 3):</strong> Vertical cutaway connecting surface cryogenic &amp; assembly halls, 56–200 m access shafts with overhead gantry crane, main UX detector cavern, shielded US service cavern, superconducting dipole tunnels, and bypass.`
+        cavernNote: `<strong>Site &amp; Cavern Cutaway:</strong> Vertical cutaway connecting surface cryogenic &amp; assembly halls, 56–200 m access shafts with overhead gantry crane, main UX detector cavern, shielded US service cavern, superconducting dipole tunnels, and bypass.`
       }
     };
 
@@ -3423,8 +3613,7 @@
       return sum / norm;
     }
 
-    function generateDaylightTerrainDataURL() {
-      const S = 1024;
+    function createFbmMeadowCanvas(S, { withFields = true, withJura = true } = {}) {
       const c = document.createElement('canvas');
       c.width = S; c.height = S;
       const ctx = c.getContext('2d');
@@ -3445,19 +3634,23 @@
           let g = 138 + nBase * 46 + (nDetail - 0.5) * 16;
           let b = 56 + nBase * 24 + (nDetail - 0.5) * 10;
 
-          // Warm ochre/brown plowed farmland patches
-          if (fieldPatch > 0.61 && nx > 0.14 && nx < 0.88 && ny > 0.12 && ny < 0.86) {
-            const furrow = Math.sin((nx * 140 + ny * 35) * Math.PI) * 5;
-            r = 162 + nBase * 28 + furrow;
-            g = 136 + nBase * 24 + furrow;
-            b = 88 + nBase * 18 + furrow * 0.6;
-          } else if (fieldPatch < 0.36) {
-            // Deeper woodland green patches
-            r *= 0.80; g *= 0.86; b *= 0.78;
+          if (withFields) {
+            // Warm ochre/brown plowed farmland patches
+            if (fieldPatch > 0.61 && nx > 0.14 && nx < 0.88 && ny > 0.12 && ny < 0.86) {
+              const furrow = Math.sin((nx * 140 + ny * 35) * Math.PI) * 5;
+              r = 162 + nBase * 28 + furrow;
+              g = 136 + nBase * 24 + furrow;
+              b = 88 + nBase * 18 + furrow * 0.6;
+            } else if (fieldPatch < 0.36) {
+              // Deeper woodland green patches
+              r *= 0.80; g *= 0.86; b *= 0.78;
+            }
+          } else if (fieldPatch < 0.32) {
+            r *= 0.90; g *= 0.93; b *= 0.88;
           }
 
           // Subtle NW Jura foothills tint
-          if (nx + ny < 0.62) {
+          if (withJura && nx + ny < 0.62) {
             const f = Math.min(1, (0.62 - (nx + ny)) * 2.1);
             r = r * (1 - f * 0.22) + 74 * f * 0.22;
             g = g * (1 - f * 0.15) + 122 * f * 0.15;
@@ -3472,74 +3665,154 @@
         }
       }
       ctx.putImageData(img, 0, 0);
+      return { c, ctx };
+    }
 
-      // Winding blue rivers (Nant d'Avril / Allondon-style) with sandy banks
+    function generateCavernGrassDataURL() {
+      const { c } = createFbmMeadowCanvas(512, { withFields: false, withJura: false });
+      return c.toDataURL('image/png');
+    }
+
+    // Single source of truth for 3D Complex surface disc geography (shared by terrain canvas + 3D traffic/flags/clearance)
+    const COMPLEX_DISC_R = 7.45;
+    const COMPLEX_DISC_Z = 0.55;
+    const COMPLEX_MAP_DATA = {
+      loopWaypoints: [
+        [-4.6, -2.6], [-2.1, -4.4], [1.9, -4.2], [3.6, -0.8], [4.1, 2.0],
+        [3.0, 4.8], [0.2, 4.4], [-2.6, 4.7], [-4.4, 2.2], [-5.3, -0.3]
+      ],
+      feederRoads: [
+        [[-5.3, -0.3], [-2.8, 0.35], [-0.4, 0.75], [1.9, 0.85], [4.1, 2.0]],
+        [[4.1, 2.0], [5.0, 2.25], [6.4, 2.48], [6.85, 2.55]],
+        [[-0.1, -4.25], [0.0, -5.85]],
+        [[0.2, 4.4], [0.1, 5.85]],
+        [[0.2, 0.80], [0.2, 1.75]],
+        [[-4.4, 2.2], [-5.15, 2.60]]
+      ],
+      rivers: [
+        [[-1.9, -7.0], [-2.1, -4.9], [-1.5, -3.0], [-2.4, -1.1], [-1.9, 1.2], [-2.6, 3.5], [-3.2, 7.2]],
+        [[-6.2, -2.8], [-4.1, -2.2], [-2.1, -3.1]]
+      ],
+      borderCtrl: [[2.2, -6.6], [1.75, -3.1], [2.75, 0.25], [2.35, 3.4], [4.45, 5.8]],
+      lakeNE: [[3.5, -7.2], [7.8, -7.2], [7.8, -1.6], [5.8, -2.5], [4.4, -4.6]]
+    };
+
+    function createComplexRoadCurve(y = 0) {
+      return new THREE.CatmullRomCurve3(
+        COMPLEX_MAP_DATA.loopWaypoints.map(([x, z]) => new THREE.Vector3(x, y, z)),
+        true
+      );
+    }
+
+    function createComplexBorderCurve(y = 0) {
+      return new THREE.CatmullRomCurve3(
+        COMPLEX_MAP_DATA.borderCtrl.map(([x, z]) => new THREE.Vector3(x, y, z)),
+        false
+      );
+    }
+
+    function worldXZToDiscPx([x, z], S = 1024) {
+      // Exact inverse of Three.js CylinderGeometry top cap UV (u = 0.5 + 0.5*z_local/R, v = 0.5 + 0.5*x_local/R)
+      return [
+        (0.5 + 0.5 * ((z - COMPLEX_DISC_Z) / COMPLEX_DISC_R)) * S,
+        (0.5 - 0.5 * (x / COMPLEX_DISC_R)) * S
+      ];
+    }
+
+    function pointToPolylinesDistXZ(x, z, polylines) {
+      let minD2 = Infinity;
+      for (const pts of polylines) {
+        for (let i = 0; i < pts.length - 1; i++) {
+          const [ax, az] = pts[i];
+          const [bx, bz] = pts[i + 1];
+          const dx = bx - ax, dz = bz - az;
+          const len2 = dx * dx + dz * dz || 1e-8;
+          const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / len2));
+          const px = ax + t * dx, pz = az + t * dz;
+          const d2 = (x - px) ** 2 + (z - pz) ** 2;
+          if (d2 < minD2) minD2 = d2;
+        }
+      }
+      return Math.sqrt(minD2);
+    }
+
+    function generateDaylightTerrainDataURL() {
+      const S = 1024;
+      const { c, ctx } = createFbmMeadowCanvas(S, { withFields: true, withJura: true });
+
+      // Winding blue rivers (Nant d'Avril / Allondon-style) projected directly from 3D world coords
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      const drawRiver = (pts, w) => {
+      const drawRiver = (ptsXZ, w) => {
+        const pxPts = ptsXZ.map((p) => worldXZToDiscPx(p, S));
         ctx.strokeStyle = 'rgba(186, 172, 132, 0.55)';
         ctx.lineWidth = w + 6;
         ctx.beginPath();
-        pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+        pxPts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
         ctx.stroke();
         ctx.strokeStyle = '#3B82C4';
         ctx.lineWidth = w;
         ctx.stroke();
       };
-      drawRiver([[290, 40], [340, 175], [320, 320], [375, 465], [350, 620], [395, 790], [370, 960]], 11);
-      drawRiver([[165, 290], [255, 360], [320, 320]], 7);
+      drawRiver(COMPLEX_MAP_DATA.rivers[0], 11);
+      drawRiver(COMPLEX_MAP_DATA.rivers[1], 7);
 
-      // Lake Geneva shoreline corner (NE)
+      // Lake Geneva shoreline corner (NE quadrant: +X, -Z)
+      const lakePx = COMPLEX_MAP_DATA.lakeNE.map((p) => worldXZToDiscPx(p, S));
       ctx.fillStyle = '#3B82C4';
       ctx.beginPath();
-      ctx.moveTo(790, 0); ctx.lineTo(1024, 0); ctx.lineTo(1024, 420);
-      ctx.quadraticCurveTo(875, 315, 815, 160);
-      ctx.closePath(); ctx.fill();
+      lakePx.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+      ctx.closePath();
+      ctx.fill();
 
-      // Asphalt regional road network + roundabouts
-      const drawRoad = (pts, w = 9) => {
+      // Asphalt regional road network projected identically to 3D roadCurve + feeder spurs
+      const drawRoad = (ptsXZ, w = 12, closed = false) => {
+        const pxPts = ptsXZ.map((p) => worldXZToDiscPx(p, S));
         ctx.strokeStyle = '#374151';
-        ctx.lineWidth = w + 3;
+        ctx.lineWidth = w + 4;
         ctx.beginPath();
-        pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+        pxPts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+        if (closed) ctx.closePath();
         ctx.stroke();
         ctx.strokeStyle = '#4B5563';
         ctx.lineWidth = w;
         ctx.stroke();
         ctx.save();
-        ctx.strokeStyle = 'rgba(241, 245, 249, 0.45)';
+        ctx.strokeStyle = 'rgba(241, 245, 249, 0.52)';
         ctx.lineWidth = 1.2;
-        ctx.setLineDash([8, 8]);
+        ctx.setLineDash([7, 7]);
         ctx.stroke();
         ctx.restore();
       };
-      drawRoad([[130, 745], [310, 630], [510, 560], [720, 470], [920, 370]], 9);
-      drawRoad([[205, 170], [420, 315], [610, 480], [785, 725]], 8);
-      drawRoad([[512, 75], [525, 295], [505, 560], [518, 920]], 7);
-      drawRoad([[195, 470], [460, 445], [760, 405]], 6);
+      const loopCurve = createComplexRoadCurve(0);
+      const loopSampledXZ = loopCurve.getSpacedPoints(140).map((v) => [v.x, v.z]);
+      drawRoad(loopSampledXZ, 14, true);
+      COMPLEX_MAP_DATA.feederRoads.forEach((sp, i) => drawRoad(sp, i === 0 ? 10 : 8, false));
 
       // France-Switzerland border dashed line (crisp crimson + white)
+      const borderPtsXZ = createComplexBorderCurve(0).getSpacedPoints(64).map((v) => [v.x, v.z]);
+      const borderPx = borderPtsXZ.map((p) => worldXZToDiscPx(p, S));
       ctx.save();
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 4.5;
-      ctx.setLineDash([12, 10]);
+      ctx.setLineDash([11, 9]);
       ctx.beginPath();
-      ctx.moveTo(715, 95);
-      ctx.bezierCurveTo(645, 365, 745, 535, 565, 760);
-      ctx.bezierCurveTo(495, 845, 625, 915, 800, 965);
+      borderPx.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
       ctx.stroke();
       ctx.strokeStyle = '#E11D48';
       ctx.lineWidth = 2.4;
       ctx.stroke();
       ctx.restore();
 
-      // Subtle architectural LHC surface projection guide
+      // Subtle architectural LHC surface projection guide (centered on R=6.6 ring around 0,0)
+      const [ringCx, ringCy] = worldXZToDiscPx([0, 0], S);
+      const ringRadiusPx = (6.6 / (2 * COMPLEX_DISC_R)) * S;
       ctx.save();
       ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
       ctx.lineWidth = 2.5;
       ctx.setLineDash([7, 7]);
       ctx.beginPath();
-      ctx.arc(512, 512, 318, 0, Math.PI * 2);
+      ctx.arc(ringCx, ringCy, ringRadiusPx, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
 
@@ -6201,6 +6474,11 @@
         this.selectedId = 'cms';
         this.activeRoute = 'proton_lhc';
         this.routes = {};
+        this.hotAirBalloon = null;
+        this.roadCurve = null;
+        this.roadCars = [];
+        this.windsock = null;
+        this.lhcCollars = [];
         this._projVec = new THREE.Vector3();
         this._dummy = new THREE.Object3D();
         this._col = new THREE.Color();
@@ -6366,156 +6644,387 @@
         this.studioShadowPlane.receiveShadow = true;
         this.root.add(this.studioShadowPlane);
 
-        // Stylized surface site buildings & cryogenic silos above main points (with fBm cladding + ink outlines)
+        // Distinctive CERN architectural surface complexes above each major point (with fBm cladding + ink outlines)
         const bldMat = new THREE.MeshStandardMaterial({
-          map: this.dioramaTex.cladding || null, color: 0xF1F5F9, metalness: 0.18, roughness: 0.62
+          map: this.dioramaTex.cladding || null, color: 0xF8FAFC, metalness: 0.16, roughness: 0.58
         });
         const roofMat = new THREE.MeshStandardMaterial({
           color: 0x64748B, metalness: 0.25, roughness: 0.55
         });
-        const addSiteCluster = (x, z, scale = 1.0, facilityId = null) => {
-          const grp = new THREE.Group();
-          const hall = new THREE.Mesh(new THREE.BoxGeometry(1.0 * scale, 0.38 * scale, 0.58 * scale), bldMat);
-          hall.position.set(0, 0.19 * scale, 0);
-          hall.castShadow = true; hall.receiveShadow = true;
-          addArchEdges(hall, 25, 0x1E293B, 0.34);
-          const wing = new THREE.Mesh(new THREE.BoxGeometry(0.48 * scale, 0.28 * scale, 0.78 * scale), roofMat);
-          wing.position.set(0.56 * scale, 0.14 * scale, 0.12 * scale);
-          wing.castShadow = true;
-          addArchEdges(wing, 25, 0x1E293B, 0.32);
-          const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.11 * scale, 0.11 * scale, 0.46 * scale, 10), bldMat);
-          tank.position.set(-0.62 * scale, 0.23 * scale, -0.1 * scale);
-          tank.castShadow = true;
-          if (facilityId) {
-            this.#registerPickable(hall, facilityId);
-            this.#registerPickable(wing, facilityId);
-            this.#registerPickable(tank, facilityId);
-          }
-          grp.add(hall, wing, tank);
-          grp.position.set(x, surfY, z);
-          g.add(grp);
+        const glassMat = new THREE.MeshStandardMaterial({
+          color: 0x0EA5E9, emissive: 0x0284C7, emissiveIntensity: 0.14, metalness: 0.55, roughness: 0.25
+        });
+        const regGroup = (grp, facilityId) => {
+          grp.children.forEach((m) => {
+            m.castShadow = true;
+            m.receiveShadow = true;
+            if (facilityId) this.#registerPickable(m, facilityId);
+          });
         };
 
-        addSiteCluster(0.0, -6.45, 0.96, 'cms');      // CMS surface hall
-        addSiteCluster(0.0, 6.45, 1.05, 'atlas');     // ATLAS / Meyrin
-        addSiteCluster(-5.75, 2.95, 0.90, 'alice');   // ALICE
-        addSiteCluster(5.75, 2.95, 0.90, 'lhcb');     // LHCb
-        addSiteCluster(-2.35, 6.85, 0.74, 'ad_elena');// Antimatter Factory hall
-        addSiteCluster(0.2, 2.2, 0.88, 'ccc');        // CERN Control Center
+        // CMS — Point 5: wide SX5 assembly hall + blue cryo wing + twin LHe silos + cooling unit
+        const cmsGrp = new THREE.Group();
+        cmsGrp.position.set(0.0, surfY, -6.45);
+        const cmsHall = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.42, 0.56), bldMat);
+        cmsHall.position.set(0, 0.21, 0); addArchEdges(cmsHall, 25, 0x1E293B, 0.34);
+        const cmsWing = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.30, 0.72), roofMat);
+        cmsWing.position.set(0.68, 0.15, 0.12); addArchEdges(cmsWing, 25, 0x1E293B, 0.32);
+        const cmsTrim = new THREE.Mesh(new THREE.BoxGeometry(1.20, 0.08, 0.58), glassMat);
+        cmsTrim.position.set(0, 0.35, 0);
+        [-0.78, -0.56].forEach((tx) => {
+          const silo = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.48, 10), bldMat);
+          silo.position.set(tx, 0.24, -0.06);
+          cmsGrp.add(silo);
+        });
+        cmsGrp.add(cmsHall, cmsWing, cmsTrim);
+        regGroup(cmsGrp, 'cms');
+        g.add(cmsGrp);
 
-        // Iconic CERN Wooden Globe of Science & Innovation next to ATLAS
+        // ATLAS / Meyrin — Point 1: stepped SX1 hall + blue glass administration block + 3 cooling shrouds
+        const atlasGrp = new THREE.Group();
+        atlasGrp.position.set(0.0, surfY, 6.45);
+        const atHall = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.46, 0.66), bldMat);
+        atHall.position.set(0, 0.23, 0); addArchEdges(atHall, 25, 0x1E293B, 0.34);
+        const atOffice = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.34, 0.44), glassMat);
+        atOffice.position.set(-0.74, 0.17, 0.26); addArchEdges(atOffice, 25, 0x0F172A, 0.32);
+        const atAnnex = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.32, 0.84), roofMat);
+        atAnnex.position.set(0.76, 0.16, -0.08); addArchEdges(atAnnex, 25, 0x1E293B, 0.32);
+        for (let k = -1; k <= 1; k++) {
+          const ct = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.095, 0.22, 10), roofMat);
+          ct.position.set(k * 0.24, 0.54, -0.14);
+          atlasGrp.add(ct);
+        }
+        atlasGrp.add(atHall, atOffice, atAnnex);
+        regGroup(atlasGrp, 'atlas');
+        g.add(atlasGrp);
+
+        // ALICE — Point 2: stepped shaft headhouse + red-accented L3 assembly wing
+        const aliceGrp = new THREE.Group();
+        aliceGrp.position.set(-5.75, surfY, 2.95);
+        const alMain = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.44, 0.60), bldMat);
+        alMain.position.set(0, 0.22, 0); addArchEdges(alMain, 25, 0x1E293B, 0.34);
+        const alTower = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.60, 0.46), roofMat);
+        alTower.position.set(-0.46, 0.30, 0.18); addArchEdges(alTower, 25, 0x1E293B, 0.32);
+        const alStripe = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.07, 0.62), new THREE.MeshStandardMaterial({ color: 0x06B6D4, roughness: 0.4 }));
+        alStripe.position.set(0, 0.36, 0);
+        aliceGrp.add(alMain, alTower, alStripe);
+        regGroup(aliceGrp, 'alice');
+        g.add(aliceGrp);
+
+        // LHCb — Point 8: elongated SX8 hall + cooling tower bay overlooking Geneva Airport
+        const lhcbGrp = new THREE.Group();
+        lhcbGrp.position.set(5.75, surfY, 2.95);
+        const lbHall = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.40, 0.56), bldMat);
+        lbHall.position.set(0, 0.20, 0); addArchEdges(lbHall, 25, 0x1E293B, 0.34);
+        const lbCryo = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.30, 0.52), roofMat);
+        lbCryo.position.set(-0.42, 0.15, -0.46); addArchEdges(lbCryo, 25, 0x1E293B, 0.32);
+        for (let k = 0; k < 4; k++) {
+          const fanS = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.075, 0.18, 8), roofMat);
+          fanS.position.set(-0.28 + k * 0.19, 0.47, -0.14);
+          lhcbGrp.add(fanS);
+        }
+        lhcbGrp.add(lbHall, lbCryo);
+        regGroup(lhcbGrp, 'lhcb');
+        g.add(lhcbGrp);
+
+        // Antimatter Factory (AD/ELENA) — coral-accented industrial hall
+        const adGrp = new THREE.Group();
+        adGrp.position.set(-2.35, surfY, 6.85);
+        const adHall = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.32, 0.58), bldMat);
+        adHall.position.set(0, 0.16, 0); addArchEdges(adHall, 25, 0x1E293B, 0.34);
+        const adAccent = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.06, 0.60), new THREE.MeshStandardMaterial({ color: 0xFB7185, roughness: 0.4 }));
+        adAccent.position.set(0, 0.27, 0);
+        adGrp.add(adHall, adAccent);
+        regGroup(adGrp, 'ad_elena');
+        g.add(adGrp);
+
+        // CERN Control Centre (CCC) — distinctive angled two-wing glass-and-white building
+        const cccGrp = new THREE.Group();
+        cccGrp.position.set(0.2, surfY, 2.2);
+        const cccWingA = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.30, 0.38), bldMat);
+        cccWingA.position.set(-0.12, 0.15, 0); cccWingA.rotation.y = 0.22; addArchEdges(cccWingA, 25, 0x1E293B, 0.34);
+        const cccWingB = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.26, 0.34), glassMat);
+        cccWingB.position.set(0.36, 0.13, 0.16); cccWingB.rotation.y = -0.32; addArchEdges(cccWingB, 25, 0x0F172A, 0.32);
+        cccGrp.add(cccWingA, cccWingB);
+        regGroup(cccGrp, 'ccc');
+        g.add(cccGrp);
+
+        // Iconic CERN Wooden Globe of Science & Innovation with timber meridian ribs + paved plaza
+        const globeGrp = new THREE.Group();
+        globeGrp.position.set(1.75, surfY, 6.25);
+        const globePlaza = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.56, 0.58, 0.05, 20),
+          new THREE.MeshStandardMaterial({ color: 0xCBD5E1, roughness: 0.85 })
+        );
+        globePlaza.position.y = 0.025;
         const globe = new THREE.Mesh(
-          new THREE.SphereGeometry(0.42, 18, 14),
+          new THREE.SphereGeometry(0.42, 20, 16),
           new THREE.MeshStandardMaterial({ color: 0xD97706, roughness: 0.72, metalness: 0.08 })
         );
-        globe.position.set(1.75, surfY + 0.36, 6.25);
+        globe.position.y = 0.38;
         globe.castShadow = true;
-        addArchEdges(globe, 22, 0x78350F, 0.35);
-        this.#registerPickable(globe, 'globe');
-        g.add(globe);
+        const ribMat = new THREE.MeshStandardMaterial({ color: 0x92400E, roughness: 0.8 });
+        for (let r = 0; r < 6; r++) {
+          const rib = new THREE.Mesh(new THREE.TorusGeometry(0.425, 0.014, 6, 24), ribMat);
+          rib.position.y = 0.38;
+          rib.rotation.y = (r / 6) * Math.PI;
+          globeGrp.add(rib);
+        }
+        globeGrp.add(globePlaza, globe);
+        [globePlaza, globe].forEach((m) => this.#registerPickable(m, 'globe'));
+        g.add(globeGrp);
 
-        // Geneva Airport Runway & Terminal Strip beside LHCb (like ackp9k1ao3911.jpg!)
+        // Geneva Airport Runway, Terminal, ATC Tower + Radar Dome, Swept-Wing Jets, Windsock & Connector Road
         const airportGrp = new THREE.Group();
         airportGrp.position.set(9.2, surfY - 0.12, 2.3);
         airportGrp.rotation.y = -0.35;
-        const runway = new THREE.Mesh(
-          new THREE.BoxGeometry(0.98, 0.12, 4.4),
-          new THREE.MeshStandardMaterial({ map: this.dioramaTex.asphalt || null, color: 0xE2E8F0, roughness: 0.88 })
-        );
+        const runwayMat = new THREE.MeshStandardMaterial({ map: this.dioramaTex.asphalt || null, color: 0xE2E8F0, roughness: 0.88 });
+        const runway = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.12, 4.5), runwayMat);
         runway.receiveShadow = true;
         addArchEdges(runway, 30, 0x334155, 0.32);
         const stripeMat = new THREE.MeshBasicMaterial({ color: 0xF8FAFC });
-        for (let ds = -1.7; ds <= 1.7; ds += 0.56) {
+        for (let ds = -1.75; ds <= 1.75; ds += 0.56) {
           const dash = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.02, 0.28), stripeMat);
           dash.position.set(0, 0.07, ds);
           airportGrp.add(dash);
         }
-        const term = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.36, 2.1), bldMat);
-        term.position.set(0.88, 0.22, 0.1);
-        term.castShadow = true;
+        const term = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.38, 2.2), bldMat);
+        term.position.set(0.92, 0.23, 0.05); term.castShadow = true;
         addArchEdges(term, 25, 0x1E293B, 0.35);
-        const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.65, 10), bldMat);
-        tower.position.set(0.85, 0.36, 1.45);
-        tower.castShadow = true;
-        const planeMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.4 });
-        [-0.5, 0.45].forEach((pz) => {
-          const fus = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.08, 0.44), planeMat);
-          fus.position.set(0.0, 0.12, pz);
-          const wingP = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.03, 0.12), planeMat);
-          wingP.position.set(0.0, 0.11, pz);
-          airportGrp.add(fus, wingP);
-        });
-        [runway, term, tower].forEach((m) => this.#registerPickable(m, 'airport'));
-        airportGrp.add(runway, term, tower);
-        this.daylightPropsGroup = new THREE.Group();
-        this.daylightPropsGroup.add(airportGrp);
+        const termGlass = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.14, 2.05), glassMat);
+        termGlass.position.set(0.92, 0.27, 0.05);
+        const towerShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 0.62, 10), bldMat);
+        towerShaft.position.set(0.88, 0.35, 1.50); towerShaft.castShadow = true;
+        const towerCab = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.12, 0.16, 8), glassMat);
+        towerCab.position.set(0.88, 0.72, 1.50);
+        const radarDome = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.4 }));
+        radarDome.position.set(0.88, 0.86, 1.50);
 
-        // 190 Instanced Stylized Trees across Geneva countryside (inside R=7.05 disc rim)
-        const treeGeo = new THREE.ConeGeometry(0.14, 0.38, 7);
-        treeGeo.translate(0, 0.24, 0);
-        const treeMat = new THREE.MeshStandardMaterial({ color: 0x4D7C0F, roughness: 0.85, metalness: 0.02 });
-        const trunkGeo = new THREE.CylinderGeometry(0.028, 0.036, 0.12, 5);
-        trunkGeo.translate(0, 0.06, 0);
-        const trunkMat = new THREE.MeshStandardMaterial({ color: 0x713F12, roughness: 0.9 });
-        const treeCount = 190;
-        const treeInst = new THREE.InstancedMesh(treeGeo, treeMat, treeCount);
-        const trunkInst = new THREE.InstancedMesh(trunkGeo, trunkMat, treeCount);
-        treeInst.castShadow = true;
+        // Windsock pole + animated cone
+        const sockPole = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.018, 0.48, 6), roofMat);
+        sockPole.position.set(0.75, 0.24, -1.65);
+        this.windsock = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.22, 8), new THREE.MeshStandardMaterial({ color: 0xF97316, roughness: 0.5 }));
+        this.windsock.rotation.z = -Math.PI / 2;
+        this.windsock.position.set(0.86, 0.45, -1.65);
+
+        // 2 Swept-wing jetliners with tail fins
+        const planeMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.38 });
+        const tailMat = new THREE.MeshStandardMaterial({ color: 0xDC2626, roughness: 0.45 });
+        [-0.55, 0.52].forEach((pz) => {
+          const fus = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.52, 8), planeMat);
+          fus.rotation.x = Math.PI / 2; fus.position.set(0.0, 0.12, pz);
+          const wingP = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.025, 0.12), planeMat);
+          wingP.position.set(0.0, 0.11, pz + 0.02);
+          const tailH = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.02, 0.07), planeMat);
+          tailH.position.set(0.0, 0.12, pz - 0.22);
+          const tailV = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.11, 0.09), tailMat);
+          tailV.position.set(0.0, 0.17, pz - 0.21);
+          airportGrp.add(fus, wingP, tailH, tailV);
+        });
+        [runway, term, towerShaft, towerCab].forEach((m) => this.#registerPickable(m, 'airport'));
+        airportGrp.add(runway, term, termGlass, towerShaft, towerCab, radarDome, sockPole, this.windsock);
+
+        // Connector road bridge extending off disc rim near LHCb -> Geneva Airport
+        const connRoad = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.06, 0.34), runwayMat);
+        connRoad.position.set(7.65, surfY - 0.03, 2.65);
+        connRoad.rotation.y = 0.14;
+        this.daylightPropsGroup = new THREE.Group();
+        this.daylightPropsGroup.add(airportGrp, connRoad);
+
+        // Countryside Landmarks: Compass Rose, Clay Tennis Court, Small Pond, & 3 FR/CH Border Flag Pairs
+        const compGrp = new THREE.Group();
+        compGrp.position.set(-0.65, surfY + 0.018, -0.35);
+        const compRed = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.44, 4), new THREE.MeshBasicMaterial({ color: 0xDC2626 }));
+        compRed.rotation.x = -Math.PI / 2; compRed.position.z = -0.22;
+        const compWht = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.44, 4), new THREE.MeshBasicMaterial({ color: 0xF8FAFC }));
+        compWht.rotation.x = Math.PI / 2; compWht.position.z = 0.22;
+        compGrp.add(compRed, compWht);
+        this.daylightPropsGroup.add(compGrp);
+
+        // Terracotta Clay Tennis Court (NW countryside)
+        const courtGrp = new THREE.Group();
+        courtGrp.position.set(-4.55, surfY + 0.02, -1.15);
+        courtGrp.rotation.y = 0.35;
+        const clay = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.02, 0.42), new THREE.MeshStandardMaterial({ color: 0xEA580C, roughness: 0.88 }));
+        const net = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.07, 0.42), stripeMat);
+        net.position.y = 0.04;
+        courtGrp.add(clay, net);
+        this.daylightPropsGroup.add(courtGrp);
+
+        // Small countryside pond
+        const pond = new THREE.Mesh(
+          new THREE.CircleGeometry(0.38, 16),
+          new THREE.MeshStandardMaterial({ color: 0x2563EB, roughness: 0.2, metalness: 0.35 })
+        );
+        pond.rotation.x = -Math.PI / 2;
+        pond.position.set(-4.15, surfY + 0.015, 0.65);
+        this.daylightPropsGroup.add(pond);
+
+        // Build shared polylines for exact road-following vehicles, border flags & zero-overlap placement
+        this.roadCurve = createComplexRoadCurve(surfY);
+        const loopSampledXZ = this.roadCurve.getSpacedPoints(120).map((v) => [v.x, v.z]);
+        const roadPolys = [loopSampledXZ, ...COMPLEX_MAP_DATA.feederRoads];
+        const riverPolys = COMPLEX_MAP_DATA.rivers;
+        const borderCurve = createComplexBorderCurve(surfY);
+
+        // 3 Paired France / Switzerland mini flags placed directly along the border curve (clear of road crossings)
+        const poleGeo = new THREE.CylinderGeometry(0.012, 0.012, 0.34, 5);
+        const poleMat = new THREE.MeshStandardMaterial({ color: 0x475569 });
+        const frMat = new THREE.MeshBasicMaterial({ color: 0x2563EB });
+        const chMat = new THREE.MeshBasicMaterial({ color: 0xDC2626 });
+        [0.18, 0.48, 0.84].forEach((bu) => {
+          const bp = borderCurve.getPointAt(bu);
+          const fx = bp.x, fz = bp.z;
+          const pFr = new THREE.Mesh(poleGeo, poleMat); pFr.position.set(fx - 0.11, surfY + 0.17, fz);
+          const flFr = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.09, 0.015), frMat); flFr.position.set(fx - 0.04, surfY + 0.29, fz);
+          const pCh = new THREE.Mesh(poleGeo, poleMat); pCh.position.set(fx + 0.11, surfY + 0.17, fz);
+          const flCh = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.10, 0.015), chMat); flCh.position.set(fx + 0.17, surfY + 0.29, fz);
+          this.daylightPropsGroup.add(pFr, flFr, pCh, flCh);
+        });
+
+        // Floating Hot Air Balloon above NW meadow (inspired by Max Degtyarev illustration)
+        const balGrp = new THREE.Group();
+        balGrp.position.set(-3.75, surfY + 1.55, -2.25);
+        const balEnv = new THREE.Mesh(
+          new THREE.SphereGeometry(0.36, 16, 14),
+          new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.55 })
+        );
+        balEnv.scale.set(0.92, 1.12, 0.92);
+        const balBand = new THREE.Mesh(
+          new THREE.TorusGeometry(0.325, 0.045, 8, 20),
+          new THREE.MeshStandardMaterial({ color: 0xEF4444, roughness: 0.5 })
+        );
+        balBand.rotation.x = Math.PI / 2;
+        const balThroat = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.06, 0.14, 10), new THREE.MeshStandardMaterial({ color: 0xEF4444, roughness: 0.6 }));
+        balThroat.position.y = -0.39;
+        const balBasket = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.11, 0.12), new THREE.MeshStandardMaterial({ color: 0x92400E, roughness: 0.85 }));
+        balBasket.position.y = -0.52;
+        const cordGeo = new THREE.CylinderGeometry(0.006, 0.006, 0.14, 4);
+        const cordMat = new THREE.MeshBasicMaterial({ color: 0x475569 });
+        [[-0.045, -0.045], [0.045, -0.045], [-0.045, 0.045], [0.045, 0.045]].forEach(([cx, cz]) => {
+          const cord = new THREE.Mesh(cordGeo, cordMat);
+          cord.position.set(cx, -0.44, cz);
+          balGrp.add(cord);
+        });
+        balGrp.add(balEnv, balBand, balThroat, balBasket);
+        this.hotAirBalloon = balGrp;
+        this.daylightPropsGroup.add(balGrp);
+
+        // 8 Two-Way Lane-Separated Vehicles (4 per lane, equal speed per lane => never collide & stay strictly on painted asphalt!)
+        const trafficCols = [0xDC2626, 0xF8FAFC, 0x3B82F6, 0xF59E0B, 0x10B981, 0xF8FAFC, 0x64748B, 0xEF4444];
+        this.roadCars = [];
+        trafficCols.forEach((cc, idx) => {
+          const isBus = idx === 0;
+          const vh = isBus ? 0.09 : 0.06;
+          const veh = new THREE.Mesh(
+            new THREE.BoxGeometry(isBus ? 0.095 : 0.072, vh, isBus ? 0.24 : 0.155),
+            new THREE.MeshStandardMaterial({ color: cc, roughness: 0.45 })
+          );
+          veh.castShadow = true;
+          this.daylightPropsGroup.add(veh);
+          const dir = idx < 4 ? 1 : -1;
+          const laneIdx = idx % 4;
+          const offset = (laneIdx * 0.25) + (dir < 0 ? 0.125 : 0.0);
+          this.roadCars.push({ mesh: veh, offset, speed: 0.022, dir, halfH: vh * 0.5 });
+        });
+
+        // Deterministic PRNG & zero-overlap spatial placement for Houses FIRST, then Forest Trees
         const d = new THREE.Object3D();
         const tCol = new THREE.Color();
-        const excl = [[0,-6.45],[0,6.45],[-5.75,2.95],[5.75,2.95],[0.2,2.2],[-2.35,6.85],[1.75,6.25]];
+        const excl = [[0,-6.45],[0,6.45],[-5.75,2.95],[5.75,2.95],[0.2,2.2],[-2.35,6.85],[1.75,6.25],[-4.55,-1.15],[-4.15,0.65],[-0.65,-0.35]];
         let seed = 91827;
         const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-        let tPtr = 0;
-        for (let attempt = 0; attempt < 900 && tPtr < treeCount; attempt++) {
-          const rad = Math.sqrt(rand()) * 6.85;
-          const ang = rand() * Math.PI * 2;
-          const tx = Math.cos(ang) * rad;
-          const tz = 0.55 + Math.sin(ang) * rad;
-          if (excl.some(([ex, ez]) => Math.hypot(tx - ex, tz - ez) < 1.15)) continue;
-          if (tx > 3.9 && tz < -1.8) continue; // Keep Lake Geneva water clear
-          const sc = 0.65 + rand() * 0.72;
-          d.position.set(tx, surfY, tz);
-          d.rotation.set(0, rand() * Math.PI * 2, 0);
-          d.scale.set(sc, sc * (0.85 + rand() * 0.35), sc);
-          d.updateMatrix();
-          treeInst.setMatrixAt(tPtr, d.matrix);
-          trunkInst.setMatrixAt(tPtr, d.matrix);
-          tCol.setHSL(0.24 + (rand() - 0.5) * 0.06, 0.52, 0.30 + rand() * 0.14);
-          treeInst.setColorAt(tPtr, tCol);
-          tPtr++;
-        }
-        treeInst.count = tPtr; trunkInst.count = tPtr;
-        treeInst.instanceMatrix.needsUpdate = true;
-        trunkInst.instanceMatrix.needsUpdate = true;
-        if (treeInst.instanceColor) treeInst.instanceColor.needsUpdate = true;
-        this.daylightPropsGroup.add(treeInst, trunkInst);
 
-        // 48 Instanced Red-Terracotta Roof Village Houses (Saint-Genis, Prévessin, Ferney-Voltaire, Versonnex)
+        const isClearOnMeadow = (x, z, padRoad, padRiver, padBld = 1.05, maxR = 6.75) => {
+          if (Math.hypot(x, z - COMPLEX_DISC_Z) > maxR) return false;
+          if (x > 3.25 && z < -1.25) return false; // Keep NE Lake Geneva water clear
+          if (excl.some(([ex, ez]) => Math.hypot(x - ex, z - ez) < padBld)) return false;
+          if (pointToPolylinesDistXZ(x, z, roadPolys) < padRoad) return false;
+          if (pointToPolylinesDistXZ(x, z, riverPolys) < padRiver) return false;
+          return true;
+        };
+
+        // 56 Red-Terracotta Roof Village Houses (clear of roads, rivers, buildings & neighboring houses!)
         const houseGeo = new THREE.BoxGeometry(0.24, 0.16, 0.18);
         houseGeo.translate(0, 0.08, 0);
         const roofGeo = new THREE.ConeGeometry(0.18, 0.11, 4);
         roofGeo.rotateY(Math.PI / 4);
         roofGeo.translate(0, 0.22, 0);
-        const houseInst = new THREE.InstancedMesh(houseGeo, new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.75 }), 48);
-        const roofInst = new THREE.InstancedMesh(roofGeo, new THREE.MeshStandardMaterial({ color: 0xC2410C, roughness: 0.75 }), 48);
+        const houseMax = 56;
+        const houseInst = new THREE.InstancedMesh(houseGeo, new THREE.MeshStandardMaterial({ color: 0xFEF9EE, roughness: 0.75 }), houseMax);
+        const roofInst = new THREE.InstancedMesh(roofGeo, new THREE.MeshStandardMaterial({ color: 0xC2410C, roughness: 0.75 }), houseMax);
         houseInst.castShadow = true; roofInst.castShadow = true;
-        const villageCenters = [[-3.4, 3.8], [2.1, 3.2], [4.1, -0.4], [0.5, -4.1], [-3.6, -2.8], [3.2, 4.6]];
-        for (let i = 0; i < 48; i++) {
-          const [vx, vz] = villageCenters[i % villageCenters.length];
-          const hx = vx + (rand() - 0.5) * 1.5;
-          const hz = vz + (rand() - 0.5) * 1.4;
-          const hs = 0.78 + rand() * 0.5;
+        const villageCenters = [[-3.5, 4.1], [2.1, 3.2], [3.5, -2.5], [0.2, -2.7], [-3.2, -4.9], [3.1, 5.8]];
+        const placedHouses = [];
+        for (let attempt = 0; attempt < 650 && placedHouses.length < houseMax; attempt++) {
+          const [vx, vz] = villageCenters[attempt % villageCenters.length];
+          const hx = vx + (rand() - 0.5) * 2.1;
+          const hz = vz + (rand() - 0.5) * 1.9;
+          if (!isClearOnMeadow(hx, hz, 0.34, 0.32, 1.05, 6.55)) continue;
+          if (placedHouses.some(([px, pz]) => Math.hypot(hx - px, hz - pz) < 0.35)) continue;
+          const hs = 0.78 + rand() * 0.44;
           d.position.set(hx, surfY, hz);
           d.rotation.set(0, rand() * Math.PI, 0);
           d.scale.setScalar(hs);
           d.updateMatrix();
-          houseInst.setMatrixAt(i, d.matrix);
-          roofInst.setMatrixAt(i, d.matrix);
+          const hIdx = placedHouses.length;
+          houseInst.setMatrixAt(hIdx, d.matrix);
+          roofInst.setMatrixAt(hIdx, d.matrix);
+          placedHouses.push([hx, hz]);
         }
+        houseInst.count = placedHouses.length;
+        roofInst.count = placedHouses.length;
         houseInst.instanceMatrix.needsUpdate = true;
         roofInst.instanceMatrix.needsUpdate = true;
         this.daylightPropsGroup.add(houseInst, roofInst);
+
+        // 195 Instanced Mixed Forest Trees (avoiding roads, rivers, buildings, lake & placed houses!)
+        const pineGeo = new THREE.ConeGeometry(0.14, 0.38, 7);
+        pineGeo.translate(0, 0.24, 0);
+        const broadGeo = new THREE.DodecahedronGeometry(0.15, 0);
+        broadGeo.translate(0, 0.25, 0);
+        const pineMat = new THREE.MeshStandardMaterial({ color: 0x4D7C0F, roughness: 0.85, metalness: 0.02 });
+        const broadMat = new THREE.MeshStandardMaterial({ color: 0x65A30D, roughness: 0.85, metalness: 0.02 });
+        const trunkGeo = new THREE.CylinderGeometry(0.028, 0.036, 0.13, 5);
+        trunkGeo.translate(0, 0.065, 0);
+        const trunkMat = new THREE.MeshStandardMaterial({ color: 0x713F12, roughness: 0.9 });
+        const pineMax = 120, broadMax = 75;
+        const pineInst = new THREE.InstancedMesh(pineGeo, pineMat, pineMax);
+        const broadInst = new THREE.InstancedMesh(broadGeo, broadMat, broadMax);
+        const trunkInst = new THREE.InstancedMesh(trunkGeo, trunkMat, pineMax + broadMax);
+        pineInst.castShadow = true; broadInst.castShadow = true;
+        let pPtr = 0, bPtr = 0, trPtr = 0;
+        for (let attempt = 0; attempt < 1500 && (pPtr < pineMax || bPtr < broadMax); attempt++) {
+          const rad = Math.sqrt(rand()) * 6.82;
+          const ang = rand() * Math.PI * 2;
+          const tx = Math.cos(ang) * rad;
+          const tz = COMPLEX_DISC_Z + Math.sin(ang) * rad;
+          if (!isClearOnMeadow(tx, tz, 0.25, 0.25, 1.05, 6.82)) continue;
+          if (placedHouses.some(([px, pz]) => Math.hypot(tx - px, tz - pz) < 0.28)) continue;
+          const sc = 0.65 + rand() * 0.72;
+          d.position.set(tx, surfY, tz);
+          d.rotation.set(0, rand() * Math.PI * 2, 0);
+          d.scale.set(sc, sc * (0.85 + rand() * 0.35), sc);
+          d.updateMatrix();
+          trunkInst.setMatrixAt(trPtr++, d.matrix);
+          tCol.setHSL(0.24 + (rand() - 0.5) * 0.06, 0.52, 0.30 + rand() * 0.14);
+          if (pPtr < pineMax && (bPtr >= broadMax || rand() < 0.62)) {
+            pineInst.setMatrixAt(pPtr, d.matrix);
+            pineInst.setColorAt(pPtr, tCol);
+            pPtr++;
+          } else if (bPtr < broadMax) {
+            broadInst.setMatrixAt(bPtr, d.matrix);
+            broadInst.setColorAt(bPtr, tCol);
+            bPtr++;
+          }
+        }
+        pineInst.count = pPtr; broadInst.count = bPtr; trunkInst.count = trPtr;
+        pineInst.instanceMatrix.needsUpdate = true;
+        broadInst.instanceMatrix.needsUpdate = true;
+        trunkInst.instanceMatrix.needsUpdate = true;
+        if (pineInst.instanceColor) pineInst.instanceColor.needsUpdate = true;
+        if (broadInst.instanceColor) broadInst.instanceColor.needsUpdate = true;
+        this.daylightPropsGroup.add(pineInst, broadInst, trunkInst);
         g.add(this.daylightPropsGroup);
       }
 
@@ -6542,6 +7051,11 @@
           this.lhcTunnelMesh.material.emissiveIntensity = isDay ? 0.04 : 0.32;
           this.lhcTunnelMesh.material.needsUpdate = true;
         }
+        for (const colMesh of this.lhcCollars) {
+          colMesh.material.map = isDay ? (this.dioramaTex.concrete || null) : null;
+          colMesh.material.color.setHex(isDay ? 0xCBD5E1 : 0x475569);
+          colMesh.material.needsUpdate = true;
+        }
       }
 
       #buildLHCRingAndCaverns() {
@@ -6559,7 +7073,23 @@
         ringLine.position.y = 0.08;
         g.add(ringLine);
 
-        // 4 LHC experimental caverns + vertical access shafts up to elevated surface (y = 0.76)
+        // 8 Architectural concrete sector junction collars around the 27 km LHC tunnel
+        const collarMat = new THREE.MeshStandardMaterial({
+          map: this.dioramaTex.concrete || null, color: 0xCBD5E1, roughness: 0.85, metalness: 0.08
+        });
+        const sectorGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.36, 14);
+        sectorGeo.rotateX(Math.PI / 2);
+        for (let s = 0; s < 8; s++) {
+          const a = (s / 8) * Math.PI * 2 + Math.PI / 8;
+          const col = new THREE.Mesh(sectorGeo, collarMat);
+          col.position.set(Math.cos(a) * 6.6, -2.0, Math.sin(a) * 6.6);
+          col.rotation.y = -a;
+          col.castShadow = true;
+          g.add(col);
+          this.lhcCollars.push(col);
+        }
+
+        // 4 LHC experimental caverns + vertical access shafts + concrete base junction collars up to surface (y = 0.76)
         ['cms', 'atlas', 'alice', 'lhcb'].forEach((id) => {
           const [x, y, z] = COMPLEX_FACILITIES[id].pos;
           const cav = new THREE.Mesh(
@@ -6571,6 +7101,11 @@
           addArchEdges(cav, 25, 0x78350F, 0.35);
           this.#registerPickable(cav, id);
           g.add(cav);
+          const baseCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.27, 0.24, 14), collarMat);
+          baseCollar.position.set(x, y + 0.32, z);
+          this.#registerPickable(baseCollar, id);
+          g.add(baseCollar);
+          this.lhcCollars.push(baseCollar);
           this.#addShaft(g, x, y + 0.2, 0.76, z, 0.14, 0xFBBF24, id);
           this.#addShaft(g, x + 0.32, y + 0.2, 0.76, z - 0.18, 0.075, 0x60A5FA, id);
         });
@@ -7002,6 +7537,34 @@
         this.pulseMesh.count = idx;
         this.pulseMesh.instanceMatrix.needsUpdate = true;
         if (this.pulseMesh.instanceColor) this.pulseMesh.instanceColor.needsUpdate = true;
+
+        // Daylight countryside living details: hot air balloon bobbing, windsock flutter & miniature cars
+        if (this.theme === 'daylight') {
+          if (this.hotAirBalloon) {
+            this.hotAirBalloon.position.y = 0.76 + 1.55 + Math.sin(elapsedSec * 0.9) * 0.12;
+            this.hotAirBalloon.rotation.y = elapsedSec * 0.22;
+          }
+          if (this.windsock) {
+            this.windsock.rotation.y = Math.sin(elapsedSec * 2.8) * 0.22;
+          }
+          if (this.roadCurve && this.roadCars.length) {
+            for (const vc of this.roadCars) {
+              let u = (vc.offset + elapsedSec * vc.speed * vc.dir) % 1.0;
+              if (u < 0) u += 1.0;
+              const p = this.roadCurve.getPointAt(u);
+              const t = this.roadCurve.getTangentAt(u);
+              // Two-way lane separation perpendicular to road tangent
+              const invLen = 1 / (Math.hypot(t.x, t.z) || 1);
+              const nx = -t.z * invLen, nz = t.x * invLen;
+              const laneOff = vc.dir * 0.048;
+              const px = p.x + nx * laneOff;
+              const py = p.y + vc.halfH;
+              const pz = p.z + nz * laneOff;
+              vc.mesh.position.set(px, py, pz);
+              vc.mesh.lookAt(px + t.x * vc.dir, py, pz + t.z * vc.dir);
+            }
+          }
+        }
 
         // Pulse selected node ring & project 2D labels
         for (const [id, item] of this.nodeMeshes.entries()) {
@@ -7481,6 +8044,9 @@
         this.coolingFans = [];
         this.ledStrips = [];
         this.beamPulses = null;
+        this.bypassCurve = null;
+        this.bypassRiders = [];
+        this.sxMuralTex = null;
         this._projVec = new THREE.Vector3();
         this._dummy = new THREE.Object3D();
         this._col = new THREE.Color();
@@ -7514,6 +8080,7 @@
         this.pickables = [];
         this.coolingFans = [];
         this.ledStrips = [];
+        this.bypassRiders = [];
         this.labelsContainer.innerHTML = '';
         this.labelItems = [];
 
@@ -7535,14 +8102,115 @@
         this.pickables.push(mesh);
       }
 
+      #getSxMuralTexture() {
+        if (this.sxMuralTex) return this.sxMuralTex;
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 128;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#0F172A';
+        ctx.fillRect(0, 0, 256, 128);
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(4, 4, 248, 120);
+        // Stylized detector cross-section schematic
+        ctx.fillStyle = '#1E3A8A';
+        ctx.beginPath(); ctx.arc(128, 64, 44, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#FACC15'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(128, 64, 30, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#10B981'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(128, 64, 18, 0, Math.PI * 2); ctx.stroke();
+        const cols = ['#38BDF8', '#FDE047', '#34D399', '#FB923C'];
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2 + 0.15;
+          ctx.strokeStyle = cols[i % cols.length];
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(128, 64); ctx.lineTo(128 + Math.cos(a) * 54, 64 + Math.sin(a) * 54); ctx.stroke();
+        }
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('CERN • SX DETECTOR ASSEMBLY', 14, 18);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        this.sxMuralTex = tex;
+        return tex;
+      }
+
+      #createPerforatedSlabGeo(w, d, h, holes = [], topMatIdx = 0, sideMatIdx = 1, cornerRadius = 0) {
+        const hw = w * 0.5;
+        const hd = d * 0.5;
+        const r = Math.min(cornerRadius, hw * 0.45, hd * 0.45);
+        const shape = new THREE.Shape();
+        if (r > 0.001) {
+          shape.moveTo(-hw + r, -hd);
+          shape.lineTo(hw - r, -hd);
+          shape.quadraticCurveTo(hw, -hd, hw, -hd + r);
+          shape.lineTo(hw, hd - r);
+          shape.quadraticCurveTo(hw, hd, hw - r, hd);
+          shape.lineTo(-hw + r, hd);
+          shape.quadraticCurveTo(-hw, hd, -hw, hd - r);
+          shape.lineTo(-hw, -hd + r);
+          shape.quadraticCurveTo(-hw, -hd, -hw + r, -hd);
+        } else {
+          shape.moveTo(-hw, -hd);
+          shape.lineTo(hw, -hd);
+          shape.lineTo(hw, hd);
+          shape.lineTo(-hw, hd);
+          shape.closePath();
+        }
+        for (const [hx, hz, hr] of holes) {
+          const hole = new THREE.Path();
+          hole.absarc(hx, hz, hr, 0, Math.PI * 2, true);
+          shape.holes.push(hole);
+        }
+        const geo = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false, curveSegments: 32 });
+        geo.rotateX(Math.PI / 2);
+
+        const pos = geo.attributes.position;
+        const norm = geo.attributes.normal;
+        const uv = geo.attributes.uv;
+        geo.clearGroups();
+        let grpStart = 0;
+        let grpMat = -1;
+        for (let t = 0; t < pos.count; t += 3) {
+          const ny = norm.getY(t);
+          const isCap = Math.abs(ny) > 0.5;
+          const matIdx = ny > 0.5 ? topMatIdx : sideMatIdx;
+          for (let k = 0; k < 3; k++) {
+            const idx = t + k;
+            const vx = pos.getX(idx);
+            const vy = pos.getY(idx);
+            const vz = pos.getZ(idx);
+            if (isCap) {
+              uv.setXY(idx, (vx + hw) / w, 1.0 - (vz + hd) / d);
+            } else {
+              const nx = Math.abs(norm.getX(idx));
+              const nz = Math.abs(norm.getZ(idx));
+              const u = nx > nz ? (vz + hd) / d : (vx + hw) / w;
+              const v = (vy + h) / h;
+              uv.setXY(idx, u, v);
+            }
+          }
+          if (matIdx !== grpMat) {
+            if (grpMat !== -1) geo.addGroup(grpStart, t - grpStart, grpMat);
+            grpStart = t;
+            grpMat = matIdx;
+          }
+        }
+        if (grpMat !== -1) geo.addGroup(grpStart, pos.count - grpStart, grpMat);
+        uv.needsUpdate = true;
+        return geo;
+      }
+
       #buildSurface(site, ySurf) {
         const g = this.layers.surface;
         const isDay = this.theme === 'daylight';
+        const pxX = 3.1, pxZ = 0.0, pxR = 1.17;
+        const pmX = -3.3, pmZ = -1.6, pmR = 0.54;
 
-        // Layered geological cutaway island with fBm turf + molasse/limestone strata
+        // Rounded organic geological cutaway island with local meadow turf + real open shaft holes
         const grassMat = new THREE.MeshStandardMaterial({
-          map: isDay ? (this.dioramaTex.terrainDay || null) : null,
-          color: isDay ? 0xD9F0BE : 0x16302B,
+          map: isDay ? (this.dioramaTex.cavernGrass || null) : null,
+          color: isDay ? 0xE6F4CF : 0x16302B,
           roughness: 0.9, metalness: 0.04
         });
         const strataMat = new THREE.MeshStandardMaterial({
@@ -7550,26 +8218,47 @@
           color: isDay ? 0xFFFFFF : 0x57483C,
           roughness: 0.92, metalness: 0.05
         });
-        const slab = new THREE.Mesh(
-          new THREE.BoxGeometry(15.6, 1.15, 10.2),
-          [strataMat, strataMat, grassMat, strataMat, strataMat, strataMat]
+        const slabGeo = this.#createPerforatedSlabGeo(
+          15.6, 10.2, 1.15,
+          [[pxX - 0.4, pxZ, pxR], [pmX - 0.4, pmZ, pmR]],
+          0, 1, 1.35
         );
-        slab.position.set(0.4, ySurf - 0.45, 0);
+        const slab = new THREE.Mesh(slabGeo, [grassMat, strataMat]);
+        slab.position.set(0.4, ySurf + 0.125, 0);
         slab.receiveShadow = true;
         slab.castShadow = true;
         if (isDay) addArchEdges(slab, 35, 0x3F2E21, 0.26);
         this.#registerPickable(slab, 'surface');
         g.add(slab);
 
-        // Paved asphalt service road & parking lot with crisp white parking bay lines (like t061g26do3911.jpg!)
+        // Warm ochre plowed farmland corner strip on foreground slope (Daylight detail)
+        if (isDay) {
+          const farmMat = new THREE.MeshStandardMaterial({ color: 0xA88B5A, roughness: 0.94 });
+          const farmBed = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.025, 0.86), farmMat);
+          farmBed.position.set(3.4, ySurf + 0.135, 4.42);
+          farmBed.receiveShadow = true;
+          g.add(farmBed);
+          const furrowMat = new THREE.MeshBasicMaterial({ color: 0x785D32, transparent: true, opacity: 0.45 });
+          for (let f = -3; f <= 3; f++) {
+            const fur = new THREE.Mesh(new THREE.BoxGeometry(5.3, 0.01, 0.03), furrowMat);
+            fur.position.set(3.4, ySurf + 0.15, 4.42 + f * 0.11);
+            g.add(fur);
+          }
+        }
+
+        // Paved asphalt service road & parking lot kept cleanly clear of PX shaft collar + side loop apron
         const roadMat = new THREE.MeshStandardMaterial({
           map: this.dioramaTex.asphalt || null, color: isDay ? 0xE2E8F0 : 0x475569, roughness: 0.88
         });
-        const lot = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.05, 3.3), roadMat);
-        lot.position.set(0.2, ySurf + 0.14, 2.55);
+        const lot = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.05, 2.75), roadMat);
+        lot.position.set(0.2, ySurf + 0.14, 2.86);
         lot.receiveShadow = true;
         this.#registerPickable(lot, 'surface');
-        g.add(lot);
+        const sideApron = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.045, 5.2), roadMat);
+        sideApron.position.set(-5.75, ySurf + 0.138, 0.55);
+        sideApron.receiveShadow = true;
+        this.#registerPickable(sideApron, 'surface');
+        g.add(lot, sideApron);
 
         const markMat = new THREE.MeshBasicMaterial({ color: 0xF8FAFC, transparent: true, opacity: isDay ? 0.78 : 0.45 });
         for (let b = 0; b < 6; b++) {
@@ -7578,31 +8267,61 @@
           g.add(line);
         }
 
-        // Iconic Red Shuttle Bus + 4 miniature parked cars on the surface lot
-        const bus = new THREE.Mesh(
-          new THREE.BoxGeometry(1.35, 0.42, 0.46),
-          new THREE.MeshStandardMaterial({ color: 0xDC2626, roughness: 0.45, metalness: 0.15 })
-        );
-        bus.position.set(-2.2, ySurf + 0.37, 2.95);
-        bus.castShadow = true;
-        if (isDay) addArchEdges(bus, 28, 0x7F1D1D, 0.35);
-        this.#registerPickable(bus, 'surface');
-        g.add(bus);
+        // Safety traffic bollards/cones & entrance guard rail along SX service apron
+        const coneGeo = new THREE.ConeGeometry(0.055, 0.16, 6);
+        coneGeo.translate(0, 0.08, 0);
+        const coneInst = new THREE.InstancedMesh(coneGeo, new THREE.MeshStandardMaterial({ color: 0xF97316, roughness: 0.5 }), 6);
+        for (let c = 0; c < 6; c++) {
+          this._dummy.position.set(-0.3 + c * 0.48, ySurf + 0.165, 1.62);
+          this._dummy.rotation.set(0, 0, 0);
+          this._dummy.scale.setScalar(1);
+          this._dummy.updateMatrix();
+          coneInst.setMatrixAt(c, this._dummy.matrix);
+        }
+        coneInst.instanceMatrix.needsUpdate = true;
+        g.add(coneInst);
 
+        // Iconic Red CERN Shuttle Bus with dark glass windows, roof AC & wheels
+        const wheelMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.8 });
+        const glassBandMat = new THREE.MeshStandardMaterial({ color: 0x0F172A, metalness: 0.55, roughness: 0.25 });
+        const busGrp = new THREE.Group();
+        busGrp.position.set(-2.2, ySurf + 0.17, 2.95);
+        const busBody = new THREE.Mesh(
+          new THREE.BoxGeometry(1.38, 0.36, 0.46),
+          new THREE.MeshStandardMaterial({ color: 0xDC2626, roughness: 0.42, metalness: 0.15 })
+        );
+        busBody.position.y = 0.22; busBody.castShadow = true;
+        if (isDay) addArchEdges(busBody, 28, 0x7F1D1D, 0.35);
+        const busWin = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.12, 0.48), glassBandMat);
+        busWin.position.y = 0.27;
+        const busAc = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.05, 0.28), new THREE.MeshStandardMaterial({ color: 0xF1F5F9 }));
+        busAc.position.y = 0.42;
+        [-0.44, 0.44].forEach((wx) => [-0.21, 0.21].forEach((wz) => {
+          const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.04, 10), wheelMat);
+          wh.rotation.x = Math.PI / 2;
+          wh.position.set(wx, 0.065, wz);
+          busGrp.add(wh);
+        }));
+        busGrp.add(busBody, busWin, busAc);
+        [busBody, busWin].forEach((m) => this.#registerPickable(m, 'surface'));
+        g.add(busGrp);
+
+        // 4 Detailed parked cars (chassis + cabin + dark glass)
         const carCols = [0xF8FAFC, 0x3B82F6, 0x94A3B8, 0xF59E0B];
         carCols.forEach((cc, i) => {
-          const car = new THREE.Mesh(
-            new THREE.BoxGeometry(0.42, 0.20, 0.24),
-            new THREE.MeshStandardMaterial({ color: cc, roughness: 0.45 })
-          );
-          car.position.set(1.2 + i * 0.72, ySurf + 0.26, 2.45);
-          car.rotation.y = Math.PI / 2;
-          car.castShadow = true;
-          this.#registerPickable(car, 'surface');
-          g.add(car);
+          const carGrp = new THREE.Group();
+          carGrp.position.set(1.2 + i * 0.72, ySurf + 0.17, 2.45);
+          carGrp.rotation.y = Math.PI / 2;
+          const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.11, 0.22), new THREE.MeshStandardMaterial({ color: cc, roughness: 0.42 }));
+          chassis.position.y = 0.075; chassis.castShadow = true;
+          const cabin = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.09, 0.19), glassBandMat);
+          cabin.position.set(-0.02, 0.16, 0);
+          carGrp.add(chassis, cabin);
+          this.#registerPickable(chassis, 'surface');
+          g.add(carGrp);
         });
 
-        // Main Assembly & Shaft Hall (SX) with fBm corrugated white cladding + open front revealing yellow crane
+        // Main Assembly & Shaft Hall (SX) with concrete floor, open PX collar, double-girder crane, sliding door, mural & forklift
         const hallMat = new THREE.MeshStandardMaterial({
           map: this.dioramaTex.cladding || null,
           color: isDay ? 0xF8FAFC : 0xCBD5E1, roughness: 0.55, metalness: 0.22
@@ -7611,8 +8330,37 @@
           map: this.dioramaTex.concrete || null,
           color: isDay ? 0xCBD5E1 : 0x475569, roughness: 0.65, metalness: 0.25
         });
+        const floorMat = new THREE.MeshStandardMaterial({
+          map: this.dioramaTex.concrete || null,
+          color: isDay ? 0xD8E0EA : 0x334155, roughness: 0.85, metalness: 0.08
+        });
         const hallGrp = new THREE.Group();
         hallGrp.position.set(2.4, ySurf + 0.12, -0.5);
+
+        const hallFloorGeo = this.#createPerforatedSlabGeo(
+          6.44, 4.04, 0.07,
+          [[pxX - 2.4, pxZ - (-0.5), pxR]],
+          0, 0
+        );
+        const hallFloor = new THREE.Mesh(hallFloorGeo, floorMat);
+        hallFloor.position.set(0, 0.08, 0);
+        hallFloor.receiveShadow = true;
+        this.#registerPickable(hallFloor, 'surface');
+
+        const collarShape = new THREE.Shape();
+        collarShape.absarc(0, 0, pxR + 0.20, 0, Math.PI * 2, false);
+        const collarHole = new THREE.Path();
+        collarHole.absarc(0, 0, pxR, 0, Math.PI * 2, true);
+        collarShape.holes.push(collarHole);
+        const collarGeo = new THREE.ExtrudeGeometry(collarShape, { depth: 0.06, bevelEnabled: false, curveSegments: 32 });
+        collarGeo.rotateX(Math.PI / 2);
+        const collarMat = new THREE.MeshStandardMaterial({
+          color: 0xFACC15, emissive: 0xB45309, emissiveIntensity: isDay ? 0.08 : 0.22, roughness: 0.45, metalness: 0.2
+        });
+        const pxCollar = new THREE.Mesh(collarGeo, collarMat);
+        pxCollar.position.set(pxX - 2.4, 0.14, pxZ - (-0.5));
+        pxCollar.receiveShadow = true;
+        this.#registerPickable(pxCollar, 'crane');
 
         const backWall = new THREE.Mesh(new THREE.BoxGeometry(6.6, 2.15, 0.18), hallMat);
         backWall.position.set(0, 1.08, -2.1); backWall.castShadow = true; backWall.receiveShadow = true;
@@ -7622,94 +8370,185 @@
         sideR.position.set(3.22, 1.08, 0); sideR.castShadow = true;
         const roof = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.16, 4.4), roofMat);
         roof.position.set(0, 2.2, 0); roof.castShadow = true; roof.receiveShadow = true;
-        [backWall, sideL, sideR, roof].forEach((m) => {
+        const skylight = new THREE.Mesh(
+          new THREE.BoxGeometry(5.2, 0.07, 0.85),
+          new THREE.MeshStandardMaterial({ color: isDay ? 0xBAE6FD : 0x38BDF8, emissive: 0x0284C7, emissiveIntensity: 0.18, roughness: 0.25 })
+        );
+        skylight.position.set(0, 2.31, 0);
+        // Partially open giant hangar door panel on front-right
+        const hangarDoor = new THREE.Mesh(
+          new THREE.BoxGeometry(1.45, 1.95, 0.10),
+          new THREE.MeshStandardMaterial({ color: 0xF1F5F9, metalness: 0.25, roughness: 0.5 })
+        );
+        hangarDoor.position.set(2.38, 1.05, 2.02);
+        hangarDoor.castShadow = true;
+        if (isDay) addArchEdges(hangarDoor, 25, 0x334155, 0.34);
+
+        // Detector schematic mural mounted inside back wall of SX hall
+        const mural = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.65, 1.25),
+          new THREE.MeshBasicMaterial({ map: this.#getSxMuralTexture() })
+        );
+        mural.position.set(-1.1, 1.25, -1.99);
+
+        // Miniature yellow forklift inside SX hall left of PX shaft collar
+        const forkBody = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.26, 0.52), collarMat);
+        forkBody.position.set(-1.35, 0.22, 0.85);
+        const forkMast = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.52, 0.06), roofMat);
+        forkMast.position.set(-1.35, 0.35, 0.56);
+
+        [backWall, sideL, sideR, roof, hangarDoor].forEach((m) => {
           this.#registerPickable(m, 'surface');
           if (isDay) addArchEdges(m, 25, 0x334155, 0.34);
         });
 
-        // Yellow overhead bridge crane girder inside SX hall
+        // Double-girder overhead bridge crane + central trolley carriage aligned directly over PX shaft (world Z = 0.0)
         const craneMat = new THREE.MeshStandardMaterial({ color: 0xFACC15, emissive: 0xB45309, emissiveIntensity: isDay ? 0.08 : 0.25, metalness: 0.4, roughness: 0.35 });
-        const girder = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.24, 0.34), craneMat);
-        girder.position.set(0, 1.75, 0.3); girder.castShadow = true;
-        if (isDay) addArchEdges(girder, 25, 0x713F12, 0.38);
-        this.#registerPickable(girder, 'crane');
-        hallGrp.add(backWall, sideL, sideR, roof, girder);
+        const girderF = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.22, 0.16), craneMat);
+        girderF.position.set(0, 1.78, 0.66); girderF.castShadow = true;
+        const girderB = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.22, 0.16), craneMat);
+        girderB.position.set(0, 1.78, 0.34); girderB.castShadow = true;
+        const trolley = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.24, 0.46), new THREE.MeshStandardMaterial({ color: 0xF59E0B, metalness: 0.45, roughness: 0.35 }));
+        trolley.position.set(pxX - 2.4, 1.78, 0.5);
+        [girderF, girderB, trolley].forEach((m) => {
+          if (isDay) addArchEdges(m, 25, 0x713F12, 0.36);
+          this.#registerPickable(m, 'crane');
+        });
+        hallGrp.add(hallFloor, pxCollar, backWall, sideL, sideR, roof, skylight, hangarDoor, mural, forkBody, forkMast, girderF, girderB, trolley);
         g.add(hallGrp);
 
-        // Cryogenic Liquid Helium Tank Farm (10 white vertical silos + horizontal vessel, like t061g26do3911.jpg)
+        // Cryogenic Liquid Helium Tank Farm (10 white vertical silos + horizontal vessel + pipe bridges)
         const tankMat = new THREE.MeshStandardMaterial({ color: 0xF1F5F9, metalness: 0.32, roughness: 0.32 });
+        const pipeMat = new THREE.MeshStandardMaterial({ color: 0xE2E8F0, metalness: 0.55, roughness: 0.28 });
         const tankGeo = new THREE.CylinderGeometry(0.28, 0.28, 1.95, 16);
+        const capGeo = new THREE.SphereGeometry(0.28, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.5);
         for (let i = 0; i < 10; i++) {
+          const tx = -6.1 + (i % 5) * 0.65;
+          const tz = -3.2 + Math.floor(i / 5) * 0.72;
           const t = new THREE.Mesh(tankGeo, tankMat);
-          t.position.set(-6.1 + (i % 5) * 0.65, ySurf + 1.1, -3.2 + Math.floor(i / 5) * 0.72);
-          t.castShadow = true;
+          t.position.set(tx, ySurf + 1.1, tz); t.castShadow = true;
+          const cap = new THREE.Mesh(capGeo, tankMat);
+          cap.position.set(tx, ySurf + 2.07, tz);
           this.#registerPickable(t, 'surface');
-          g.add(t);
+          g.add(t, cap);
         }
         const horizTank = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 2.3, 16), tankMat);
         horizTank.rotation.z = Math.PI / 2;
         horizTank.position.set(-5.2, ySurf + 0.65, 2.35);
         horizTank.castShadow = true;
+        const shedRoof = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.08, 1.2), roofMat);
+        shedRoof.position.set(-6.05, ySurf + 1.25, 2.35);
+        shedRoof.castShadow = true;
         this.#registerPickable(horizTank, 'surface');
-        g.add(horizTank);
+        g.add(horizTank, shedRoof);
 
-        // Cryo hall + 5 Cooling Tower units with spinning fans
+        // Cryogenic pipeline header connecting tank farm -> Cryo hall -> SX hall
+        const pipeMain = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 5.2, 10), pipeMat);
+        pipeMain.rotation.z = Math.PI / 2;
+        pipeMain.position.set(-2.9, ySurf + 1.92, -1.65);
+        const pipeCross = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 4.1, 10), pipeMat);
+        pipeCross.rotation.x = Math.PI / 2;
+        pipeCross.position.set(-5.1, ySurf + 1.48, 0.1);
+        g.add(pipeMain, pipeCross);
+
+        // Stepped Cryo compressor hall + rear Cooling Tower house with 5 spinning fans
         const cryoBld = new THREE.Mesh(new THREE.BoxGeometry(4.0, 1.45, 3.2), hallMat);
         cryoBld.position.set(-4.1, ySurf + 0.85, -0.35);
         cryoBld.castShadow = true; cryoBld.receiveShadow = true;
-        if (isDay) addArchEdges(cryoBld, 25, 0x334155, 0.34);
-        this.#registerPickable(cryoBld, 'surface');
-        g.add(cryoBld);
+        const cryoWing = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.05, 1.8), hallMat);
+        cryoWing.position.set(-1.35, ySurf + 0.65, -3.3);
+        cryoWing.castShadow = true;
+        const coolHouse = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.75, 1.35), roofMat);
+        coolHouse.position.set(2.4, ySurf + 1.50, -3.55);
+        coolHouse.castShadow = true; coolHouse.receiveShadow = true;
+        [cryoBld, cryoWing, coolHouse].forEach((m) => {
+          if (isDay) addArchEdges(m, 25, 0x334155, 0.34);
+          this.#registerPickable(m, 'surface');
+        });
+        g.add(cryoBld, cryoWing, coolHouse);
 
         const fanMat = new THREE.MeshStandardMaterial({ color: 0x38BDF8, emissive: 0x0284C7, emissiveIntensity: isDay ? 0.12 : 0.35 });
         for (let i = 0; i < 5; i++) {
-          const shroud = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.42, 0.58, 14, 1, true), roofMat);
-          shroud.position.set(0.6 + i * 0.92, ySurf + 2.58, -2.35);
+          const shroud = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.40, 0.56, 14, 1, true), roofMat);
+          shroud.position.set(0.6 + i * 0.90, ySurf + 3.15, -3.55);
           shroud.castShadow = true;
           this.#registerPickable(shroud, 'surface');
-          const fan = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.05, 0.13), fanMat);
-          fan.position.set(0.6 + i * 0.92, ySurf + 2.68, -2.35);
+          const fan = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.05, 0.12), fanMat);
+          fan.position.set(0.6 + i * 0.90, ySurf + 3.24, -3.55);
           this.#registerPickable(fan, 'surface');
           g.add(shroud, fan);
           this.coolingFans.push(fan);
         }
 
-        // Control / Visitor Annex
-        const ctrlBld = new THREE.Mesh(
-          new THREE.BoxGeometry(2.6, 1.05, 1.9),
-          new THREE.MeshStandardMaterial({ map: this.dioramaTex.cladding || null, color: isDay ? 0xE2E8F0 : 0x1E293B, metalness: 0.25, roughness: 0.5 })
-        );
-        ctrlBld.position.set(6.0, ySurf + 0.65, 2.55);
-        ctrlBld.castShadow = true;
-        if (isDay) addArchEdges(ctrlBld, 25, 0x334155, 0.35);
-        const winStrip = new THREE.Mesh(
-          new THREE.BoxGeometry(2.2, 0.28, 1.94),
-          new THREE.MeshBasicMaterial({ color: isDay ? 0x0EA5E9 : 0x38BDF8 })
-        );
-        winStrip.position.set(6.0, ySurf + 0.80, 2.55);
-        this.#registerPickable(ctrlBld, 'surface');
-        g.add(ctrlBld, winStrip);
+        // Open-Top Cutaway Control & Visitor Room revealing blue carpet + glowing monitor desks
+        const ctrlGrp = new THREE.Group();
+        ctrlGrp.position.set(6.0, ySurf + 0.16, 2.55);
+        const ctrlMat = new THREE.MeshStandardMaterial({ map: this.dioramaTex.cladding || null, color: isDay ? 0xE2E8F0 : 0x1E293B, metalness: 0.25, roughness: 0.5 });
+        const ctrlCarpet = new THREE.Mesh(new THREE.BoxGeometry(2.48, 0.06, 1.78), new THREE.MeshStandardMaterial({ color: 0x1D4ED8, roughness: 0.85 }));
+        ctrlCarpet.position.y = 0.03;
+        const cBack = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.88, 0.12), ctrlMat);
+        cBack.position.set(0, 0.44, -0.89);
+        const cLeft = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.88, 1.9), ctrlMat);
+        cLeft.position.set(-1.24, 0.44, 0);
+        const cRight = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.88, 1.9), ctrlMat);
+        cRight.position.set(1.24, 0.44, 0);
+        const cFrontLow = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.36, 0.12), ctrlMat);
+        cFrontLow.position.set(0, 0.18, 0.89);
+        const cGlass = new THREE.Mesh(new THREE.BoxGeometry(2.36, 0.36, 0.05), new THREE.MeshBasicMaterial({ color: isDay ? 0x38BDF8 : 0x0EA5E9, transparent: true, opacity: 0.42 }));
+        cGlass.position.set(0, 0.54, 0.89);
+        [ctrlCarpet, cBack, cLeft, cRight, cFrontLow].forEach((m) => {
+          m.castShadow = true; m.receiveShadow = true;
+          if (isDay) addArchEdges(m, 25, 0x334155, 0.3);
+          this.#registerPickable(m, 'surface');
+        });
+        ctrlGrp.add(ctrlCarpet, cBack, cLeft, cRight, cFrontLow, cGlass);
+        for (let d = -1; d <= 1; d++) {
+          const desk = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.18, 0.32), new THREE.MeshStandardMaterial({ color: 0x475569 }));
+          desk.position.set(d * 0.72, 0.15, -0.25);
+          const mon = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.14, 0.04), new THREE.MeshBasicMaterial({ color: 0x38BDF8 }));
+          mon.position.set(d * 0.72, 0.30, -0.35);
+          ctrlGrp.add(desk, mon);
+        }
+        g.add(ctrlGrp);
 
-        // Perimeter pine trees along surface slope (Daylight Diorama detail)
+        // Two-tier pine + broadleaf perimeter trees safely inside rounded slab border (Daylight mode)
         if (isDay) {
-          const tGeo = new THREE.ConeGeometry(0.22, 0.62, 7);
-          tGeo.translate(0, 0.36, 0);
-          const tMat = new THREE.MeshStandardMaterial({ color: 0x4D7C0F, roughness: 0.85 });
-          const treeSpots = [
-            [-6.8, 3.8], [-6.2, 4.1], [-5.4, 4.2], [-3.5, 4.3], [-1.2, 4.2], [0.4, 4.3],
-            [2.4, 4.2], [4.2, 4.2], [6.6, 4.1], [7.2, 3.4], [7.4, 1.4], [7.4, -0.6], [7.2, -3.4]
+          const trunkGeo = new THREE.CylinderGeometry(0.045, 0.06, 0.24, 6);
+          trunkGeo.translate(0, 0.12, 0);
+          const pineGeo = new THREE.ConeGeometry(0.22, 0.54, 7);
+          pineGeo.translate(0, 0.45, 0);
+          const leafGeo = new THREE.DodecahedronGeometry(0.24, 0);
+          leafGeo.translate(0, 0.42, 0);
+
+          const pineSpots = [
+            [-6.4, 3.6], [-5.8, 3.9], [-4.4, 4.1], [-2.2, 4.2], [-0.4, 4.2],
+            [6.6, 3.6], [7.2, 2.2], [7.3, 0.6], [7.2, -1.2], [6.8, -3.4], [-6.6, 0.4], [-6.5, -1.8]
           ];
-          const tInst = new THREE.InstancedMesh(tGeo, tMat, treeSpots.length);
-          tInst.castShadow = true;
-          treeSpots.forEach(([tx, tz], i) => {
-            this._dummy.position.set(tx, ySurf + 0.12, tz);
-            this._dummy.rotation.set(0, i * 1.1, 0);
-            this._dummy.scale.setScalar(0.85 + (i % 3) * 0.18);
+          const bushSpots = [[-3.2, 4.1], [0.5, 4.2], [5.8, 3.9], [7.0, -2.3], [-6.3, 2.0]];
+
+          const trunkMat = new THREE.MeshStandardMaterial({ color: 0x713F12, roughness: 0.9 });
+          const pineMat = new THREE.MeshStandardMaterial({ color: 0x4D7C0F, roughness: 0.85 });
+          const leafMat = new THREE.MeshStandardMaterial({ color: 0x65A30D, roughness: 0.85 });
+
+          const allSpots = [...pineSpots, ...bushSpots];
+          const trunkInst = new THREE.InstancedMesh(trunkGeo, trunkMat, allSpots.length);
+          const pineInst = new THREE.InstancedMesh(pineGeo, pineMat, pineSpots.length);
+          const leafInst = new THREE.InstancedMesh(leafGeo, leafMat, bushSpots.length);
+          pineInst.castShadow = true; leafInst.castShadow = true;
+
+          allSpots.forEach(([tx, tz], i) => {
+            this._dummy.position.set(tx, ySurf + 0.125, tz);
+            this._dummy.rotation.set(0, i * 1.15, 0);
+            this._dummy.scale.setScalar(0.85 + (i % 3) * 0.16);
             this._dummy.updateMatrix();
-            tInst.setMatrixAt(i, this._dummy.matrix);
+            trunkInst.setMatrixAt(i, this._dummy.matrix);
+            if (i < pineSpots.length) pineInst.setMatrixAt(i, this._dummy.matrix);
+            else leafInst.setMatrixAt(i - pineSpots.length, this._dummy.matrix);
           });
-          tInst.instanceMatrix.needsUpdate = true;
-          g.add(tInst);
+          trunkInst.instanceMatrix.needsUpdate = true;
+          pineInst.instanceMatrix.needsUpdate = true;
+          leafInst.instanceMatrix.needsUpdate = true;
+          g.add(trunkInst, pineInst, leafInst);
         }
 
         // Studio contact shadow catcher under the cutaway cavern (Daylight mode)
@@ -7727,11 +8566,13 @@
 
       #buildShaftsAndHoist(site, ySurf, yCav, cavFloor) {
         const g = this.layers.shafts;
-        const shaftH = ySurf - (yCav + 1.65);
-        const shaftMidY = (ySurf + (yCav + 1.65)) * 0.5;
+        const pxTopY = ySurf + 0.14;
+        const shaftBotY = yCav + 1.65;
+        const shaftH = pxTopY - shaftBotY;
+        const shaftMidY = (pxTopY + shaftBotY) * 0.5;
         const pxX = 3.1, pxZ = 0.0;
 
-        // Main Equipment Shaft (PX): open-front half-cylinder cutaway concrete shaft (with fBm precast concrete!)
+        // Main Equipment Shaft (PX): open-front half-cylinder cutaway concrete shaft flush with surface hole
         const isDay = this.theme === 'daylight';
         const pxMat = new THREE.MeshStandardMaterial({
           map: this.dioramaTex.concrete || null,
@@ -7752,7 +8593,7 @@
         const ringMat = new THREE.MeshBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.45 });
         const nRings = site.isWhatIf ? 6 : 4;
         for (let i = 1; i < nRings; i++) {
-          const ry = ySurf - (shaftH * i) / nRings;
+          const ry = pxTopY - (shaftH * i) / nRings;
           const r = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.025, 8, 28, Math.PI * 1.36), ringMat);
           r.rotation.x = Math.PI / 2;
           r.rotation.z = -Math.PI * 0.32;
@@ -7760,8 +8601,8 @@
           g.add(r);
         }
 
-        // Interactive Hoist Rig (cables + yellow spreader beam + detector slice payload)
-        this.hoistTopY = ySurf + 1.55;
+        // Interactive Hoist Rig suspended cleanly from SX bridge girder through the open PX shaft
+        this.hoistTopY = ySurf + 1.05;
         this.hoistBotY = cavFloor + 1.15;
         this.hoistX = pxX;
         this.hoistZ = pxZ;
@@ -7791,13 +8632,15 @@
         this.hoistPayload.add(spreader, modSlice);
         g.add(this.hoistPayload);
 
-        // Secondary Personnel & Cryo Lift Shaft (PM)
+        // Secondary Personnel & Cryo Lift Shaft (PM) connected cleanly to slab hole under Cryo hall
         const pmX = -3.3, pmZ = -1.6;
+        const pmTopY = ySurf + 0.12;
+        const pmBotY = cavFloor + 0.1;
         const pmCyl = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.55, 0.55, shaftH + 0.5, 20, 1, true, Math.PI * 0.75, Math.PI * 1.4),
+          new THREE.CylinderGeometry(0.55, 0.55, pmTopY - pmBotY, 20, 1, true, Math.PI * 0.75, Math.PI * 1.4),
           pxMat
         );
-        pmCyl.position.set(pmX, shaftMidY - 0.2, pmZ);
+        pmCyl.position.set(pmX, (pmTopY + pmBotY) * 0.5, pmZ);
         this.#registerPickable(pmCyl, 'crane');
         g.add(pmCyl);
 
@@ -7806,10 +8649,18 @@
           new THREE.MeshStandardMaterial({ color: 0xEF4444, emissive: 0xB91C1C, emissiveIntensity: 0.35 })
         );
         this.liftCabin.position.set(pmX, shaftMidY, pmZ);
-        this.liftMinY = cavFloor + 0.6;
-        this.liftMaxY = ySurf - 0.5;
+        this.liftMinY = cavFloor + 0.55;
+        this.liftMaxY = ySurf - 0.16;
         this.#registerPickable(this.liftCabin, 'crane');
         g.add(this.liftCabin);
+
+        // PX vertical steel guide rails & maintenance ladder rungs
+        const railMat = new THREE.MeshStandardMaterial({ color: 0x64748B, metalness: 0.65, roughness: 0.35 });
+        [-0.95, 0.95].forEach((rx) => {
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, shaftH, 0.06), railMat);
+          rail.position.set(pxX + rx, shaftMidY, pxZ - 0.55);
+          g.add(rail);
+        });
       }
 
       #buildUXCavernAndDetector(site, yCav, cavFloor) {
@@ -7826,13 +8677,23 @@
           color: isDay ? 0xCBD5E1 : 0x1E293B, roughness: 0.82, metalness: 0.12
         });
 
-        // Open-front UX experimental cavern shell & floor deck
+        // Open-front UX experimental cavern shell, steel grating catwalk & roof gantry crane beam
         const deck = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.24, 5.2), floorMat);
         deck.position.set(-0.2, cavFloor, 0);
         deck.receiveShadow = true;
         if (isDay) addArchEdges(deck, 30, 0x334155, 0.30);
         this.#registerPickable(deck, 'detector');
-        g.add(deck);
+        const catwalk = new THREE.Mesh(
+          new THREE.BoxGeometry(0.95, 0.05, 4.9),
+          new THREE.MeshStandardMaterial({ color: 0x38BDF8, metalness: 0.55, roughness: 0.35 })
+        );
+        catwalk.position.set(-2.35, cavFloor + 0.145, 0);
+        const railYellow = new THREE.Mesh(
+          new THREE.BoxGeometry(0.04, 0.22, 4.8),
+          new THREE.MeshStandardMaterial({ color: 0xFACC15, roughness: 0.45 })
+        );
+        railYellow.position.set(-1.90, cavFloor + 0.26, 0);
+        g.add(deck, catwalk, railYellow);
 
         const vault = new THREE.Mesh(
           new THREE.CylinderGeometry(2.55, 2.55, 5.2, 28, 1, true, -Math.PI * 0.15, Math.PI * 1.15),
@@ -7842,78 +8703,127 @@
         vault.position.set(-0.2, yCav + 0.15, 0);
         vault.receiveShadow = true;
         this.#registerPickable(vault, 'detector');
-        g.add(vault);
+        const uxCrane = new THREE.Mesh(
+          new THREE.BoxGeometry(4.4, 0.14, 0.24),
+          new THREE.MeshStandardMaterial({ color: 0xFACC15, metalness: 0.45, roughness: 0.35 })
+        );
+        uxCrane.position.set(-0.2, yCav + 2.08, 0.15);
+        g.add(vault, uxCrane);
 
-        // Site-specific 3D Miniature Detector centered at (0, yCav, 0)
+        // Site-specific Multi-Layer 3D Miniature Detector centered at (0, yCav, 0)
         const det = new THREE.Group();
         det.position.set(0, yCav, 0);
+        const beamPipe = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.055, 0.055, 4.4, 12),
+          new THREE.MeshStandardMaterial({ color: 0xE2E8F0, metalness: 0.85, roughness: 0.2 })
+        );
+        beamPipe.rotation.x = Math.PI / 2;
+        det.add(beamPipe);
 
         if (site.id === 'lhcb') {
-          // Authentic LHCb asymmetric forward spectrometer wedge (matching t061g26do3911.jpg!)
+          // Authentic LHCb stepped asymmetric forward spectrometer wedge
           const velo = new THREE.Mesh(
-            new THREE.BoxGeometry(0.55, 0.55, 0.52),
-            new THREE.MeshStandardMaterial({ color: 0xCBD5E1, metalness: 0.65, roughness: 0.3 })
+            new THREE.CylinderGeometry(0.32, 0.42, 0.62, 16),
+            new THREE.MeshStandardMaterial({ color: 0xE2E8F0, metalness: 0.72, roughness: 0.25 })
           );
-          velo.position.set(0, 0, -1.65);
-
+          velo.rotation.x = Math.PI / 2;
+          velo.position.set(0, 0, -1.72);
+          const rich1 = new THREE.Mesh(
+            new THREE.BoxGeometry(0.86, 0.82, 0.36),
+            new THREE.MeshStandardMaterial({ color: 0x0EA5E9, metalness: 0.45, roughness: 0.3 })
+          );
+          rich1.position.set(0, 0, -1.24);
           const dipole = new THREE.Mesh(
-            new THREE.BoxGeometry(1.45, 1.35, 0.85),
-            new THREE.MeshStandardMaterial({ color: 0x2563EB, emissive: 0x1D4ED8, emissiveIntensity: 0.35, metalness: 0.5, roughness: 0.3 })
+            new THREE.BoxGeometry(1.52, 1.38, 0.82),
+            new THREE.MeshStandardMaterial({ color: 0x2563EB, emissive: 0x1D4ED8, emissiveIntensity: 0.32, metalness: 0.5, roughness: 0.3 })
           );
-          dipole.position.set(0, 0, -0.78);
+          dipole.position.set(0, 0, -0.64);
+          const dipCoils = new THREE.Mesh(
+            new THREE.BoxGeometry(1.36, 1.50, 0.56),
+            new THREE.MeshStandardMaterial({ color: 0xD97706, metalness: 0.65, roughness: 0.3 })
+          );
+          dipCoils.position.set(0, 0, -0.64);
 
           const tracker = new THREE.Mesh(
-            new THREE.BoxGeometry(1.75, 1.55, 0.58),
-            new THREE.MeshStandardMaterial({ color: 0xF59E0B, emissive: 0xD97706, emissiveIntensity: 0.32, metalness: 0.45, roughness: 0.35 })
+            new THREE.BoxGeometry(1.78, 1.56, 0.48),
+            new THREE.MeshStandardMaterial({ color: 0xF59E0B, emissive: 0xD97706, emissiveIntensity: 0.28, metalness: 0.45, roughness: 0.35 })
           );
-          tracker.position.set(0, 0, 0.08);
-
-          const calo = new THREE.Mesh(
-            new THREE.BoxGeometry(2.05, 1.80, 0.62),
-            new THREE.MeshStandardMaterial({ color: 0x10B981, emissive: 0x059669, emissiveIntensity: 0.35, metalness: 0.45, roughness: 0.35 })
+          tracker.position.set(0, 0, 0.12);
+          const ecal = new THREE.Mesh(
+            new THREE.BoxGeometry(2.04, 1.76, 0.30),
+            new THREE.MeshStandardMaterial({ color: 0xFACC15, emissive: 0xCA8A04, emissiveIntensity: 0.24, metalness: 0.45, roughness: 0.35 })
           );
-          calo.position.set(0, 0, 0.85);
-
-          const muon = new THREE.Mesh(
-            new THREE.BoxGeometry(2.25, 1.95, 0.48),
-            new THREE.MeshStandardMaterial({ color: 0x38BDF8, emissive: 0x0284C7, emissiveIntensity: 0.28, metalness: 0.55, roughness: 0.3 })
+          ecal.position.set(0, 0, 0.68);
+          const hcal = new THREE.Mesh(
+            new THREE.BoxGeometry(2.14, 1.84, 0.36),
+            new THREE.MeshStandardMaterial({ color: 0x10B981, emissive: 0x059669, emissiveIntensity: 0.32, metalness: 0.45, roughness: 0.35 })
           );
-          muon.position.set(0, 0, 1.52);
+          hcal.position.set(0, 0, 1.04);
 
-          [velo, dipole, tracker, calo, muon].forEach((m) => { this.#registerPickable(m, 'detector'); det.add(m); });
+          [velo, rich1, dipole, dipCoils, tracker, ecal, hcal].forEach((m) => { this.#registerPickable(m, 'detector'); det.add(m); });
+          [1.46, 1.70, 1.92].forEach((mz, idx) => {
+            const mw = new THREE.Mesh(
+              new THREE.BoxGeometry(2.26 + idx * 0.12, 1.94 + idx * 0.08, 0.12),
+              new THREE.MeshStandardMaterial({ color: 0x38BDF8, emissive: 0x0284C7, emissiveIntensity: 0.28, metalness: 0.55, roughness: 0.3 })
+            );
+            mw.position.set(0, 0, mz);
+            this.#registerPickable(mw, 'detector');
+            det.add(mw);
+          });
         } else if (site.id === 'alice') {
-          // Giant crimson L3 octagonal solenoid magnet with glowing cyan TPC inside
+          // Giant crimson L3 octagonal solenoid magnet with open doors, inner cyan TPC & muon arm
           const l3 = new THREE.Mesh(
             new THREE.CylinderGeometry(1.42, 1.42, 2.7, 8, 1, true, Math.PI * 0.45, Math.PI * 1.55),
             new THREE.MeshStandardMaterial({ color: 0xDC2626, emissive: 0x991B1B, emissiveIntensity: 0.35, metalness: 0.5, roughness: 0.35, side: THREE.DoubleSide })
           );
           l3.rotation.x = Math.PI / 2;
           const tpc = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.85, 0.85, 2.2, 24),
-            new THREE.MeshStandardMaterial({ color: 0x06B6D4, emissive: 0x0891B2, emissiveIntensity: 0.5, transparent: true, opacity: 0.8 })
+            new THREE.CylinderGeometry(0.84, 0.84, 2.2, 24),
+            new THREE.MeshStandardMaterial({ color: 0x06B6D4, emissive: 0x0891B2, emissiveIntensity: 0.5, transparent: true, opacity: 0.82 })
           );
           tpc.rotation.x = Math.PI / 2;
-          [l3, tpc].forEach((m) => { this.#registerPickable(m, 'detector'); det.add(m); });
+          const its = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.32, 0.32, 1.45, 16),
+            new THREE.MeshStandardMaterial({ color: 0xFACC15, metalness: 0.65, roughness: 0.3 })
+          );
+          its.rotation.x = Math.PI / 2;
+          const muonArm = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.45, 0.88, 1.15, 16),
+            new THREE.MeshStandardMaterial({ color: 0x2563EB, metalness: 0.5, roughness: 0.35 })
+          );
+          muonArm.rotation.x = Math.PI / 2;
+          muonArm.position.z = -1.78;
+          [l3, tpc, its, muonArm].forEach((m) => { this.#registerPickable(m, 'detector'); det.add(m); });
         } else if (site.id === 'atlas') {
-          // 8 golden barrel toroid coils + blue endcaps + inner green calorimeter
+          // 8 golden barrel toroid coils + dual blue muon Big Wheels + green calorimeter core
           const coilMat = new THREE.MeshStandardMaterial({ color: 0xF59E0B, emissive: 0xB45309, emissiveIntensity: 0.32, metalness: 0.6, roughness: 0.3 });
           for (let k = 0; k < 8; k++) {
             const a = (k / 8) * Math.PI * 2;
-            const c = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.55, 3.2), coilMat);
-            c.position.set(Math.cos(a) * 1.25, Math.sin(a) * 1.25, 0);
+            const c = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.54, 3.15), coilMat);
+            c.position.set(Math.cos(a) * 1.24, Math.sin(a) * 1.24, 0);
             c.rotation.z = a + Math.PI / 2;
             this.#registerPickable(c, 'detector');
             det.add(c);
           }
+          [-1.68, 1.68].forEach((wz) => {
+            const bw = new THREE.Mesh(
+              new THREE.CylinderGeometry(1.42, 1.42, 0.16, 16),
+              new THREE.MeshStandardMaterial({ color: 0x0EA5E9, emissive: 0x0284C7, emissiveIntensity: 0.25, metalness: 0.55, roughness: 0.3 })
+            );
+            bw.rotation.x = Math.PI / 2;
+            bw.position.z = wz;
+            this.#registerPickable(bw, 'detector');
+            det.add(bw);
+          });
           const core = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.75, 0.75, 2.4, 24),
+            new THREE.CylinderGeometry(0.75, 0.75, 2.35, 24),
             new THREE.MeshStandardMaterial({ color: 0x10B981, emissive: 0x059669, emissiveIntensity: 0.35, metalness: 0.45, roughness: 0.35 })
           );
           core.rotation.x = Math.PI / 2;
           this.#registerPickable(core, 'detector');
           det.add(core);
         } else {
-          // CMS (crimson yoke + electric blue solenoid) or FCC PA (massive violet/cyan 100 TeV)
+          // CMS (crimson yoke + electric blue solenoid + golden tie-bars) or FCC PA (violet/cyan 100 TeV)
           const isFcc = site.id === 'fcc_pa';
           const scale = isFcc ? 1.18 : 1.0;
           const yokeCol = isFcc ? 0x9333EA : 0xDC2626;
@@ -7929,10 +8839,16 @@
             det.add(wheel);
           }
           const sol = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.82 * scale, 0.82 * scale, 2.9 * scale, 24),
+            new THREE.CylinderGeometry(0.84 * scale, 0.84 * scale, 2.95 * scale, 24),
             new THREE.MeshStandardMaterial({ color: solCol, emissive: solCol, emissiveIntensity: 0.45, metalness: 0.4, roughness: 0.3 })
           );
           sol.rotation.x = Math.PI / 2;
+          const tieMat = new THREE.MeshStandardMaterial({ color: 0xFACC15, metalness: 0.7, roughness: 0.3 });
+          [[1.12, 0.65], [-1.12, 0.65], [1.12, -0.65], [-1.12, -0.65]].forEach(([tx, ty]) => {
+            const tie = new THREE.Mesh(new THREE.BoxGeometry(0.10 * scale, 0.10 * scale, 3.0 * scale), tieMat);
+            tie.position.set(tx * scale, ty * scale, 0);
+            det.add(tie);
+          });
           this.#registerPickable(sol, 'detector');
           det.add(sol);
         }
@@ -7957,16 +8873,19 @@
       #buildServiceCavern(site, yCav, cavFloor) {
         const g = this.layers.service;
         const isDay = this.theme === 'daylight';
-        // Thick reinforced Radiation Shielding Wall separating UX & US caverns
-        const shieldWall = new THREE.Mesh(
-          new THREE.BoxGeometry(0.42, 3.1, 4.8),
-          new THREE.MeshStandardMaterial({ map: this.dioramaTex.concrete || null, color: isDay ? 0xE2E8F0 : 0x94A3B8, roughness: 0.9, metalness: 0.06 })
-        );
+        // Thick reinforced Radiation Shielding Wall + foreground maze chicane separating UX & US caverns
+        const wallMat = new THREE.MeshStandardMaterial({ map: this.dioramaTex.concrete || null, color: isDay ? 0xE2E8F0 : 0x94A3B8, roughness: 0.9, metalness: 0.06 });
+        const shieldWall = new THREE.Mesh(new THREE.BoxGeometry(0.42, 3.1, 4.8), wallMat);
         shieldWall.position.set(2.35, yCav, 0);
         shieldWall.castShadow = true; shieldWall.receiveShadow = true;
-        if (isDay) addArchEdges(shieldWall, 28, 0x334155, 0.34);
-        this.#registerPickable(shieldWall, 'service');
-        g.add(shieldWall);
+        const chicane = new THREE.Mesh(new THREE.BoxGeometry(1.15, 2.2, 0.32), wallMat);
+        chicane.position.set(2.95, yCav - 0.35, 1.85);
+        chicane.castShadow = true;
+        [shieldWall, chicane].forEach((m) => {
+          if (isDay) addArchEdges(m, 28, 0x334155, 0.34);
+          this.#registerPickable(m, 'service');
+        });
+        g.add(shieldWall, chicane);
 
         // US Service Cavern Floor & Open Vault
         const usFloor = new THREE.Mesh(
@@ -7987,30 +8906,53 @@
         this.#registerPickable(usVault, 'service');
         g.add(usVault);
 
-        // 1.9 K Superfluid Helium Cryogenic Cold-Box
+        // 1.9 K Superfluid Helium Cryogenic Cold-Box with yellow flange + vertical riser pipes
         const coldBox = new THREE.Mesh(
           new THREE.CylinderGeometry(0.58, 0.58, 2.3, 18),
           new THREE.MeshStandardMaterial({ color: 0x38BDF8, emissive: 0x0284C7, emissiveIntensity: 0.3, metalness: 0.65, roughness: 0.25 })
         );
         coldBox.rotation.x = Math.PI / 2;
         coldBox.position.set(4.1, cavFloor + 0.85, -0.5);
+        const flange = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.66, 0.66, 0.16, 18),
+          new THREE.MeshStandardMaterial({ color: 0xFACC15, metalness: 0.45, roughness: 0.35 })
+        );
+        flange.rotation.x = Math.PI / 2;
+        flange.position.set(4.1, cavFloor + 0.85, 0.68);
+        const riserMat = new THREE.MeshStandardMaterial({ color: 0xE2E8F0, metalness: 0.65, roughness: 0.25 });
+        const pipeV = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.95, 10), riserMat);
+        pipeV.position.set(4.1, cavFloor + 2.05, -1.2);
+        const pipeBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 3.2, 10), riserMat);
+        pipeBridge.rotation.z = Math.PI / 2;
+        pipeBridge.position.set(2.55, cavFloor + 2.88, -1.2);
         this.#registerPickable(coldBox, 'service');
-        g.add(coldBox);
+        g.add(coldBox, flange, pipeV, pipeBridge);
 
-        // 3-Story Trigger / DAQ Computing Racks with blinking LED strips
+        // 3-Story Trigger / DAQ Computing Racks + steel mezzanine decks & staircase
         const rackMat = new THREE.MeshStandardMaterial({ color: 0x0F172A, metalness: 0.5, roughness: 0.4 });
+        const deckMat = new THREE.MeshStandardMaterial({ color: 0x64748B, metalness: 0.6, roughness: 0.35 });
         for (let fl = 0; fl < 3; fl++) {
+          const flY = cavFloor + 0.55 + fl * 0.85;
           const rack = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.72, 3.2), rackMat);
-          rack.position.set(5.95, cavFloor + 0.55 + fl * 0.85, 0);
+          rack.position.set(5.95, flY, 0);
           this.#registerPickable(rack, 'service');
           const led = new THREE.Mesh(
             new THREE.BoxGeometry(0.05, 0.10, 2.8),
             new THREE.MeshBasicMaterial({ color: fl === 1 ? 0x34D399 : 0x38BDF8 })
           );
-          led.position.set(5.38, cavFloor + 0.62 + fl * 0.85, 0);
+          led.position.set(5.38, flY + 0.07, 0);
           g.add(rack, led);
           this.ledStrips.push(led);
+          if (fl > 0) {
+            const cat = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.06, 3.3), deckMat);
+            cat.position.set(5.05, flY - 0.38, 0);
+            g.add(cat);
+          }
         }
+        const stair = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.85, 0.65), deckMat);
+        stair.position.set(4.92, cavFloor + 1.0, 1.88);
+        stair.rotation.x = 0.55;
+        g.add(stair);
       }
 
       #buildTunnelsAndBeams(site, yCav, cavFloor) {
@@ -8028,8 +8970,9 @@
           emissiveIntensity: 0.38, metalness: 0.55, roughness: 0.3
         });
         const jackMat = new THREE.MeshStandardMaterial({ color: 0xFACC15, metalness: 0.4, roughness: 0.4 });
+        const bellowsMat = new THREE.MeshStandardMaterial({ color: 0xCBD5E1, metalness: 0.7, roughness: 0.3 });
 
-        // Twin cutaway concrete machine tunnels extending along -Z and +Z with blue superconducting dipole cryostats!
+        // Twin cutaway concrete machine tunnels extending along -Z and +Z with bulkheads, grating & dipole cryostats!
         [-1, 1].forEach((dir) => {
           const zMid = dir * 5.6;
           const tun = new THREE.Mesh(
@@ -8038,10 +8981,22 @@
           );
           tun.rotation.x = Math.PI / 2;
           tun.position.set(0, yCav, zMid);
+          const portal = new THREE.Mesh(
+            new THREE.CylinderGeometry(1.18, 1.18, 0.42, 20, 1, false),
+            tunMat
+          );
+          portal.rotation.x = Math.PI / 2;
+          portal.position.set(0, yCav, dir * 2.68);
+          const grating = new THREE.Mesh(
+            new THREE.BoxGeometry(0.45, 0.06, 6.0),
+            new THREE.MeshStandardMaterial({ color: 0x64748B, metalness: 0.5, roughness: 0.4 })
+          );
+          grating.position.set(-0.42, yCav - 0.56, zMid);
           this.#registerPickable(tun, 'tunnel');
-          g.add(tun);
+          this.#registerPickable(portal, 'tunnel');
+          g.add(tun, portal, grating);
 
-          // 2 Blue 15 m Dipole Cryostats per tunnel segment
+          // 2 Blue 15 m Dipole Cryostats + bellows interconnect + yellow jacks per tunnel segment
           [3.6, 6.6].forEach((zd) => {
             const dip = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 2.55, 16), dipMat);
             dip.rotation.x = Math.PI / 2;
@@ -8052,10 +9007,14 @@
             this.#registerPickable(jack, 'tunnel');
             g.add(dip, jack);
           });
+          const bellows = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.48, 12), bellowsMat);
+          bellows.rotation.x = Math.PI / 2;
+          bellows.position.set(0, yCav, dir * 5.1);
+          g.add(bellows);
         });
 
-        // Curved Personnel & Utility Bypass Tunnel arcing around the left of UX cavern (like t061g26do3911.jpg)
-        const bypassCurve = new THREE.CatmullRomCurve3([
+        // Curved Personnel & Utility Bypass Tunnel + miniature safety-vest technician cyclists!
+        this.bypassCurve = new THREE.CatmullRomCurve3([
           new THREE.Vector3(-0.75, cavFloor + 0.45, -4.4),
           new THREE.Vector3(-3.35, cavFloor + 0.45, -2.8),
           new THREE.Vector3(-3.65, cavFloor + 0.45,  0.0),
@@ -8063,11 +9022,25 @@
           new THREE.Vector3(-0.75, cavFloor + 0.45,  4.4)
         ]);
         const bypassMesh = new THREE.Mesh(
-          new THREE.TubeGeometry(bypassCurve, 44, 0.34, 10, false),
-          new THREE.MeshStandardMaterial({ color: 0x94A3B8, emissive: 0x334155, emissiveIntensity: 0.2, roughness: 0.7, transparent: true, opacity: 0.82 })
+          new THREE.TubeGeometry(this.bypassCurve, 44, 0.34, 10, false),
+          new THREE.MeshStandardMaterial({ color: 0x94A3B8, emissive: 0x334155, emissiveIntensity: 0.2, roughness: 0.7, transparent: true, opacity: isDay ? 0.34 : 0.68, depthWrite: false })
         );
         this.#registerPickable(bypassMesh, 'bypass');
         g.add(bypassMesh);
+
+        // 2 Tiny technician figures on CERN maintenance bikes gliding through bypass corridor
+        this.bypassRiders = [];
+        [0.18, 0.68].forEach((offsetU, rIdx) => {
+          const rider = new THREE.Group();
+          const frame = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.34), new THREE.MeshStandardMaterial({ color: 0xFFFFFF }));
+          const vest = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.16, 0.12), new THREE.MeshStandardMaterial({ color: rIdx === 0 ? 0xF97316 : 0xFACC15 }));
+          vest.position.set(0, 0.17, 0);
+          const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), new THREE.MeshStandardMaterial({ color: 0x38BDF8 }));
+          helmet.position.set(0, 0.30, 0.02);
+          rider.add(frame, vest, helmet);
+          g.add(rider);
+          this.bypassRiders.push({ group: rider, offset: offsetU, dir: rIdx === 0 ? 1 : -1 });
+        });
 
         // Counter-rotating beam pulses racing through the blue dipoles into the cavern detector
         const pGeo = new THREE.SphereGeometry(0.11, 10, 10);
@@ -8135,8 +9108,9 @@
         if (!this.hoistPayload) return;
         const y = this.hoistTopY + (this.hoistBotY - this.hoistTopY) * this.craneProgress;
         this.hoistPayload.position.set(this.hoistX, y, this.hoistZ);
-        const cableLen = Math.max(0.15, (this.hoistTopY + 0.25) - (y + 0.52));
-        const cableMid = (this.hoistTopY + 0.25 + y + 0.52) * 0.5;
+        const cableTop = this.hoistTopY + 0.68;
+        const cableLen = Math.max(0.12, cableTop - (y + 0.52));
+        const cableMid = (cableTop + y + 0.52) * 0.5;
         this.hoistCableL.scale.set(1, cableLen, 1);
         this.hoistCableR.scale.set(1, cableLen, 1);
         this.hoistCableL.position.set(this.hoistX - 0.42, cableMid, this.hoistZ);
@@ -8177,6 +9151,18 @@
         this.ledStrips.forEach((led, idx) => {
           led.visible = Math.sin(elapsedSec * (5 + idx * 2.3)) > -0.65;
         });
+
+        // Animated maintenance technicians riding along curved Bypass Corridor
+        if (this.bypassCurve && this.bypassRiders.length) {
+          for (const r of this.bypassRiders) {
+            let u = (r.offset + elapsedSec * 0.08 * r.dir) % 1.0;
+            if (u < 0) u += 1.0;
+            const pos = this.bypassCurve.getPointAt(u);
+            const tan = this.bypassCurve.getTangentAt(u);
+            r.group.position.set(pos.x, pos.y - 0.14, pos.z);
+            r.group.lookAt(pos.x + tan.x * r.dir, pos.y - 0.14, pos.z + tan.z * r.dir);
+          }
+        }
 
         // Counter-rotating beam pulses through blue dipole tunnels
         if (this.beamPulses) {
@@ -9310,6 +10296,7 @@
         : 'true-desktop';
     const isMobileAAOnly = deviceTier === 'true-mobile' || deviceTier === 'mobile-desktop-site';
     document.body.classList.toggle('aa-mobile-only', isMobileAAOnly);
+    document.body.classList.toggle('mobile-desktop-site', deviceTier === 'mobile-desktop-site');
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
@@ -9326,6 +10313,14 @@
 
     const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.08, 240);
     camera.position.set(8.6, 5.4, 9.8);
+    function updateResponsiveCamera(w, h) {
+      const aspect = Math.max(0.25, w / Math.max(1, h));
+      camera.aspect = aspect;
+      // Compensate narrow horizontal FOV on portrait phones & portrait mobile-desktop-site
+      camera.fov = aspect < 0.95 ? Math.min(68, Math.max(46, 46 / Math.pow(aspect, 0.38))) : 46;
+      camera.updateProjectionMatrix();
+    }
+    updateResponsiveCamera(window.innerWidth, window.innerHeight);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -9383,6 +10378,7 @@
 
       if (ssaaPass) { try { ssaaPass.dispose(); } catch {} ssaaPass = null; }
       if (smaaPass) { try { smaaPass.dispose(); } catch {} smaaPass = null; }
+      if (composer) { try { composer.dispose(); } catch {} composer = null; }
       if (renderTarget) { renderTarget.dispose(); renderTarget = null; }
 
       const w = window.innerWidth;
@@ -9444,9 +10440,10 @@
       return t;
     };
 
-    const [flareTexture, terrainDayTex, strataTex, concreteTex, claddingTex, asphaltTex] = await Promise.all([
+    const [flareTexture, terrainDayTex, cavernGrassTex, strataTex, concreteTex, claddingTex, asphaltTex] = await Promise.all([
       loadCachedTex('particle-flare-v2', generateFlareDataURL),
-      loadCachedTex('diorama-terrain-day-v1', generateDaylightTerrainDataURL),
+      loadCachedTex('diorama-terrain-day-v2', generateDaylightTerrainDataURL),
+      loadCachedTex('diorama-cavern-grass-v1', generateCavernGrassDataURL, 2, 2),
       loadCachedTex('diorama-strata-v1', generateStrataDataURL, 6, 1),
       loadCachedTex('diorama-concrete-v1', generateConcreteDataURL, 2, 2),
       loadCachedTex('diorama-cladding-v1', generateCladdingDataURL, 3, 1),
@@ -9454,6 +10451,7 @@
     ]);
     const dioramaTex = {
       terrainDay: terrainDayTex,
+      cavernGrass: cavernGrassTex,
       strata: strataTex,
       concrete: concreteTex,
       cladding: claddingTex,
@@ -9608,6 +10606,13 @@
       }
     }
 
+    const infoMobileLabelEl = document.getElementById('info-mobile-label');
+    function updateMobileInfoPill(shortName = null) {
+      if (!infoMobileLabelEl) return;
+      const base = I18N[currentLang]?.btnInfoPill || 'Info';
+      infoMobileLabelEl.textContent = shortName ? `Info • ${shortName}` : base;
+    }
+
     function renderTelemetry(selState) {
       lastSelectionState = selState;
       const dict = I18N[currentLang];
@@ -9616,11 +10621,13 @@
 
       if (!tracks.length) {
         telemetryBody.innerHTML = `<div class="hud-hint">${dict.telHint}</div>`;
+        if (state.viewMode === 'detector') updateMobileInfoPill(null);
         syncSelectionVisuals(state.tGlobal);
         return;
       }
 
       const latest = tracks[tracks.length - 1];
+      if (state.viewMode === 'detector') updateMobileInfoPill(latest.type.toUpperCase());
       const p4 = isReco ? latest.recoP4 : latest.truthP4;
       const qText = latest.charge > 0 ? '+1 e' : latest.charge < 0 ? '−1 e' : dict.telNeutral;
       const badgeCol = getTrackDisplayColor(latest, p4, state.colorMode, state.preset);
@@ -10668,7 +11675,7 @@
     function exportStandaloneHTML() {
       const clone = document.documentElement.cloneNode(true);
       clone.setAttribute('lang', 'id');
-      clone.querySelector('body')?.classList.remove('complex-view', 'cavern-view', 'antimatter-view', 'diorama-daylight', 'aa-mobile-only');
+      clone.querySelector('body')?.classList.remove('complex-view', 'cavern-view', 'antimatter-view', 'diorama-daylight', 'aa-mobile-only', 'mobile-desktop-site', 'mobile-inspector-open');
       const btnSsaaCl = clone.querySelector('#btn-ssaa');
       if (btnSsaaCl) { btnSsaaCl.classList.remove('active'); btnSsaaCl.setAttribute('aria-pressed', 'false'); }
       const cxThemeCl = clone.querySelector('#cx-theme-toggle');
@@ -10764,6 +11771,7 @@
       resetVal('#met-readout', 'MET: 0.0 GeV');
       resetVal('#status-chip', 'WebGL2 • MSAA • RECO • 60 FPS');
       resetVal('#exp-video-badge', 'VIDEO');
+      resetVal('#info-mobile-label', 'Inspeksi & Info');
 
       const resetInput = (sel, val, attrs = {}) => {
         const el = clone.querySelector(sel);
@@ -11097,7 +12105,9 @@
       });
     });
 
-    if (getIsNarrowViewport()) controlPanel.classList.add('collapsed');
+    if (getIsNarrowViewport() || deviceTier === 'mobile-desktop-site' || (deviceTier === 'tablet' && window.innerWidth < window.innerHeight)) {
+      controlPanel.classList.add('collapsed');
+    }
 
     document.getElementById('btn-drawer').addEventListener('click', () => {
       controlPanel.classList.toggle('collapsed');
@@ -11105,6 +12115,24 @@
         histCard.classList.remove('mobile-open');
         transverseCard.classList.remove('mobile-open');
       }
+    });
+
+    document.getElementById('btn-drawer-close')?.addEventListener('click', () => {
+      controlPanel.classList.add('collapsed');
+    });
+
+    document.getElementById('btn-info-mobile')?.addEventListener('click', () => {
+      document.body.classList.add('mobile-inspector-open');
+      histCard.classList.remove('mobile-open');
+      transverseCard.classList.remove('mobile-open');
+      controlPanel.classList.add('collapsed');
+    });
+
+    document.querySelectorAll('.btn-card-min').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.body.classList.remove('mobile-inspector-open');
+      });
     });
 
     document.getElementById('btn-hist-mobile').addEventListener('click', () => {
@@ -11511,6 +12539,7 @@
       document.getElementById('complex-labels'),
       (fac) => {
         renderFacilityInspector(fac);
+        updateMobileInfoPill(fac?.short || null);
         const [tx, ty, tz] = fac.camTarget || fac.pos;
         const [ox, oy, oz] = fac.camOffset || [4.8, 2.4, 5.4];
         state.cameraLerp = {
@@ -11592,6 +12621,7 @@
       flareTexture,
       (site, zone) => {
         renderCavernInspector(site, zone);
+        updateMobileInfoPill(zone?.id ? zone.id.toUpperCase() : null);
         const zoneCamMap = { surface: 'surface', crane: 'full', detector: 'cavern', service: 'cavern', tunnel: 'tunnel', bypass: 'tunnel' };
         moveCavernCamera(zoneCamMap[zone.id] || 'full');
       },
@@ -11779,6 +12809,7 @@
           antimatterHall.setStage(comp.stageLink, true);
         }
         renderAntimatterTelemetry(antimatterHall.stage, antimatterHall.lastAnnihEvent);
+        updateMobileInfoPill(comp?.name?.split(' ')[0] || comp?.id?.toUpperCase() || null);
       }
     );
 
@@ -11940,6 +12971,12 @@
       document.body.classList.toggle('complex-view', isComplex);
       document.body.classList.toggle('cavern-view', isCavern);
       document.body.classList.toggle('antimatter-view', isAntimatter);
+      if (getIsNarrowViewport()) {
+        histCard.classList.remove('mobile-open');
+        transverseCard.classList.remove('mobile-open');
+        document.body.classList.remove('mobile-inspector-open');
+        updateMobileInfoPill(null);
+      }
       viewToggleEl.dataset.state = isComplex ? 's0' : isCavern ? 's1' : isAntimatter ? 's2' : 's3';
 
       complexHub.root.visible = isComplex;
@@ -12089,8 +13126,8 @@
     window.addEventListener('resize', () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+      document.body.classList.toggle('mobile-desktop-site', isPrimaryCoarse && !isTablet && !getIsNarrowViewport());
+      updateResponsiveCamera(w, h);
       renderer.setSize(w, h);
       composer.setSize(w, h);
       bloomPass.setSize(w, h);
