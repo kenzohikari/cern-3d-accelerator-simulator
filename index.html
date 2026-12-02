@@ -10,9 +10,14 @@
   <meta property="og:url" content="https://kenzohikari.github.io/cern-3d-accelerator-simulator/" />
   <meta property="og:title" content="3D Particle Accelerator Collision Simulator — CERN, FCC &amp; Antimatter" />
   <meta property="og:description" content="Explore the 27 km LHC &amp; 91 km FCC complex, underground cavern cutaways, AD/ELENA Antimatter Factory, and real-time 13.6–100 TeV relativistic particle collisions in WebGL2." />
+  <meta property="og:image" content="https://kenzohikari.github.io/cern-3d-accelerator-simulator/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="3D CERN LHC &amp; FCC Complex Daylight Diorama Simulator Preview" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="3D Particle Accelerator Collision Simulator (WebGL2)" />
   <meta name="twitter:description" content="Interactive 3D CERN/FCC Complex, Cavern Cutaway, Antimatter Factory, and Relativistic Collision Detector in a single HTML file." />
+  <meta name="twitter:image" content="https://kenzohikari.github.io/cern-3d-accelerator-simulator/preview.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='100%25' stop-color='%23030712'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23030712'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%230A84FF' stroke-width='3.5' stroke-opacity='0.9'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%2338BDF8' stroke-width='2' stroke-dasharray='5 4'/%3E%3Cpath d='M32 32 C42 22 48 16 54 14 M32 32 C22 42 16 48 10 50 M32 32 C44 38 48 46 52 54' stroke='%23FDE047' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <script type="importmap">
     {
@@ -1387,10 +1392,93 @@
       box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
     }
 
-    body.diorama-daylight .mobile-inspector-pill {
+    body.diorama-daylight .mobile-inspector-pill,
+    body.diorama-daylight .mobile-hud-hide-pill {
       color: #0F172A;
       background: rgba(255, 255, 255, 0.90);
       border-color: rgba(15, 23, 42, 0.16);
+    }
+
+    /* Hide / Restore HUD (Clean View / Screenshot Mode) */
+    .mobile-hud-hide-pill {
+      position: fixed;
+      top: max(84px, calc(env(safe-area-inset-top) + 76px));
+      left: 8px;
+      z-index: 24;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.28s var(--spring), background 0.18s ease;
+    }
+
+    .mobile-hud-hide-pill:active {
+      transform: scale(0.94);
+    }
+
+    .control-panel:not(.collapsed) ~ .mobile-hud-hide-pill,
+    body.mobile-inspector-open .mobile-hud-hide-pill {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .show-hud-pill {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: 12px;
+      z-index: 36;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transform: translateY(-6px) scale(0.95);
+      transition: opacity 0.22s ease, transform 0.3s var(--spring), background 0.18s ease;
+    }
+
+    .show-hud-pill:hover {
+      opacity: 1 !important;
+    }
+
+    .show-hud-pill:active {
+      transform: scale(0.94);
+    }
+
+    body.hud-hidden .show-hud-pill {
+      opacity: 0.72;
+      pointer-events: auto;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    body.hud-hidden .top-bar,
+    body.hud-hidden .control-panel,
+    body.hud-hidden .right-hud,
+    body.hud-hidden .timeline-bar,
+    body.hud-hidden .status-dock,
+    body.hud-hidden .mobile-hud-hide-pill,
+    body.hud-hidden .rec-popover,
+    body.hud-hidden #hist-card.mobile-open,
+    body.hud-hidden #transverse-card.mobile-open,
+    body.hud-hidden #complex-labels,
+    body.hud-hidden #cavern-labels,
+    body.hud-hidden #antimatter-labels {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
     }
 
     /* Export Liquid Glass Modal / Popover */
@@ -2257,16 +2345,28 @@
     }
 
     @media (max-width: 1060px) and (min-width: 769px) {
-      #btn-export span[data-i18n="btnExport"] {
+      #btn-export span[data-i18n="btnExport"],
+      #btn-hide-hud .hide-hud-label {
         display: none;
       }
-      #btn-export {
+      #btn-export,
+      #btn-hide-hud {
         min-width: 34px;
         padding: 0 8px;
       }
     }
 
     @media (max-width: 768px) {
+      #btn-hide-hud {
+        display: none;
+      }
+      .show-hud-pill {
+        top: max(8px, env(safe-area-inset-top));
+        right: 8px;
+        height: 30px;
+        padding: 0 10px;
+        font-size: 11px;
+      }
       .btn-pill {
         height: 30px;
         min-height: 30px;
@@ -2375,14 +2475,33 @@
       font-size: 11.5px;
     }
 
-    body.mobile-desktop-site #btn-export {
+    body.mobile-desktop-site #btn-export,
+    body.mobile-desktop-site #btn-hide-hud {
       width: auto;
       min-width: auto;
       padding: 0 11px;
     }
 
-    body.mobile-desktop-site #btn-export span[data-i18n="btnExport"] {
+    body.mobile-desktop-site #btn-export span[data-i18n="btnExport"],
+    body.mobile-desktop-site #btn-hide-hud .hide-hud-label {
       display: inline;
+    }
+
+    body.mobile-desktop-site .show-hud-pill {
+      height: 38px;
+      padding: 0 14px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 840px) and (min-width: 769px) {
+      body.mobile-desktop-site #btn-hide-hud .hide-hud-label {
+        display: none;
+      }
+      body.mobile-desktop-site #btn-hide-hud {
+        width: 38px;
+        min-width: 38px;
+        padding: 0;
+      }
     }
 
     body.mobile-desktop-site .control-panel {
@@ -2450,6 +2569,15 @@
           <line x1="12" y1="15" x2="12" y2="3"></line>
         </svg>
         <span data-i18n="btnExport">Ekspor</span>
+      </button>
+      <button id="btn-hide-hud" type="button" class="btn-pill btn-hide-hud" title="Sembunyikan HUD (Z) / Hide HUD (Z)" aria-label="Sembunyikan HUD / Hide HUD" aria-pressed="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+          <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+        </svg>
+        <span class="hide-hud-label" data-i18n="btnHideHud">HUD</span>
       </button>
       <div id="lang-toggle" class="segmented lang-toggle" data-state="left" role="group" aria-label="Language">
         <div class="seg-thumb"></div>
@@ -2948,6 +3076,24 @@
     </div>
   </section>
 
+  <button id="btn-hide-hud-mobile" type="button" class="mobile-only mobile-hud-hide-pill glass" aria-label="Sembunyikan HUD / Hide HUD" aria-pressed="false">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+      <line x1="1" y1="1" x2="23" y2="23"></line>
+      <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+    </svg>
+    <span data-i18n="btnHideHud">HUD</span>
+  </button>
+
+  <button id="btn-show-hud" type="button" class="show-hud-pill glass" title="Tampilkan HUD (Z) / Show HUD (Z)" aria-label="Tampilkan HUD / Show HUD">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+      <circle cx="12" cy="12" r="3"></circle>
+    </svg>
+    <span data-i18n="btnShowHud">Tampilkan HUD</span>
+  </button>
+
   <!-- Bottom Bullet-Time Playback Bar -->
   <footer class="timeline-bar glass">
     <button id="btn-play" class="btn-pill primary" style="min-width:74px;">
@@ -3061,6 +3207,7 @@
         <div class="kbd-row"><span data-i18n="kbdCollide">Tabrakkan / Anihilasi</span><kbd class="kbd-key">C</kbd></div>
         <div class="kbd-row"><span data-i18n="kbdReset">Reset Kamera</span><kbd class="kbd-key">R</kbd></div>
         <div class="kbd-row"><span data-i18n="kbdDrawer">Buka / Tutup Kontrol</span><kbd class="kbd-key">H</kbd></div>
+        <div class="kbd-row"><span data-i18n="kbdHud">Sembunyikan / Tampilkan HUD</span><kbd class="kbd-key">Z</kbd></div>
         <div class="kbd-row"><span data-i18n="kbdTheme">Diorama Siang / Gelap</span><kbd class="kbd-key">T</kbd></div>
         <div class="kbd-row"><span data-i18n="kbdViews">Pindah Tab Mode</span><kbd class="kbd-key">1–4</kbd></div>
         <div class="kbd-row"><span data-i18n="kbdHelp">Tampilkan Bantuan Ini</span><kbd class="kbd-key">?</kbd></div>
@@ -3206,6 +3353,9 @@
         kbdCollide: 'Tabrakkan / Anihilasi',
         kbdReset: 'Reset Kamera',
         kbdDrawer: 'Buka / Tutup Kontrol',
+        kbdHud: 'Sembunyikan / Tampilkan HUD',
+        btnHideHud: 'HUD',
+        btnShowHud: 'Tampilkan HUD',
         kbdTheme: 'Diorama Siang / Gelap',
         kbdViews: 'Pindah Tab Mode',
         kbdHelp: 'Tampilkan Bantuan Ini',
@@ -3419,6 +3569,9 @@
         kbdCollide: 'Collide / Annihilate',
         kbdReset: 'Reset Camera',
         kbdDrawer: 'Toggle Control Drawer',
+        kbdHud: 'Hide / Show All HUD',
+        btnHideHud: 'HUD',
+        btnShowHud: 'Show HUD',
         kbdTheme: 'Daylight / Dark Diorama',
         kbdViews: 'Switch View Tabs',
         kbdHelp: 'Toggle Shortcuts Help',
@@ -11675,9 +11828,11 @@
     function exportStandaloneHTML() {
       const clone = document.documentElement.cloneNode(true);
       clone.setAttribute('lang', 'id');
-      clone.querySelector('body')?.classList.remove('complex-view', 'cavern-view', 'antimatter-view', 'diorama-daylight', 'aa-mobile-only', 'mobile-desktop-site', 'mobile-inspector-open');
+      clone.querySelector('body')?.classList.remove('complex-view', 'cavern-view', 'antimatter-view', 'diorama-daylight', 'aa-mobile-only', 'mobile-desktop-site', 'mobile-inspector-open', 'hud-hidden');
       const btnSsaaCl = clone.querySelector('#btn-ssaa');
       if (btnSsaaCl) { btnSsaaCl.classList.remove('active'); btnSsaaCl.setAttribute('aria-pressed', 'false'); }
+      clone.querySelector('#btn-hide-hud')?.setAttribute('aria-pressed', 'false');
+      clone.querySelector('#btn-hide-hud-mobile')?.setAttribute('aria-pressed', 'false');
       const cxThemeCl = clone.querySelector('#cx-theme-toggle');
       if (cxThemeCl) cxThemeCl.dataset.state = 'left';
       const cvThemeCl = clone.querySelector('#cv-theme-toggle');
@@ -11834,11 +11989,27 @@
       if (e.target === kbdBackdrop) closeKbdModal();
     });
 
+    function setHudHidden(hidden) {
+      const next = Boolean(hidden);
+      document.body.classList.toggle('hud-hidden', next);
+      document.getElementById('btn-hide-hud')?.setAttribute('aria-pressed', String(next));
+      document.getElementById('btn-hide-hud-mobile')?.setAttribute('aria-pressed', String(next));
+      if (next) closeRecPopover();
+    }
+
+    document.getElementById('btn-hide-hud')?.addEventListener('click', () => setHudHidden(true));
+    document.getElementById('btn-hide-hud-mobile')?.addEventListener('click', () => setHudHidden(true));
+    document.getElementById('btn-show-hud')?.addEventListener('click', () => setHudHidden(false));
+
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const hadOverlay = exportBackdrop.classList.contains('open')
+          || (kbdBackdrop && kbdBackdrop.classList.contains('open'))
+          || recPopover.classList.contains('open');
         if (exportBackdrop.classList.contains('open')) closeExportModal();
         if (kbdBackdrop && kbdBackdrop.classList.contains('open')) closeKbdModal();
         if (recPopover.classList.contains('open')) closeRecPopover();
+        if (!hadOverlay && document.body.classList.contains('hud-hidden')) setHudHidden(false);
         return;
       }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -11867,6 +12038,8 @@
         document.getElementById('btn-reset-cam')?.click();
       } else if (k === 'h') {
         document.getElementById('btn-drawer')?.click();
+      } else if (k === 'z') {
+        setHudHidden(!document.body.classList.contains('hud-hidden'));
       } else if (k === 't') {
         if (state.viewMode === 'complex' || state.viewMode === 'cavern') {
           setDioramaTheme(state.dioramaTheme === 'daylight' ? 'dark' : 'daylight');
