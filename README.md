@@ -31,7 +31,8 @@ An interactive, **zero-build single-file HTML/WebGL2** 3D exploration and relati
   - Real-time 5-stage deceleration cycle: `26 GeV` PS protons → Iridium target → **AD (`182 m`)** (`3.5 GeV → 5.3 MeV`) → hexagonal **ELENA (`31 m`)** (`5.3 MeV → 100 keV`) → **ALPHA Penning-Malmberg Trap** (`< 0.5 K`) → p̄p wall annihilation pion/photon star (`1.877 GeV`).
   - `9` clickable components including **AEgIS**, **BASE**, **GBAR**, **Electron Cooler**, and **RF Decelerator**, plus an interactive **Antimatter Production Scale & What-If Energy Calculator**.
 - **Level 3B: 3D Collision Detector & Relativistic Reconstruction (`8` Presets)**
-  - **Generator Truth vs. Detector Reco:** Compares exact generator 4-vectors against Gaussian detector smearing (<i>B</i><sub>z</sub>-dependent tracker sagitta resolution, ECAL/HCAL energy resolution, and two-zone solenoid + return-yoke bending).
+  - **Generator Truth vs. Detector Reco:** Compares exact generator 4-vectors against Gaussian detector smearing (<i>B</i><sub>z</sub>-dependent tracker sagitta resolution, ECAL/HCAL energy resolution, and two-zone solenoid + return-yoke bending), with 1-click toggling right on the Inspector **`TRUTH` / `RECO`** pill badge.
+  - **CERN Open Data Candidate Events:** Load pre-built `H → 4ℓ (Run 1)` (`2μ 2e`) or `H → γγ (Run 2)` candidate events styled after published CERN Open Data datasets with auto-selected signal tracks and reconstructed <i>m</i><sub>inv</sub> ≈ `125.1–125.3 GeV`.
   - **Cylindrical Solenoid-Yoke Presets:** `H → γγ`, `H → ZZ* → 4ℓ`, `t t̄ + MET`, `Pb–Pb QGP` (`1,200+` hadrons + elliptic flow <i>v</i><sub>2</sub>), plus `25–100 TeV` / up to `12 T` **WHAT-IF** presets (`Z' → μ⁺μ⁻`, `Boosted t t̄`, `Pb–Pb FCC QGP` `1,800+` hadrons).
   - **Dedicated 3D `LHCb` Forward Spectrometer:** `LHCb B⁰ → J/ψ K*⁰` preset swaps to a single-arm open spectrometer (**VELO** displaced secondary vertex → **RICH 1** → **4 Tm vertical <i>B</i><sub>y</sub> dipole** → **SciFi T1–T3** → **RICH 2** → planar **ECAL/HCAL** → **M2–M5 muon stations**).
   - Click up to `8` tracks to compute real-time invariant mass (<i>m</i><sub>inv</sub>), log events into the cumulative Truth/Reco histogram (`+50` batch simulator), and inspect the live **2D ρ–φ Transverse Mini-Map** with MET arrow.
@@ -39,7 +40,10 @@ An interactive, **zero-build single-file HTML/WebGL2** 3D exploration and relati
 ---
 
 ## 📱 Responsive UI, Visual Engine & Recording
-- **Clean View & Hide HUD Mode:** One-tap **HUD** toggle (`Z` shortcut on desktop, overlap-safe floating pill on mobile) hides all navigation bars, drawers, telemetry cards, and 3D labels for obstruction-free exploration and screenshots, leaving a subtle floating **Show HUD** pill.
+- **Universal Play / Pause & Power-Save Idle Engine:** Pause/Play toggle (`Space` shortcut + floating bottom control across **Complex**, **Cavern**, **Antimatter**, and **Detector**) freezes simulation clocks and automatically halts the `requestAnimationFrame` + WebGL compositor loop (`0 FPS` / zero GPU & CPU draw) when paused or backgrounded via `visibilitychange`, waking seamlessly on camera orbit, slider adjustment, or tab focus.
+- **Clean View, Fullscreen & Guide/Shortcuts:** One-tap **HUD** toggle (`Z` shortcut on desktop, overlap-safe floating pill on mobile) hides navigation bars, drawers, telemetry cards, and 3D labels; a top-bar **Fullscreen** toggle (`F`) expands the viewport; and the **Guide & Shortcuts** modal (`?`) provides 3D navigation tips alongside full desktop keyboard shortcuts across desktop and mobile.
+- **Data Sources & Physics Transparency Modal:** Built-in crisp-icon guide (`I` shortcut or Controls header button) explaining CERN public facility specs, Particle Data Group (PDG) masses, CMS/LHCb field parameters, and the distinction between parametric browser physics and research-grade GEANT4/Pythia simulations.
+- **URL Deep-Linking & Shareable Views:** Supports direct query parameters (`?view=cavern&site=cms`, `?view=detector&preset=lhcb_bdecay&mode=truth`, `?sample=h4l`, `?theme=dark&lang=en`) and a 1-click **Copy Current View Link** action in the Export dialog.
 - **Mobile & Desktop-Site Adaptive UX:**
   - **Mobile Portrait (`≤ 768 px`):** Frameless 2-row compact header, auto-hiding right HUD while the parameter drawer is open, and collapsed-by-default inspector/telemetry cards accessed cleanly via a live **`Info • <Selection>`** pill.
   - **Mobile Desktop Site:** Dedicated `mobile-desktop-site` layout with a shrink-fit collapsible parameter drawer, touch-friendly `38 px` top navigation pills, and automatic portrait vertical-FOV camera compensation (`46°` → up to `68°`).
@@ -48,10 +52,11 @@ An interactive, **zero-build single-file HTML/WebGL2** 3D exploration and relati
   - **Desktop (including touchscreen PCs):** `MSAA 4×` by default + live **`SSAA 2×`** toggle (automatically disposes previous compositor buffers and disables MSAA when active).
   - **Tablet / iPad:** `MSAA 2×` by default + **`SSAA 2×`** toggle.
   - **Mobile & Mobile Desktop Site:** Lightweight **`SMAA`** pass.
-- **Direct Canvas Video Recording (`Full` / `16:9` / `9:16`):**
-  - Dedicated **`REC`** popover & export modal with live aspect-ratio crop framing guide (`1920×1080` / `1080×1920` desktop, `1280×720` / `720×1280` mobile), **draggable floating REC indicator pill** (`mouse` + `touch`), and a built-in **EBML binary `Duration` patcher** so recorded `.webm` files display accurate duration and full timeline seeking on desktop and mobile players.
-- **Full Data & App Export:** Export kinematics & histogram as **JSON**, **Tracks CSV**, **Histogram CSV**, **HD PNG snapshot**, or a clean **standalone `.html` copy**.
-- **Bilingual (`ID` / `EN`) & Persistent Preferences:** Language, diorama theme, recording aspect ratio, and `SSAA 2×` preference persist automatically via `localStorage`.
+- **Direct Canvas Video Recording (`Full` / `16:9` / `9:16` • `30 / 60 FPS`):**
+  - Dedicated **`REC`** popover & export modal with selectable **`30 FPS` / `60 FPS`** frame-rate toggle (`5–6 Mbps` at `60 FPS`), live aspect-ratio crop framing guide (`1920×1080` / `1080×1920` desktop, `1280×720` / `720×1280` mobile), **draggable floating REC indicator pill** (`mouse` + `touch`), automatic **Web Audio + Video muxing (`vp9,opus`/`mp4`)** when audio is toggled on, and a built-in **EBML binary `Duration` patcher** so recorded `.webm` files display accurate duration and full timeline seeking on desktop and mobile players.
+- **Hybrid Data Sonification Audio (Optional, Default OFF):** Zero-dependency Web Audio synthesizer (`A` hotkey or speaker button in the bottom bar) combining an RF approach sweep, tactile sub-bass impact at `t = 0`, ECAL/Muon/HCAL particle chimes scaled to `pT` and `sqrt(s)`, track-selection resonance pings, and Antimatter annihilation bursts, while automatically suspending `AudioContext` on pause or tab switch to save battery.
+- **Full Data & App Export (with Download Confirmation):** Export kinematics & histogram as **JSON**, **Tracks CSV**, **Histogram CSV**, **HD PNG snapshot**, **Shareable URL**, or a clean **standalone `.html` copy** via an inline confirmation bar that prevents accidental mobile taps.
+- **Bilingual (`ID` / `EN`) & Persistent Preferences:** Language, diorama theme, recording aspect ratio, `30 / 60 FPS` preference, and `SSAA 2×` persist automatically via `localStorage`.
 
 ---
 
@@ -59,14 +64,19 @@ An interactive, **zero-build single-file HTML/WebGL2** 3D exploration and relati
 
 | Key | Action |
 | :--- | :--- |
-| `Space` | Play / Pause simulation, Auto-Hoist (Cavern), or Auto-Cycle (Antimatter) |
+| `Space` | Play / Pause simulation across all 4 view modes (enters power-save idle on Pause) |
 | `C` | Fire new collision (Detector) or trigger p̄p annihilation (Antimatter) |
 | `R` | Reset camera & replay |
+| `F` | Toggle Fullscreen viewport |
 | `H` | Toggle left parameter drawer |
 | `Z` | Hide / Show all HUD overlays |
 | `T` | Switch **Daylight Diorama** / **Dark Blueprint** (`Complex` & `Cavern`) |
+| `M` | Switch **Truth** / **Reco** reconstruction mode (`Detector`) |
+| `A` | Toggle Hybrid collision audio & REC audio capture (default OFF) |
 | `1` – `4` | Switch top view tabs (`Complex`, `Cavern`, `Antimatter`, `Detector`) |
-| `?` | Open / close keyboard shortcuts guide |
+| `I` | Open / close Data Sources & Physics Model modal |
+| `E` | Open / close Export Simulation Data & Media modal |
+| `?` | Open / close Guide & Keyboard Shortcuts modal |
 | `Esc` | Close active modal/popover or restore hidden HUD |
 
 ---
@@ -82,7 +92,7 @@ Because the simulator loads **Three.js `v0.165.0`** via ES Module `importmap` (`
    # or
    python -m http.server 8000
    ```
-3. Open `http://localhost:8000/index.html` (or `3d_particle_accelerator_collision_simulator.html` when running from a raw download) in any WebGL2-capable browser (Chrome, Edge, Firefox, Safari).
+3. Open `http://localhost:8000/index_lhc.html` (or rename/alias to `index.html` when deploying to GitHub Pages) in any WebGL2-capable browser (Chrome, Edge, Firefox, Safari).
 
 ---
 
@@ -94,7 +104,11 @@ Because the simulator loads **Three.js `v0.165.0`** via ES Module `importmap` (`
 ---
 
 ## 📋 Recent Highlights
+- **Hybrid Web Audio Sonification + REC Audio Muxing:** Added an optional (default OFF) Web Audio synthesizer (`A` shortcut / speaker icon) combining a tactile collision impact with CERN-style ECAL/Muon/HCAL data sonification, track-pick chimes, and Antimatter annihilation bursts, automatically muxed into `MediaRecorder` (`opus`/audio track) when enabled and suspended during idle pause.
+- **Universal Pause & Power-Save Idle Mode:** Added a dedicated Play/Pause (`Space`) + live `Aktif` / `Idle • Power Save` control bar across **Complex**, **Cavern**, and **Antimatter** alongside **Detector**, backed by an on-demand `requestAnimationFrame` scheduler (`0 FPS` / zero GPU render passes when paused or backgrounded via `visibilitychange`, waking smoothly on camera orbit or control changes).
+- **UI Polish, Guide Modal & Fullscreen Shortcuts:** Replaced pixelated Unicode/emoji glyphs (`ⓘ`, `⌨`, `✕`, `★`, `⇄`, `🔗`, `●`, `■`, `⋮⋮`) with crisp vector inline SVGs, styled custom thin scrollbars inside the rounded glass drawer/cards/modals, upgraded the `?` modal into **Guide & Shortcuts** (accessible on both desktop and mobile), and added top-bar **Fullscreen** (`F`) plus `M` (Truth/Reco), `I` (Data Sources), and `E` (Export) shortcuts.
+- **Recorder & Export UX Polish:** Added a selectable **`30 FPS` / `60 FPS`** recording toggle (`5–6 Mbps` at `60 FPS`), single-line REC popover header, and an auto-scrolling inline download confirmation bar in the Export modal.
+- **Physics Credibility & Shareability:** Added the **Data Sources & Physics Model** modal, embedded `H → 4ℓ` & `H → γγ` CERN Open Data-style candidate loader, tightened `LHCb B⁰` muon forward acceptance (`100%` reach `M2–M5` muon stations), added 1-click `TRUTH / RECO` badge switching, and introduced URL deep-linking (`?view=...&site=...&preset=...`) with a 1-click **Copy Link** export action.
 - **Clean View & Social Preview:** Added **Hide HUD** toggle (`HUD` button + `Z` / `Esc` shortcuts) across Desktop, Mobile Portrait, and Mobile Desktop Site; cropped `preview.png` (`1200×630`) with Open Graph & Twitter Card image metadata.
 - **Mobile & Desktop-Site UI Overhaul:** Frameless 2-row mobile header, shrink-fit collapsible parameter drawer, touch-friendly top pills, automatic portrait FOV widening (`46°` → `68°`), and collapsed-by-default object inspector accessed via a live `Info • <Selection>` pill.
 - **Cavern & Complex Diorama Upgrades:** Perforated concrete surface slab (`PX`/`PM` open vertical shafts), aligned crane girder, SX schematic mural, 3-story DAQ mezzanine, cutaway control room, animated bypass cyclists, unified Complex road/river/FR-CH border geography, 8 two-way animated vehicles, and AD/ELENA roof z-fighting fix.
-- **Pre-Release QC Polish:** Disposes previous `EffectComposer` framebuffers on live AA switches, resets `#info-mobile-label` & `hud-hidden` on standalone HTML export, removes internal phase tags from UI copy, and adds canonical `og:url` metadata.
