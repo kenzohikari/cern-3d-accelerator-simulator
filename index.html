@@ -153,10 +153,57 @@
       font-size: 11px;
     }
 
-    #btn-kbd-help {
-      min-width: 28px;
-      padding: 0 7px;
-      font-size: 12px;
+    .btn-icon-mini {
+      width: 26px;
+      min-width: 26px;
+      padding: 0;
+    }
+
+    .btn-icon-top {
+      width: 34px;
+      min-width: 34px;
+      padding: 0;
+    }
+
+    .sample-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 6px rgba(52, 211, 153, 0.75);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .mode-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .panel-scroll::-webkit-scrollbar,
+    .right-hud::-webkit-scrollbar,
+    .export-modal::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .panel-scroll::-webkit-scrollbar-track,
+    .right-hud::-webkit-scrollbar-track,
+    .export-modal::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .panel-scroll::-webkit-scrollbar-thumb,
+    .right-hud::-webkit-scrollbar-thumb,
+    .export-modal::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.24);
+      border-radius: 999px;
+    }
+
+    .panel-scroll::-webkit-scrollbar-thumb:hover,
+    .right-hud::-webkit-scrollbar-thumb:hover,
+    .export-modal::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.45);
     }
 
     /* Top Bar */
@@ -291,23 +338,25 @@
 
     .rec-pop-head {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 8px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      margin-bottom: 9px;
     }
 
     .rec-pop-head strong {
       font-size: 12px;
       font-weight: 700;
       color: #F8FAFC;
+      white-space: nowrap;
     }
 
     .rec-pop-res {
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 600;
       color: #93C5FD;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .rec-aspect-grid {
@@ -359,6 +408,49 @@
       font-size: 10.5px;
       font-weight: 700;
       line-height: 1;
+    }
+
+    .rec-fps-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rec-fps-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .rec-fps-pills {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .rec-fps-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #CBD5E1;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .rec-fps-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .rec-fps-btn.active {
+      background: rgba(239, 68, 68, 0.24);
+      border-color: rgba(248, 113, 113, 0.85);
+      color: #FFFFFF;
     }
 
     .rec-start-btn {
@@ -541,12 +633,42 @@
       border-color: rgba(248, 113, 113, 0.65);
     }
 
-    /* Keyboard Shortcuts Modal & WebGL2 Fallback Banner */
+    /* Guide & Keyboard Shortcuts Modal */
+    .guide-tips {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .guide-tip {
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(10, 132, 255, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      font-size: 11px;
+      line-height: 1.42;
+      color: #CBD5E1;
+    }
+
+    .guide-tip strong {
+      color: #E0F2FE;
+    }
+
+    .guide-subhead {
+      margin: 12px 0 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
     .kbd-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 7px;
-      margin-top: 10px;
+      margin-top: 6px;
     }
 
     .kbd-row {
@@ -582,6 +704,61 @@
       .kbd-grid {
         grid-template-columns: 1fr;
       }
+    }
+
+    .sources-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sources-card {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .sources-card strong {
+      display: block;
+      font-size: 11.5px;
+      color: #BAE6FD;
+      margin-bottom: 3px;
+    }
+
+    .sources-card p {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #CBD5E1;
+    }
+
+    .sources-card.disclaimer {
+      background: rgba(245, 158, 11, 0.09);
+      border-color: rgba(251, 191, 36, 0.28);
+    }
+
+    .sources-card.disclaimer strong {
+      color: #FDE68A;
+    }
+
+    .cern-sample-banner {
+      margin-bottom: 8px;
+      padding: 7px 9px;
+      border-radius: 11px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      font-size: 10.5px;
+      line-height: 1.38;
+      color: #D1FAE5;
+    }
+
+    .cern-sample-banner strong {
+      display: block;
+      font-size: 11px;
+      color: #6EE7B7;
+      margin-bottom: 2px;
     }
 
     .webgl-fallback {
@@ -1048,6 +1225,22 @@
       color: #7DD3FC;
     }
 
+    button.mode-pill-badge {
+      appearance: none;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.22s var(--spring), filter 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    button.mode-pill-badge:hover {
+      filter: brightness(1.16);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+    }
+
+    button.mode-pill-badge:active {
+      transform: scale(0.93);
+    }
+
     .hud-hint {
       font-size: 11px;
       line-height: 1.4;
@@ -1287,6 +1480,22 @@
       font-size: 11.5px;
     }
 
+    .btn-audio-toggle {
+      width: 28px;
+      min-width: 28px;
+      height: 28px;
+      min-height: 28px;
+      padding: 0;
+      color: #94A3B8;
+    }
+
+    .btn-audio-toggle.active {
+      color: #E0F2FE;
+      background: rgba(10, 132, 255, 0.3);
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 12px rgba(10, 132, 255, 0.35);
+    }
+
     /* Compact WebGL2 / FPS Status Dock + SSAA 2x Toggle at bottom-left corner */
     .status-dock {
       position: fixed;
@@ -1362,8 +1571,7 @@
       box-shadow: 0 0 8px #38BDF8;
     }
 
-    body.aa-mobile-only #btn-ssaa,
-    body.aa-mobile-only #btn-kbd-help {
+    body.aa-mobile-only #btn-ssaa {
       display: none !important;
     }
 
@@ -1578,6 +1786,12 @@
       border-color: rgba(248, 113, 113, 0.72);
     }
 
+    .export-item.confirm-selected {
+      background: rgba(10, 132, 255, 0.18);
+      border-color: rgba(56, 189, 248, 0.75);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
     .export-item-left {
       display: flex;
       align-items: center;
@@ -1649,6 +1863,51 @@
 
     .export-row-split .export-item {
       padding: 10px 11px;
+    }
+
+    .export-confirm-bar {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(10, 132, 255, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .export-confirm-bar.visible {
+      display: flex;
+    }
+
+    .export-confirm-info {
+      min-width: 0;
+      flex: 1 1 180px;
+    }
+
+    .export-confirm-info strong {
+      display: block;
+      font-size: 11.5px;
+      color: #E0F2FE;
+      margin-bottom: 2px;
+    }
+
+    .export-confirm-info span {
+      display: block;
+      font-size: 10.5px;
+      color: #BAE6FD;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+
+    .export-confirm-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      margin-left: auto;
     }
 
     .export-status {
@@ -1903,7 +2162,6 @@
     body.complex-view #telemetry-card,
     body.complex-view #hist-card,
     body.complex-view #transverse-card,
-    body.complex-view .timeline-bar,
     body.complex-view #btn-fire,
     body.complex-view #btn-hist-mobile,
     body.complex-view #btn-map-mobile,
@@ -1911,7 +2169,6 @@
     body.cavern-view #telemetry-card,
     body.cavern-view #hist-card,
     body.cavern-view #transverse-card,
-    body.cavern-view .timeline-bar,
     body.cavern-view #btn-fire,
     body.cavern-view #btn-hist-mobile,
     body.cavern-view #btn-map-mobile,
@@ -1919,11 +2176,81 @@
     body.antimatter-view #telemetry-card,
     body.antimatter-view #hist-card,
     body.antimatter-view #transverse-card,
-    body.antimatter-view .timeline-bar,
     body.antimatter-view #btn-fire,
     body.antimatter-view #btn-hist-mobile,
     body.antimatter-view #btn-map-mobile {
       display: none !important;
+    }
+
+    body.complex-view .timeline-bar,
+    body.cavern-view .timeline-bar,
+    body.antimatter-view .timeline-bar {
+      width: auto;
+      max-width: calc(100% - 20px);
+      padding: 5px 8px;
+      gap: 7px;
+    }
+
+    body.complex-view .timeline-bar #slider-time,
+    body.complex-view .timeline-bar #val-time,
+    body.complex-view .timeline-bar #btn-speed,
+    body.cavern-view .timeline-bar #slider-time,
+    body.cavern-view .timeline-bar #val-time,
+    body.cavern-view .timeline-bar #btn-speed,
+    body.antimatter-view .timeline-bar #slider-time,
+    body.antimatter-view .timeline-bar #val-time,
+    body.antimatter-view .timeline-bar #btn-speed {
+      display: none;
+    }
+
+    .sim-idle-badge {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 0 9px;
+      height: 28px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #CBD5E1;
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    body.complex-view .sim-idle-badge,
+    body.cavern-view .sim-idle-badge,
+    body.antimatter-view .sim-idle-badge {
+      display: inline-flex;
+    }
+
+    .sim-idle-badge .idle-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body.sim-paused .sim-idle-badge {
+      color: #FDE68A;
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+
+    body.sim-paused .sim-idle-badge .idle-dot {
+      background: #FBBF24;
+      box-shadow: none;
+    }
+
+    #btn-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
 
     body.complex-view #complex-controls,
@@ -2357,8 +2684,17 @@
     }
 
     @media (max-width: 768px) {
-      #btn-hide-hud {
+      #btn-hide-hud,
+      #btn-fullscreen {
         display: none;
+      }
+      .panel-header h2 {
+        font-size: 11px;
+      }
+      .btn-icon-mini {
+        width: 26px !important;
+        min-width: 26px !important;
+        padding: 0 !important;
       }
       .show-hud-pill {
         top: max(8px, env(safe-area-inset-top));
@@ -2378,6 +2714,14 @@
         min-height: 26px;
         padding: 0 8px;
         font-size: 10.5px;
+      }
+      #btn-play {
+        min-width: 64px !important;
+        padding: 0 8px;
+      }
+      .speed-btn {
+        min-width: 38px;
+        padding: 0 7px;
       }
       .lang-toggle {
         width: 54px;
@@ -2456,6 +2800,20 @@
     body.mobile-desktop-site .btn-pill {
       font-size: 12px;
       padding: 0 11px;
+    }
+
+    body.mobile-desktop-site .btn-icon-mini {
+      width: 30px;
+      min-width: 30px;
+      height: 30px;
+      min-height: 30px;
+      padding: 0;
+    }
+
+    body.mobile-desktop-site #btn-fullscreen {
+      width: 38px;
+      min-width: 38px;
+      padding: 0;
     }
 
     body.mobile-desktop-site .view-toggle {
@@ -2579,6 +2937,20 @@
         </svg>
         <span class="hide-hud-label" data-i18n="btnHideHud">HUD</span>
       </button>
+      <button id="btn-fullscreen" type="button" class="btn-pill btn-icon-top" title="Layar Penuh (F) / Fullscreen (F)" aria-label="Fullscreen" aria-pressed="false">
+        <svg id="icon-fs-enter" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <svg id="icon-fs-exit" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+          <polyline points="4 14 10 14 10 20"></polyline>
+          <polyline points="20 10 14 10 14 4"></polyline>
+          <line x1="14" y1="10" x2="21" y2="3"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
       <div id="lang-toggle" class="segmented lang-toggle" data-state="left" role="group" aria-label="Language">
         <div class="seg-thumb"></div>
         <button data-set-lang="id">ID</button>
@@ -2622,19 +2994,32 @@
         <span>9:16</span>
       </button>
     </div>
+    <div class="rec-fps-row" id="rec-fps-chips" role="group" aria-label="Recording Frame Rate">
+      <span class="rec-fps-label" data-i18n="recFpsLabel">Frame Rate</span>
+      <div class="rec-fps-pills">
+        <button type="button" class="rec-fps-btn" data-rec-fps="30">30 FPS</button>
+        <button type="button" class="rec-fps-btn" data-rec-fps="60">60 FPS</button>
+      </div>
+    </div>
     <button type="button" id="btn-rec-start" class="btn-pill rec-start-btn">
-      <span data-i18n="recBtnStart">● Mulai Rekam</span>
+      <svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="4.5"></circle></svg>
+      <span data-i18n="recBtnStart">Mulai Rekam</span>
     </button>
     <div class="rec-pop-hint" data-i18n="recPopHint">Hanya kanvas 3D yang direkam (HUD bersih).</div>
   </div>
 
   <!-- Draggable Floating REC Indicator (drag anywhere on desktop or mobile!) -->
   <div id="rec-float-pill" class="rec-float-pill glass-strong" role="status" aria-live="polite" title="Geser untuk memindahkan / Drag to move">
-    <span class="rec-drag-grip" aria-hidden="true">⋮⋮</span>
+    <span class="rec-drag-grip" aria-hidden="true">
+      <svg width="9" height="14" viewBox="0 0 10 16" fill="currentColor"><circle cx="2.5" cy="3" r="1.3"></circle><circle cx="7.5" cy="3" r="1.3"></circle><circle cx="2.5" cy="8" r="1.3"></circle><circle cx="7.5" cy="8" r="1.3"></circle><circle cx="2.5" cy="13" r="1.3"></circle><circle cx="7.5" cy="13" r="1.3"></circle></svg>
+    </span>
     <span class="rec-dot"></span>
     <span id="rec-timer" class="rec-float-timer">REC 00:00</span>
     <span id="rec-float-aspect" class="rec-float-aspect">FULL</span>
-    <button type="button" id="btn-rec-stop" class="rec-float-stop" aria-label="Stop Recording">■ <span data-i18n="recBtnStop">Stop</span></button>
+    <button type="button" id="btn-rec-stop" class="rec-float-stop" aria-label="Stop Recording">
+      <svg width="8" height="8" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="1.5"></rect></svg>
+      <span data-i18n="recBtnStop">Stop</span>
+    </button>
   </div>
 
   <div id="rec-toast" class="rec-toast" role="status" aria-live="polite"></div>
@@ -2644,9 +3029,24 @@
     <div class="panel-header">
       <h2 data-i18n="panelTitle">Parameter Eksperimen</h2>
       <div style="display:flex;align-items:center;gap:5px;">
-        <button id="btn-kbd-help" class="btn-pill btn-mini" title="Pintasan Keyboard (?) / Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">⌨</button>
+        <button id="btn-data-sources" type="button" class="btn-pill btn-mini btn-icon-mini" title="Sumber Data &amp; Model Fisika (I) / Data Sources (I)" aria-label="Data Sources and Physics Model">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+        <button id="btn-kbd-help" type="button" class="btn-pill btn-mini btn-icon-mini" title="Panduan &amp; Pintasan (?) / Guide &amp; Shortcuts (?)" aria-label="Guide and Shortcuts">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
         <button id="btn-reset-cam" class="btn-pill btn-mini"><span data-i18n="btnReset">Reset</span></button>
-        <button id="btn-drawer-close" class="btn-pill btn-mini mobile-close-only" aria-label="Tutup Panel / Close">✕</button>
+        <button id="btn-drawer-close" class="btn-pill btn-mini btn-icon-mini mobile-close-only" aria-label="Tutup Panel / Close">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
       </div>
     </div>
 
@@ -2706,6 +3106,12 @@
           </div>
           <span data-i18n="presetHeavyWhatifSub">1.800+ Hadron QGP, v₂ Ekstrem &amp; Jet Quenching (25–100 TeV)</span>
         </button>
+      </div>
+
+      <div class="section-label" data-i18n="secCernSample">Kandidat Event Asli CERN (Open Data)</div>
+      <div class="chip-wrap" id="cern-sample-chips">
+        <button type="button" class="chip" id="btn-sample-h4l" data-cern-sample="h4l"><span class="sample-dot" aria-hidden="true"></span>H → 4ℓ (Run 1)</button>
+        <button type="button" class="chip" id="btn-sample-hyy" data-cern-sample="hyy"><span class="sample-dot" aria-hidden="true"></span>H → γγ (Run 2)</button>
       </div>
 
       <div class="section-label" data-i18n="secPhysics">Parameter Fisika</div>
@@ -3004,7 +3410,7 @@
         <span class="card-title" data-i18n="cxFacTitle">Inspektor Fasilitas</span>
         <div style="display:flex;align-items:center;gap:5px;">
           <span id="fac-type-badge" class="mode-pill-badge reco">LHC</span>
-          <button type="button" class="btn-pill btn-mini mobile-only btn-card-min" aria-label="Minimize">✕</button>
+          <button type="button" class="btn-pill btn-mini btn-icon-mini mobile-only btn-card-min" aria-label="Minimize"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
         </div>
       </div>
       <div id="facility-body"></div>
@@ -3015,7 +3421,7 @@
         <span class="card-title" data-i18n="cvTelTitle">Inspektor Situs &amp; Cavern</span>
         <div style="display:flex;align-items:center;gap:5px;">
           <span id="cv-site-badge" class="mode-pill-badge reco">POINT 8</span>
-          <button type="button" class="btn-pill btn-mini mobile-only btn-card-min" aria-label="Minimize">✕</button>
+          <button type="button" class="btn-pill btn-mini btn-icon-mini mobile-only btn-card-min" aria-label="Minimize"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
         </div>
       </div>
       <div id="cavern-body"></div>
@@ -3026,7 +3432,7 @@
         <span class="card-title" data-i18n="amTelTitle">Telemetri Antimatter</span>
         <div style="display:flex;align-items:center;gap:5px;">
           <span id="am-stage-badge" class="mode-pill-badge reco">AD / ELENA</span>
-          <button type="button" class="btn-pill btn-mini mobile-only btn-card-min" aria-label="Minimize">✕</button>
+          <button type="button" class="btn-pill btn-mini btn-icon-mini mobile-only btn-card-min" aria-label="Minimize"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
         </div>
       </div>
       <div id="antimatter-body"></div>
@@ -3035,9 +3441,9 @@
       <div class="card-top">
         <span class="card-title" data-i18n="telTitle">Inspeksi Jejak &amp; Massa</span>
         <div style="display:flex;align-items:center;gap:5px;">
-          <span id="tel-mode-badge" class="mode-pill-badge reco">RECO</span>
+          <button type="button" id="tel-mode-badge" class="mode-pill-badge reco" title="Klik untuk tukar Truth / Reco • Click to switch Truth / Reco" aria-label="Switch Truth or Reco mode"><span id="tel-mode-text">RECO</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg></button>
           <button id="btn-multiselect" class="btn-pill btn-mini" data-i18n="btnMulti">Multi</button>
-          <button type="button" class="btn-pill btn-mini mobile-only btn-card-min" aria-label="Minimize">✕</button>
+          <button type="button" class="btn-pill btn-mini btn-icon-mini mobile-only btn-card-min" aria-label="Minimize"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
         </div>
       </div>
       <div id="telemetry-body"></div>
@@ -3094,14 +3500,32 @@
     <span data-i18n="btnShowHud">Tampilkan HUD</span>
   </button>
 
-  <!-- Bottom Bullet-Time Playback Bar -->
+  <!-- Bottom Bullet-Time & Universal Play/Pause Playback Bar -->
   <footer class="timeline-bar glass">
-    <button id="btn-play" class="btn-pill primary" style="min-width:74px;">
+    <button id="btn-play" class="btn-pill primary" style="min-width:78px;" title="Jeda / Putar (Space) • Pause / Play (Space)" aria-pressed="false">
+      <svg id="icon-pause" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+      <svg id="icon-play" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
       <span id="play-label" data-i18n="btnPause">Jeda</span>
     </button>
+    <span id="sim-idle-badge" class="sim-idle-badge" aria-live="polite">
+      <span class="idle-dot" aria-hidden="true"></span>
+      <span id="sim-idle-label" data-i18n="simActive">Aktif</span>
+    </span>
     <input id="slider-time" type="range" min="-3.5" max="24.0" step="0.05" value="-3.5" />
     <span id="val-time" class="time-readout">-3.50 ns</span>
     <button id="btn-speed" class="btn-pill speed-btn">0.5×</button>
+    <button id="btn-audio" type="button" class="btn-pill btn-icon-mini btn-audio-toggle" title="Suara Simulasi / Sonifikasi (A) • Simulation Audio (A)" aria-label="Toggle Simulation Audio" aria-pressed="false">
+      <svg id="icon-audio-off" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg id="icon-audio-on" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
   </footer>
 
   <!-- Comprehensive Export Popover Modal -->
@@ -3112,7 +3536,7 @@
           <h3 id="export-modal-title" data-i18n="expTitle">Ekspor Data &amp; Media Simulasi</h3>
           <p data-i18n="expSub">Unduh dataset kinematika Truth/Reco, gambar HD, video, atau file HTML mandiri.</p>
         </div>
-        <button id="btn-export-close" class="btn-pill btn-mini" aria-label="Close">✕</button>
+        <button id="btn-export-close" class="btn-pill btn-mini btn-icon-mini" aria-label="Close"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
 
       <div class="export-list">
@@ -3175,7 +3599,19 @@
           <span id="exp-video-badge" class="export-badge">VIDEO</span>
         </button>
 
-        <!-- 5. Standalone HTML -->
+        <!-- 5. Shareable Deep-Link URL -->
+        <button id="exp-share-link" class="export-item">
+          <div class="export-item-left">
+            <span class="export-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+            <div class="export-text">
+              <strong data-i18n="expShareTitle">Salin Link Tampilan Ini</strong>
+              <span data-i18n="expShareDesc">Buat tautan langsung ke tampilan, situs, &amp; preset yang sedang dibuka.</span>
+            </div>
+          </div>
+          <span class="export-badge">URL</span>
+        </button>
+
+        <!-- 6. Standalone HTML -->
         <button id="exp-html" class="export-item">
           <div class="export-item-left">
             <span class="export-icon html">&lt;/&gt;</span>
@@ -3188,30 +3624,92 @@
         </button>
       </div>
 
+      <div id="export-confirm-bar" class="export-confirm-bar" role="region" aria-live="polite">
+        <div class="export-confirm-info">
+          <strong data-i18n="expConfirmTitle">Konfirmasi Unduhan</strong>
+          <span id="export-confirm-file">file.json</span>
+        </div>
+        <div class="export-confirm-actions">
+          <button type="button" id="btn-cancel-download" class="btn-pill btn-mini" data-i18n="expConfirmCancel">Batal</button>
+          <button type="button" id="btn-confirm-download" class="btn-pill btn-mini primary" data-i18n="expConfirmOk">Unduh</button>
+        </div>
+      </div>
+
       <div id="export-status" class="export-status" role="status" aria-live="polite"></div>
     </div>
   </div>
 
-  <!-- Keyboard Shortcuts Modal -->
+  <!-- Guide & Keyboard Shortcuts Modal -->
   <div id="kbd-backdrop" class="export-backdrop" role="dialog" aria-modal="true" aria-labelledby="kbd-modal-title">
     <div class="export-modal glass-strong">
       <div class="export-head">
         <div>
-          <h3 id="kbd-modal-title" data-i18n="kbdTitle">Pintasan Keyboard Desktop</h3>
-          <p data-i18n="kbdSub">Kontrol cepat kamera, mode tampilan, dan simulasi tanpa klik mouse.</p>
+          <h3 id="kbd-modal-title" data-i18n="kbdTitle">Panduan &amp; Pintasan</h3>
+          <p data-i18n="kbdSub">Panduan singkat navigasi 3D serta pintasan keyboard untuk kamera, mode, dan kontrol simulasi.</p>
         </div>
-        <button id="btn-kbd-close" class="btn-pill btn-mini" aria-label="Close">✕</button>
+        <button id="btn-kbd-close" class="btn-pill btn-mini btn-icon-mini" aria-label="Close"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
+      <div class="guide-tips">
+        <div class="guide-tip">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span data-i18n="guideTipNav">Geser (klik kiri/1 jari) untuk memutar kamera, scroll/cubit untuk zoom, klik kanan/2 jari untuk menggeser fokus.</span>
+        </div>
+        <div class="guide-tip">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span data-i18n="guideTipInspect">Di tab Detector, klik partikel (atau tekan Multi) untuk menghitung massa invarian (M_inv) pasangan jejak.</span>
+        </div>
+        <div class="guide-tip">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8h6l-4.8 3.6 1.8 5.8L12 14.6 7.1 18.2l1.8-5.8L4.1 8.8h6z"/></svg>
+          <span data-i18n="guideTipModes">Ketuk badge Truth/Reco (M) untuk membandingkan partikel murni vs. detektor, atau HUD (Z) / Layar Penuh (F) untuk tampilan bersih.</span>
+        </div>
+      </div>
+      <div class="guide-subhead" data-i18n="kbdGridHead">Pintasan Keyboard (Desktop)</div>
       <div class="kbd-grid">
         <div class="kbd-row"><span data-i18n="kbdSpace">Jeda / Putar / Auto</span><kbd class="kbd-key">Space</kbd></div>
         <div class="kbd-row"><span data-i18n="kbdCollide">Tabrakkan / Anihilasi</span><kbd class="kbd-key">C</kbd></div>
         <div class="kbd-row"><span data-i18n="kbdReset">Reset Kamera</span><kbd class="kbd-key">R</kbd></div>
+        <div class="kbd-row"><span data-i18n="kbdFullscreen">Mode Layar Penuh</span><kbd class="kbd-key">F</kbd></div>
         <div class="kbd-row"><span data-i18n="kbdDrawer">Buka / Tutup Kontrol</span><kbd class="kbd-key">H</kbd></div>
         <div class="kbd-row"><span data-i18n="kbdHud">Sembunyikan / Tampilkan HUD</span><kbd class="kbd-key">Z</kbd></div>
         <div class="kbd-row"><span data-i18n="kbdTheme">Diorama Siang / Gelap</span><kbd class="kbd-key">T</kbd></div>
+        <div class="kbd-row"><span data-i18n="kbdMode">Tukar Mode Truth / Reco</span><kbd class="kbd-key">M</kbd></div>
+        <div class="kbd-row"><span data-i18n="kbdAudio">Suara Simulasi (Hibrida)</span><kbd class="kbd-key">A</kbd></div>
         <div class="kbd-row"><span data-i18n="kbdViews">Pindah Tab Mode</span><kbd class="kbd-key">1–4</kbd></div>
+        <div class="kbd-row"><span data-i18n="kbdSources">Info &amp; Sumber Data</span><kbd class="kbd-key">I</kbd></div>
+        <div class="kbd-row"><span data-i18n="kbdExport">Buka Menu Ekspor</span><kbd class="kbd-key">E</kbd></div>
         <div class="kbd-row"><span data-i18n="kbdHelp">Tampilkan Bantuan Ini</span><kbd class="kbd-key">?</kbd></div>
         <div class="kbd-row"><span data-i18n="kbdEsc">Tutup Popover / Modal</span><kbd class="kbd-key">Esc</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Sources & Physics Model Modal -->
+  <div id="sources-backdrop" class="export-backdrop" role="dialog" aria-modal="true" aria-labelledby="sources-modal-title">
+    <div class="export-modal glass-strong">
+      <div class="export-head">
+        <div>
+          <h3 id="sources-modal-title" data-i18n="srcTitle">Sumber Data &amp; Model Fisika</h3>
+          <p data-i18n="srcSub">Referensi spesifikasi publik CERN, PDG, dan cakupan model simulasi.</p>
+        </div>
+        <button id="btn-sources-close" class="btn-pill btn-mini btn-icon-mini" aria-label="Close"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="sources-list">
+        <div class="sources-card">
+          <strong data-i18n="srcComplexHead">1. Kompleks, Injektor &amp; Cavern CERN</strong>
+          <p data-i18n="srcComplexBody">Ukuran cincin LHC 27 km (Run 3: 13.6 TeV), rantai injektor (LINAC 4/3, PSB, LEIR, PS, SPS), kedalaman cavern eksperimen (ALICE −56 m, ATLAS −92 m, CMS/LHCb −100 m), serta studi konsep FCC-hh 91 km merujuk publikasi &amp; denah terbuka CERN.</p>
+        </div>
+        <div class="sources-card">
+          <strong data-i18n="srcPhysicsHead">2. Massa Partikel (PDG) &amp; Detektor</strong>
+          <p data-i18n="srcPhysicsBody">Massa resonansi (H⁰ 125.1 GeV, Z⁰ 91.19 GeV, W± 80.38 GeV, t 172.7 GeV, J/ψ 3.10 GeV, B⁰ 5.28 GeV) mengikuti Particle Data Group. Pembelokan lintasan memakai medan solenoid CMS (3.8 T + return yoke) &amp; dipol vertikal LHCb (4 Tm).</p>
+        </div>
+        <div class="sources-card">
+          <strong data-i18n="srcAntiHead">3. Antimatter Factory &amp; Kandungan Open Data</strong>
+          <p data-i18n="srcAntiBody">Siklus AD (182 m) → ELENA (31 m, 100 keV) → Penning Trap ALPHA (&lt; 0.5 K) dan laju produksi riil (~1.2 pg/bulan) mengikuti referensi resmi CERN. Tombol kandidat CERN Run 1/Run 2 memuat event contoh bergaya publikasi CERN Open Data.</p>
+        </div>
+        <div class="sources-card disclaimer">
+          <strong data-i18n="srcScopeHead">4. Batasan Model (Edukasi Interaktif)</strong>
+          <p data-i18n="srcScopeBody">Tumbukan dihitung secara parametrik (4-vektor relativistik + Gaussian detector smearing) agar berjalan mulus 60 FPS di browser, bukan pengganti simulasi shower GEANT4/Pythia atau dataset mentah riset. Pipa berkas aslinya vakum ultra-tinggi (hening); suara opsional merupakan sonifikasi data hibrida.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -3248,6 +3746,8 @@
         btnReset: 'Reset',
         btnPlay: 'Putar',
         btnPause: 'Jeda',
+        simActive: 'Aktif',
+        simIdle: 'Idle • Hemat Daya',
         btnMulti: 'Multi',
         btnClear: 'Bersih',
         btnLogHist: '+ Log',
@@ -3332,6 +3832,20 @@
         expVidStopDesc: 'Rekaman sedang berjalan. Klik untuk menyimpan video ke perangkat.',
         expHtmlTitle: 'Unduh Aplikasi HTML Mandiri',
         expHtmlDesc: 'Simpan salinan bersih single-file .html untuk dijalankan langsung di browser.',
+        expShareTitle: 'Salin Link Tampilan Ini',
+        expShareDesc: 'Buat tautan langsung ke tampilan, situs, & preset yang sedang dibuka.',
+        msgShareOk: 'Link tampilan berhasil disalin ke clipboard.',
+        secCernSample: 'Kandidat Event Asli CERN (Open Data)',
+        srcTitle: 'Sumber Data & Model Fisika',
+        srcSub: 'Referensi spesifikasi publik CERN, PDG, dan cakupan model simulasi.',
+        srcComplexHead: '1. Kompleks, Injektor & Cavern CERN',
+        srcComplexBody: 'Ukuran cincin LHC 27 km (Run 3: 13.6 TeV), rantai injektor (LINAC 4/3, PSB, LEIR, PS, SPS), kedalaman cavern eksperimen (ALICE −56 m, ATLAS −92 m, CMS/LHCb −100 m), serta studi konsep FCC-hh 91 km merujuk publikasi & denah terbuka CERN.',
+        srcPhysicsHead: '2. Massa Partikel (PDG) & Detektor',
+        srcPhysicsBody: 'Massa resonansi (H⁰ 125.1 GeV, Z⁰ 91.19 GeV, W± 80.38 GeV, t 172.7 GeV, J/ψ 3.10 GeV, B⁰ 5.28 GeV) mengikuti Particle Data Group. Pembelokan lintasan memakai medan solenoid CMS (3.8 T + return yoke) & dipol vertikal LHCb (4 Tm).',
+        srcAntiHead: '3. Antimatter Factory & Contoh Open Data',
+        srcAntiBody: 'Siklus AD (182 m) → ELENA (31 m, 100 keV) → Penning Trap ALPHA (< 0.5 K) dan laju produksi riil (~1.2 pg/bulan) mengikuti referensi resmi CERN. Tombol kandidat CERN Run 1/Run 2 memuat event contoh bergaya publikasi CERN Open Data.',
+        srcScopeHead: '4. Batasan Model (Edukasi Interaktif)',
+        srcScopeBody: 'Tumbukan dihitung secara parametrik (4-vektor relativistik + Gaussian detector smearing) agar berjalan mulus 60 FPS di browser, bukan pengganti simulasi shower GEANT4/Pythia atau dataset mentah riset. Pipa berkas aslinya vakum ultra-tinggi (hening); suara opsional merupakan sonifikasi data hibrida.',
         msgJsonOk: 'File JSON event & histogram berhasil diunduh.',
         msgCsvTracksOk: 'File CSV seluruh jejak partikel berhasil diunduh.',
         msgCsvHistOk: 'File CSV histogram massa invarian berhasil diunduh.',
@@ -3343,21 +3857,34 @@
         msgHtmlOk: 'Salinan file tunggal particle-accelerator-3d.html berhasil diunduh.',
         recPopTitle: 'Rekam Kanvas 3D',
         recOptFull: 'Penuh',
-        recBtnStart: '● Mulai Rekam',
+        recFpsLabel: 'Frame Rate',
+        expConfirmTitle: 'Konfirmasi Unduhan',
+        expConfirmCancel: 'Batal',
+        expConfirmOk: 'Unduh',
+        recBtnStart: 'Mulai Rekam',
         recBtnStop: 'Stop',
         recPopHint: 'Hanya kanvas 3D yang direkam (HUD bersih).',
         recDragTitle: 'Geser untuk memindahkan indikator REC',
-        kbdTitle: 'Pintasan Keyboard Desktop',
-        kbdSub: 'Kontrol cepat kamera, mode tampilan, dan simulasi tanpa klik mouse.',
-        kbdSpace: 'Jeda / Putar / Auto',
+        kbdTitle: 'Panduan & Pintasan',
+        kbdSub: 'Panduan singkat navigasi 3D serta pintasan keyboard untuk kamera, mode, dan kontrol simulasi.',
+        guideTipNav: 'Geser (klik kiri/1 jari) untuk memutar kamera, scroll/cubit untuk zoom, klik kanan/2 jari untuk menggeser fokus.',
+        guideTipInspect: 'Di tab Detector, klik partikel (atau tekan Multi) untuk menghitung massa invarian (M_inv) pasangan jejak.',
+        guideTipModes: 'Ketuk badge Truth/Reco (M) untuk membandingkan partikel murni vs. detektor, atau HUD (Z) / Layar Penuh (F) untuk tampilan bersih.',
+        kbdGridHead: 'Pintasan Keyboard (Desktop)',
+        kbdSpace: 'Jeda / Putar (Semua Mode)',
         kbdCollide: 'Tabrakkan / Anihilasi',
         kbdReset: 'Reset Kamera',
+        kbdFullscreen: 'Mode Layar Penuh',
         kbdDrawer: 'Buka / Tutup Kontrol',
         kbdHud: 'Sembunyikan / Tampilkan HUD',
         btnHideHud: 'HUD',
         btnShowHud: 'Tampilkan HUD',
         kbdTheme: 'Diorama Siang / Gelap',
+        kbdMode: 'Tukar Mode Truth / Reco',
+        kbdAudio: 'Suara Simulasi (Hibrida)',
         kbdViews: 'Pindah Tab Mode',
+        kbdSources: 'Info & Sumber Data',
+        kbdExport: 'Buka Menu Ekspor',
         kbdHelp: 'Tampilkan Bantuan Ini',
         kbdEsc: 'Tutup Popover / Modal',
         viewComplex: 'Kompleks',
@@ -3464,6 +3991,8 @@
         btnReset: 'Reset',
         btnPlay: 'Play',
         btnPause: 'Pause',
+        simActive: 'Live',
+        simIdle: 'Idle • Power Save',
         btnMulti: 'Multi',
         btnClear: 'Clear',
         btnLogHist: '+ Log',
@@ -3548,6 +4077,20 @@
         expVidStopDesc: 'Recording in progress. Click to finalize and save video to your device.',
         expHtmlTitle: 'Download Standalone HTML',
         expHtmlDesc: 'Save a clean single-file .html copy ready to run locally in any browser.',
+        expShareTitle: 'Copy Current View Link',
+        expShareDesc: 'Create a direct link to the active view, site, and event preset.',
+        msgShareOk: 'View URL copied to clipboard.',
+        secCernSample: 'CERN Open Data Candidate Events',
+        srcTitle: 'Data Sources & Physics Model',
+        srcSub: 'Public CERN specifications, PDG constants, and simulation scope.',
+        srcComplexHead: '1. CERN Complex, Injectors & Caverns',
+        srcComplexBody: 'The 27 km LHC ring (Run 3: 13.6 TeV), injector chain (LINAC 4/3, PSB, LEIR, PS, SPS), cavern depths (ALICE −56 m, ATLAS −92 m, CMS/LHCb −100 m), and 91 km FCC-hh concept overlay follow public CERN references and layouts.',
+        srcPhysicsHead: '2. Particle Masses (PDG) & Detectors',
+        srcPhysicsBody: 'Resonance masses (H⁰ 125.1 GeV, Z⁰ 91.19 GeV, W± 80.38 GeV, t 172.7 GeV, J/ψ 3.10 GeV, B⁰ 5.28 GeV) follow the Particle Data Group. Bending models the CMS solenoid (3.8 T + return yoke) and LHCb vertical dipole (4 Tm).',
+        srcAntiHead: '3. Antimatter Factory & Open Data Samples',
+        srcAntiBody: 'The AD (182 m) → ELENA (31 m, 100 keV) → ALPHA Penning Trap (< 0.5 K) cycle and ~1.2 pg/month output match CERN public figures. The CERN Run 1/Run 2 sample buttons load candidate events styled after CERN Open Data publications.',
+        srcScopeHead: '4. Model Scope (Interactive Education)',
+        srcScopeBody: 'Collisions use a parametric 60 FPS relativistic 4-vector + Gaussian smearing model for browser performance rather than raw CERN Open Data .root streams or full GEANT4/Pythia showers. Real beam pipes operate in ultra-high vacuum (silent); optional audio uses hybrid data sonification.',
         msgJsonOk: 'Event & histogram JSON downloaded successfully.',
         msgCsvTracksOk: 'Current event tracks CSV downloaded successfully.',
         msgCsvHistOk: 'Cumulative invariant mass histogram CSV downloaded.',
@@ -3559,21 +4102,34 @@
         msgHtmlOk: 'Standalone single-file particle-accelerator-3d.html downloaded.',
         recPopTitle: 'Record 3D Canvas',
         recOptFull: 'Full',
-        recBtnStart: '● Start Recording',
+        recFpsLabel: 'Frame Rate',
+        expConfirmTitle: 'Confirm Download',
+        expConfirmCancel: 'Cancel',
+        expConfirmOk: 'Download',
+        recBtnStart: 'Start Recording',
         recBtnStop: 'Stop',
         recPopHint: 'Records clean 3D canvas only (HUD excluded).',
         recDragTitle: 'Drag to move REC indicator',
-        kbdTitle: 'Desktop Keyboard Shortcuts',
-        kbdSub: 'Quickly control camera, view modes, and simulation without mouse clicks.',
-        kbdSpace: 'Play / Pause / Auto',
+        kbdTitle: 'Guide & Shortcuts',
+        kbdSub: 'Quick 3D navigation guide plus keyboard shortcuts for camera, view modes, and simulation controls.',
+        guideTipNav: 'Drag (left-click / 1 finger) to orbit, scroll / pinch to zoom, and right-drag / 2 fingers to pan.',
+        guideTipInspect: 'In the Detector tab, click tracks (or toggle Multi) to inspect kinematics and invariant mass (M_inv).',
+        guideTipModes: 'Click the Truth/Reco badge (M) to compare truth vs. smeared tracks, or use HUD (Z) and Fullscreen (F) for a clean view.',
+        kbdGridHead: 'Keyboard Shortcuts (Desktop)',
+        kbdSpace: 'Pause / Play (All Views)',
         kbdCollide: 'Collide / Annihilate',
         kbdReset: 'Reset Camera',
+        kbdFullscreen: 'Toggle Fullscreen',
         kbdDrawer: 'Toggle Control Drawer',
         kbdHud: 'Hide / Show All HUD',
         btnHideHud: 'HUD',
         btnShowHud: 'Show HUD',
         kbdTheme: 'Daylight / Dark Diorama',
+        kbdMode: 'Switch Truth / Reco',
+        kbdAudio: 'Toggle Hybrid Audio',
         kbdViews: 'Switch View Tabs',
+        kbdSources: 'Data Sources & Info',
+        kbdExport: 'Open Export Menu',
         kbdHelp: 'Toggle Shortcuts Help',
         kbdEsc: 'Close Popover / Modal',
         viewComplex: 'Complex',
@@ -4375,7 +4931,7 @@
       }
     }
 
-    function decayTwoBody(parentP4, m1, m2) {
+    function decayTwoBody(parentP4, m1, m2, rng = Math.random) {
       const M = parentP4.mass;
       let safeM1 = Math.max(0, m1);
       let safeM2 = Math.max(0, m2);
@@ -4392,9 +4948,9 @@
       const E1 = Math.sqrt(pStar * pStar + safeM1 * safeM1);
       const E2 = Math.sqrt(pStar * pStar + safeM2 * safeM2);
 
-      const cosTheta = 2 * Math.random() - 1;
+      const cosTheta = 2 * rng() - 1;
       const sinTheta = Math.sqrt(Math.max(0, 1 - cosTheta * cosTheta));
-      const phi = 2 * Math.PI * Math.random();
+      const phi = 2 * Math.PI * rng();
 
       const px = pStar * sinTheta * Math.cos(phi);
       const py = pStar * sinTheta * Math.sin(phi);
@@ -5000,16 +5556,26 @@
           }
 
         } else if (presetName === 'lhcb_bdecay') {
-          // Phase 4: Authentic LHCb Forward Spectrometer B0 -> J/psi(mu+ mu-) K*0(K+ pi-) with displaced VELO vertex!
+          // Authentic LHCb Forward Spectrometer B0 -> J/psi(mu+ mu-) K*0(K+ pi-) with displaced VELO vertex!
           const pv = { x: 0, y: 0, z: -3.8 };
           const mB0 = 5.2796;
           const mJpsi = sampleBreitWigner(3.0969, 0.008, 3.07, 3.12);
           const mKstar = sampleBreitWigner(0.8955, 0.047, 0.74, 1.06);
 
-          const bPt = (4.8 + Math.random() * 8.5) * eScale;
-          const bEta = 2.45 + Math.random() * 0.95; // Forward cone inside LHCb acceptance (eta 2.0 - 4.9)
-          const bPhi = Math.random() * Math.PI * 2;
-          const bP4 = FourVector.fromPtEtaPhiMass(bPt, bEta, bPhi, mB0);
+          let bP4, jpsiP4, kstarP4, muPlusP4, muMinusP4, kPlusP4, piMinusP4;
+          for (let attempt = 0; attempt < 32; attempt++) {
+            const bPt = (4.2 + Math.random() * 5.2) * eScale;
+            const bEta = attempt < 28 ? (2.75 + Math.random() * 0.90) : (3.05 + Math.random() * 0.35);
+            const bPhi = Math.random() * Math.PI * 2;
+            bP4 = FourVector.fromPtEtaPhiMass(bPt, bEta, bPhi, mB0);
+            [jpsiP4, kstarP4] = decayTwoBody(bP4, mJpsi, mKstar);
+            [muPlusP4, muMinusP4] = decayTwoBody(jpsiP4, 0.1056, 0.1056);
+            [kPlusP4, piMinusP4] = decayTwoBody(kstarP4, 0.4937, 0.1396);
+            const muOk = muPlusP4.eta >= 2.25 && muPlusP4.eta <= 4.75 && muPlusP4.pt >= 1.25
+                      && muMinusP4.eta >= 2.25 && muMinusP4.eta <= 4.75 && muMinusP4.pt >= 1.25;
+            const hadOk = kPlusP4.eta >= 1.95 && piMinusP4.eta >= 1.95;
+            if (muOk && hadOk) break;
+          }
 
           // Displaced B0 decay vertex inside VELO chamber (visually scaled flight 0.55 - 1.05 m along +Z)
           const bP = Math.max(1e-3, bP4.pMag);
@@ -5021,10 +5587,6 @@
           };
           const svTime = flightLen / (C_M_PER_NS * 1.62);
           secondaryVertices.push(sv);
-
-          const [jpsiP4, kstarP4] = decayTwoBody(bP4, mJpsi, mKstar);
-          const [muPlusP4, muMinusP4] = decayTwoBody(jpsiP4, 0.1056, 0.1056);
-          const [kPlusP4, piMinusP4] = decayTwoBody(kstarP4, 0.4937, 0.1396);
 
           const mkSec = (type, q, p4) => {
             const trk = mkTrack(type, q, p4, sv, svTime, true);
@@ -5082,6 +5644,128 @@
         const recoMet = { px: -rPx, py: -rPy, et: Math.hypot(rPx, rPy), phi: Math.atan2(-rPy, -rPx) };
 
         return { presetName, sqrtS_TeV, tracks, secondaryVertices, truthMet, recoMet, candidateMass };
+      }
+
+      static generateCernCandidate(sampleKey, Bz = 3.8) {
+        const isH4l = sampleKey === 'h4l';
+        const presetName = isH4l ? 'higgs_4lepton' : 'higgs_diphoton';
+        const sqrtS_TeV = isH4l ? 8.0 : 13.0;
+        let seed = isH4l ? 194712 : 278820;
+        const sRand = () => {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          return seed / 4294967296;
+        };
+
+        const tracks = [];
+        let idCounter = 1;
+        const mkDet = (type, charge, truthP4) => {
+          const { recoP4, recoCaloE } = DetectorSmearing.smearParticle(type, truthP4, Bz);
+          return {
+            id: `trk_${idCounter++}`,
+            type,
+            charge,
+            truthP4,
+            recoP4,
+            recoCaloE,
+            origin: { x: 0, y: 0, z: 0 },
+            startTime: 0,
+            primary: true
+          };
+        };
+
+        let candidateMass = null;
+        let signalTrackIds = [];
+        let hPt, hEta, hPhi;
+
+        if (isH4l) {
+          hPt = 28.4; hEta = 0.36; hPhi = 0.72;
+          const higgsP4 = FourVector.fromPtEtaPhiMass(hPt, hEta, hPhi, 125.10);
+          const [z1, z2] = decayTwoBody(higgsP4, 91.19, 24.6, sRand);
+          const [muP, muM] = decayTwoBody(z1, 0.1056, 0.1056, sRand);
+          const [eP, eM] = decayTwoBody(z2, 0.000511, 0.000511, sRand);
+          const l1 = mkDet('muon', +1, muP);
+          const l2 = mkDet('muon', -1, muM);
+          const l3 = mkDet('electron', +1, eP);
+          const l4 = mkDet('electron', -1, eM);
+          tracks.push(l1, l2, l3, l4);
+          signalTrackIds = [l1.id, l2.id, l3.id, l4.id];
+          candidateMass = {
+            truth: FourVector.computeInvariantMass([l1.truthP4, l2.truthP4, l3.truthP4, l4.truthP4]),
+            reco: FourVector.computeInvariantMass([l1.recoP4, l2.recoP4, l3.recoP4, l4.recoP4])
+          };
+        } else {
+          hPt = 44.6; hEta = -0.28; hPhi = 1.95;
+          const higgsP4 = FourVector.fromPtEtaPhiMass(hPt, hEta, hPhi, 125.30);
+          const [g1, g2] = decayTwoBody(higgsP4, 0, 0, sRand);
+          const p1 = mkDet('photon', 0, g1);
+          const p2 = mkDet('photon', 0, g2);
+          tracks.push(p1, p2);
+          signalTrackIds = [p1.id, p2.id];
+          candidateMass = {
+            truth: FourVector.computeInvariantMass([p1.truthP4, p2.truthP4]),
+            reco: FourVector.computeInvariantMass([p1.recoP4, p2.recoP4])
+          };
+        }
+
+        // Seeded recoiling hadronic jet + balanced soft tracks
+        const recoilP4 = FourVector.fromPtEtaPhiMass(hPt, -hEta * 0.55, hPhi + Math.PI, 4.5);
+        const nJet = 5;
+        let sumPx = 0, sumPy = 0;
+        for (let i = 0; i < nJet; i++) {
+          const last = i === nJet - 1;
+          let px, py;
+          if (last) {
+            px = recoilP4.px - sumPx;
+            py = recoilP4.py - sumPy;
+          } else {
+            const pt = Math.max(0.8, recoilP4.pt / nJet);
+            const ph = recoilP4.phi + (sRand() - 0.5) * 0.28;
+            px = pt * Math.cos(ph);
+            py = pt * Math.sin(ph);
+            sumPx += px;
+            sumPy += py;
+          }
+          const eta = recoilP4.eta + (sRand() - 0.5) * 0.24;
+          tracks.push(mkDet('hadron', i % 2 === 0 ? 1 : -1, FourVector.fromPtEtaPhiMass(Math.hypot(px, py), eta, Math.atan2(py, px), 0.1396)));
+        }
+        for (let i = 0; i < 6; i++) {
+          const pt = 0.8 + sRand() * 1.9;
+          const ph = sRand() * Math.PI * 2;
+          const e1 = (sRand() - 0.5) * 3.0;
+          const e2 = (sRand() - 0.5) * 3.0;
+          tracks.push(
+            mkDet('hadron', +1, FourVector.fromPtEtaPhiMass(pt, e1, ph, 0.1396)),
+            mkDet('hadron', -1, FourVector.fromPtEtaPhiMass(pt, e2, ph + Math.PI, 0.1396))
+          );
+        }
+
+        let tPx = 0, tPy = 0, rPx = 0, rPy = 0;
+        for (const trk of tracks) {
+          tPx += trk.truthP4.px; tPy += trk.truthP4.py;
+          rPx += trk.recoP4.px; rPy += trk.recoP4.py;
+        }
+        const truthMet = { px: -tPx, py: -tPy, et: Math.hypot(tPx, tPy), phi: Math.atan2(-tPy, -tPx) };
+        const recoMet = { px: -rPx, py: -rPy, et: Math.hypot(rPx, rPy), phi: Math.atan2(-rPy, -rPx) };
+
+        const cernMeta = isH4l
+          ? {
+              id: 'h4l',
+              badge: 'H→4ℓ',
+              titleId: 'Kandidat Open Data • CMS Run 1 (8 TeV)',
+              titleEn: 'Open Data Candidate • CMS Run 1 (8 TeV)',
+              subId: 'Kanal emas H → ZZ* → 2μ 2e (m_inv ≈ 125.1 GeV)',
+              subEn: 'Golden channel H → ZZ* → 2μ 2e (m_inv ≈ 125.1 GeV)'
+            }
+          : {
+              id: 'hyy',
+              badge: 'H→γγ',
+              titleId: 'Kandidat Open Data • LHC Run 2 (13 TeV)',
+              titleEn: 'Open Data Candidate • LHC Run 2 (13 TeV)',
+              subId: 'Kanal difoton H → γγ terisolasi (m_inv ≈ 125.3 GeV)',
+              subEn: 'Isolated diphoton H → γγ candidate (m_inv ≈ 125.3 GeV)'
+            };
+
+        return { presetName, sqrtS_TeV, tracks, secondaryVertices: [], truthMet, recoMet, candidateMass, signalTrackIds, cernMeta };
       }
     }
 
@@ -6195,10 +6879,12 @@
     // 9. RAYCASTING TRACK SELECTION MANAGER
     // =========================================================================
     class TrackSelectionManager {
-      constructor({ camera, domElement, onChange }) {
+      constructor({ camera, domElement, onChange, onRender, onTrackSelect }) {
         this.camera = camera;
         this.domElement = domElement;
         this.onChange = onChange;
+        this.onRender = onRender;
+        this.onTrackSelect = onTrackSelect;
 
         this.raycaster = new THREE.Raycaster();
         this.raycaster.params.Line.threshold = 0.11;
@@ -6293,6 +6979,9 @@
 
           this.syncHighlights();
           this.emit();
+          if (this.onTrackSelect && this.selectedIds.has(hitId)) {
+            this.onTrackSelect(this.registry.get(hitId)?.track);
+          }
         });
       }
 
@@ -6323,6 +7012,7 @@
           entry.lineObj.material.uniforms.uHighlight.value = isSel ? 1.0 : isHov ? 0.45 : 0.0;
           entry.lineObj.renderOrder = isSel ? 20 : isHov ? 10 : 2;
         }
+        if (this.onRender) this.onRender();
       }
 
       emit() {
@@ -6333,6 +7023,375 @@
         const recoMass = FourVector.computeInvariantMass(tracks.map((t) => t.recoP4));
         const netCharge = tracks.reduce((s, t) => s + t.charge, 0);
         this.onChange({ tracks, truthMass, recoMass, netCharge });
+      }
+    }
+
+    // =========================================================================
+    // 9A2. HYBRID WEB AUDIO ENGINE (Default OFF + CERN Sonification + Recording)
+    // =========================================================================
+    class HybridAudioEngine {
+      constructor() {
+        this.enabled = false;
+        this.ctx = null;
+        this.masterGain = null;
+        this.compressor = null;
+        this.recDest = null;
+        this.keepAliveSrc = null;
+        this.keepAliveGain = null;
+        this.noiseBuf = null;
+        this.isRecording = false;
+        this.approachFired = false;
+        this.impactFired = false;
+        this.eventVoices = [];
+        this.lastTimeSeen = -10;
+      }
+
+      isEnabled() {
+        return this.enabled;
+      }
+
+      ensureContext() {
+        if (this.ctx) return this.ctx;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        const ctx = new AudioCtx();
+        const compressor = ctx.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-14, ctx.currentTime);
+        compressor.knee.setValueAtTime(14, ctx.currentTime);
+        compressor.ratio.setValueAtTime(5, ctx.currentTime);
+        compressor.attack.setValueAtTime(0.003, ctx.currentTime);
+        compressor.release.setValueAtTime(0.14, ctx.currentTime);
+
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0, ctx.currentTime);
+
+        const recDest = ctx.createMediaStreamDestination();
+        masterGain.connect(compressor);
+        compressor.connect(ctx.destination);
+        compressor.connect(recDest);
+
+        const len = Math.floor(ctx.sampleRate * 0.35);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          data[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + white * 0.18) * 1.4));
+        }
+
+        this.ctx = ctx;
+        this.masterGain = masterGain;
+        this.compressor = compressor;
+        this.recDest = recDest;
+        this.noiseBuf = buf;
+        return ctx;
+      }
+
+      setEnabled(next, playingNow = true) {
+        this.enabled = Boolean(next);
+        if (this.enabled) {
+          const ctx = this.ensureContext();
+          if (!ctx) {
+            this.enabled = false;
+            return false;
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          const now = ctx.currentTime;
+          this.masterGain.gain.cancelScheduledValues(now);
+          this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+          this.masterGain.gain.linearRampToValueAtTime(0.58, now + 0.04);
+          this.playUiPing(587.33, 0.08, 'sine');
+          if (!playingNow && !this.isRecording) {
+            setTimeout(() => {
+              if (this.enabled && !state.playing && !this.isRecording && this.ctx?.state === 'running') {
+                this.ctx.suspend().catch(() => {});
+              }
+            }, 220);
+          }
+          return true;
+        }
+        if (this.ctx && this.masterGain) {
+          const now = this.ctx.currentTime;
+          this.masterGain.gain.cancelScheduledValues(now);
+          this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+          this.masterGain.gain.linearRampToValueAtTime(0.0, now + 0.05);
+          setTimeout(() => {
+            if (!this.enabled && !this.isRecording && this.ctx && this.ctx.state === 'running') {
+              this.ctx.suspend().catch(() => {});
+            }
+          }, 80);
+        }
+        return false;
+      }
+
+      syncActivityState(playing, hidden) {
+        if (!this.ctx || !this.enabled) return;
+        if (hidden || (!playing && !this.isRecording)) {
+          if (this.ctx.state === 'running') {
+            this.ctx.suspend().catch(() => {});
+          }
+        } else if (this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      getRecordingStream() {
+        if (!this.enabled) return null;
+        const ctx = this.ensureContext();
+        if (!ctx || !this.recDest) return null;
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        this.setRecordingActive(true);
+        return this.recDest.stream;
+      }
+
+      setRecordingActive(active) {
+        this.isRecording = Boolean(active);
+        if (!this.ctx || !this.recDest) return;
+        if (this.isRecording) {
+          if (!this.keepAliveSrc && typeof this.ctx.createConstantSource === 'function') {
+            const c = this.ctx.createConstantSource();
+            const g = this.ctx.createGain();
+            c.offset.value = 0;
+            g.gain.value = 0.00001;
+            c.connect(g);
+            g.connect(this.recDest);
+            c.start();
+            this.keepAliveSrc = c;
+            this.keepAliveGain = g;
+          }
+        } else {
+          if (this.keepAliveSrc) {
+            try { this.keepAliveSrc.stop(); } catch {}
+            try { this.keepAliveSrc.disconnect(); } catch {}
+            try { this.keepAliveGain?.disconnect(); } catch {}
+            this.keepAliveSrc = null;
+            this.keepAliveGain = null;
+          }
+          if ((!this.enabled || !state.playing) && this.ctx.state === 'running') {
+            this.ctx.suspend().catch(() => {});
+          }
+        }
+      }
+
+      prepareEvent(ev, presetName) {
+        this.approachFired = false;
+        this.impactFired = false;
+        this.lastTimeSeen = -10;
+        this.eventVoices = [];
+        if (!ev || !ev.tracks) return;
+
+        const rankType = (tp) => (tp === 'photon' || tp === 'electron' ? 3 : tp === 'muon' ? 2 : 1);
+        const sorted = [...ev.tracks]
+          .filter((tr) => tr.type !== 'neutrino')
+          .sort((a, b) => (rankType(b.type) * 100 + (b.reco?.pt || 0)) - (rankType(a.type) * 100 + (a.reco?.pt || 0)));
+
+        const maxVoices = isHeavyIonPreset(presetName) ? 12 : 10;
+        for (let i = 0; i < Math.min(maxVoices, sorted.length); i++) {
+          const tr = sorted[i];
+          const pt = Math.max(1, tr.reco?.pt || tr.truth?.pt || 10);
+          const delayT = tr.type === 'muon' ? 0.85 : (tr.type === 'photon' || tr.type === 'electron' ? 0.38 : 0.48);
+          this.eventVoices.push({
+            triggerT: (tr.startTime || 0) + delayT + (i * 0.14),
+            type: tr.type,
+            pt,
+            eta: tr.reco?.eta || 0,
+            isSignal: Boolean(tr.isSignal),
+            fired: false
+          });
+        }
+      }
+
+      tickDetector(t, playing, speed, sqrtS, presetName, isReco) {
+        if (!this.enabled || !this.ctx || !playing) {
+          this.lastTimeSeen = t;
+          return;
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+
+        if (t < -0.2 && this.lastTimeSeen >= 0) {
+          this.approachFired = false;
+          this.impactFired = false;
+          this.eventVoices.forEach((v) => { v.fired = false; });
+        }
+
+        if (!this.approachFired && t >= -3.45 && t < -0.25) {
+          this.approachFired = true;
+          const remainingT = Math.max(0.15, (0 - t) / (5.5 * Math.max(0.15, speed)));
+          this.playApproachSweep(Math.min(1.6, remainingT));
+        }
+
+        if (!this.impactFired && t >= 0.0) {
+          this.impactFired = true;
+          this.playImpactBurst(sqrtS, presetName, isReco);
+        }
+
+        for (const v of this.eventVoices) {
+          if (!v.fired && t >= v.triggerT) {
+            v.fired = true;
+            this.playParticleVoice(v, presetName, isReco);
+          }
+        }
+        this.lastTimeSeen = t;
+      }
+
+      playUiPing(freq = 640, gainPeak = 0.08, type = 'sine') {
+        if (!this.enabled || !this.ctx || !this.masterGain) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.18, now + 0.09);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(gainPeak, now + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+        osc.connect(g);
+        g.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+
+      playApproachSweep(durSec = 0.55) {
+        if (!this.enabled || !this.ctx || !this.masterGain) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(520, now + durSec);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.075, now + durSec * 0.7);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
+        osc.connect(g);
+        g.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + durSec + 0.02);
+      }
+
+      playImpactBurst(sqrtS = 13.6, presetName = 'higgs_diphoton', isReco = true) {
+        if (!this.enabled || !this.ctx || !this.masterGain) return;
+        const now = this.ctx.currentTime;
+        const isHI = isHeavyIonPreset(presetName);
+        const energyNorm = Math.min(1.0, Math.log10(Math.max(1.5, sqrtS)) / Math.log10(100));
+
+        const sub = this.ctx.createOscillator();
+        const subG = this.ctx.createGain();
+        sub.type = 'sine';
+        const fStart = (isHI ? 105 : 132) + energyNorm * 28;
+        const fEnd = isHI ? 32 : 42;
+        const decay = isHI ? 0.34 : 0.21;
+        sub.frequency.setValueAtTime(fStart, now);
+        sub.frequency.exponentialRampToValueAtTime(fEnd, now + decay);
+        subG.gain.setValueAtTime(0.0001, now);
+        subG.gain.linearRampToValueAtTime(isHI ? 0.55 : 0.42, now + 0.008);
+        subG.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+        sub.connect(subG);
+        subG.connect(this.masterGain);
+        sub.start(now);
+        sub.stop(now + decay + 0.02);
+
+        if (this.noiseBuf) {
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuf;
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(isHI ? 680 : 1280, now);
+          bp.Q.value = isReco ? 1.8 : 2.8;
+          const nG = this.ctx.createGain();
+          nG.gain.setValueAtTime(0.0001, now);
+          nG.gain.linearRampToValueAtTime(isHI ? 0.36 : 0.24, now + 0.004);
+          nG.gain.exponentialRampToValueAtTime(0.0001, now + (isHI ? 0.22 : 0.095));
+          src.connect(bp);
+          bp.connect(nG);
+          nG.connect(this.masterGain);
+          src.start(now);
+          src.stop(now + 0.25);
+        }
+      }
+
+      playParticleVoice(v, presetName, isReco = true) {
+        if (!this.enabled || !this.ctx || !this.masterGain) return;
+        const now = this.ctx.currentTime;
+        const ptNorm = Math.max(0, Math.min(1, Math.log10(Math.max(1, v.pt)) / 2.6));
+        const panVal = Math.max(-0.65, Math.min(0.65, (v.eta || 0) * 0.22));
+        const outNode = typeof this.ctx.createStereoPanner === 'function'
+          ? (() => { const p = this.ctx.createStereoPanner(); p.pan.setValueAtTime(panVal, now); p.connect(this.masterGain); return p; })()
+          : this.masterGain;
+
+        if (v.type === 'photon' || v.type === 'electron') {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          const baseFreq = (v.type === 'photon' ? 680 : 520) + ptNorm * 720;
+          osc.type = isReco ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.008, now + 0.26);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(v.isSignal ? 0.14 : 0.08, now + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+          osc.connect(g);
+          g.connect(outNode);
+          osc.start(now);
+          osc.stop(now + 0.34);
+        } else if (v.type === 'muon') {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          const freq = 240 + ptNorm * 280;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.992, now + 0.42);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(v.isSignal ? 0.16 : 0.11, now + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.44);
+          osc.connect(g);
+          g.connect(outNode);
+          osc.start(now);
+          osc.stop(now + 0.46);
+        } else {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          const freq = 165 + ptNorm * 210;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.58, now + 0.055);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(isHeavyIonPreset(presetName) ? 0.09 : 0.075, now + 0.003);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+          osc.connect(g);
+          g.connect(outNode);
+          osc.start(now);
+          osc.stop(now + 0.075);
+        }
+      }
+
+      playTrackSelectPing(track) {
+        if (!this.enabled || !this.ctx || !track) return;
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        const pt = Math.max(1, track.reco?.pt || track.truth?.pt || 10);
+        const ptNorm = Math.max(0, Math.min(1, Math.log10(pt) / 2.6));
+        const freq = track.type === 'muon' ? 320 + ptNorm * 220 : 540 + ptNorm * 560;
+        this.playUiPing(freq, 0.09, 'sine');
+      }
+
+      playAnnihilation(annihEv) {
+        if (!this.enabled) return;
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        this.playImpactBurst(2.0, 'higgs_4lepton', true);
+        const nPions = Math.min(4, annihEv?.nPiCh || 3);
+        for (let i = 0; i < nPions; i++) {
+          setTimeout(() => {
+            if (!this.enabled) return;
+            this.playUiPing(480 + i * 165, 0.08, 'triangle');
+          }, 45 + i * 55);
+        }
       }
     }
 
@@ -9286,7 +10345,7 @@
         for (const fan of this.coolingFans) fan.rotation.y += dt * 4.2;
 
         // Auto hoist motion down/up the access shaft
-        if (this.autoHoist) {
+        if (this.autoHoist && dt > 0) {
           this.craneProgress += dt * 0.14 * this.hoistDir;
           if (this.craneProgress >= 0.92) { this.craneProgress = 0.92; this.hoistDir = -1; }
           else if (this.craneProgress <= 0.12) { this.craneProgress = 0.12; this.hoistDir = 1; }
@@ -10644,6 +11703,7 @@
       viewMode: 'detector',
       dioramaTheme: 'daylight',
       preset: 'higgs_diphoton',
+      activeCernSample: null,
       reconMode: 'reco',
       colorMode: 'particle',
       sqrtS: 13.6,
@@ -10663,9 +11723,45 @@
       cameraLerp: null
     };
 
+    let bootComplete = false;
+    let simElapsedSec = 0;
+    let rafId = 0;
+    let isAnimating = false;
+    let renderRequestedInFrame = false;
+    let wakeUntilPerf = 0;
+    let idleSettleFrames = 0;
+    let lastTime = performance.now();
+    let fpsFrames = 0;
+    let fpsAccum = 0;
+    let isInsideAnimateUpdate = false;
+    const lastCamPos = camera.position.clone();
+    const lastCamTarget = controls.target.clone();
+    const lastCamQuat = camera.quaternion.clone();
+
+    function isRecordingActive() {
+      return typeof mediaRecorder !== 'undefined' && Boolean(mediaRecorder && mediaRecorder.state === 'recording');
+    }
+
+    function requestRender(keepAliveMs = 0) {
+      if (!bootComplete || document.hidden) return;
+      if (keepAliveMs > 0) {
+        wakeUntilPerf = Math.max(wakeUntilPerf, performance.now() + keepAliveMs);
+      }
+      idleSettleFrames = 0;
+      if (isAnimating) {
+        renderRequestedInFrame = true;
+        return;
+      }
+      if (!rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(animate);
+      }
+    }
+
     const telemetryBody = document.getElementById('telemetry-body');
     const metReadout = document.getElementById('met-readout');
     const telModeBadge = document.getElementById('tel-mode-badge');
+    const telModeText = document.getElementById('tel-mode-text');
     const modeCaption = document.getElementById('mode-caption');
     const transverseLegendEl = document.getElementById('transverse-legend');
 
@@ -10772,15 +11868,20 @@
       const { tracks, truthMass, recoMass, netCharge } = selState;
       const isReco = state.reconMode === 'reco';
 
+      const cernMeta = state.eventData?.cernMeta;
+      const sampleBannerHTML = cernMeta
+        ? `<div class="cern-sample-banner"><strong>${currentLang === 'en' ? cernMeta.titleEn : cernMeta.titleId}</strong><span>${currentLang === 'en' ? cernMeta.subEn : cernMeta.subId}</span></div>`
+        : '';
+
       if (!tracks.length) {
-        telemetryBody.innerHTML = `<div class="hud-hint">${dict.telHint}</div>`;
-        if (state.viewMode === 'detector') updateMobileInfoPill(null);
+        telemetryBody.innerHTML = `${sampleBannerHTML}<div class="hud-hint">${dict.telHint}</div>`;
+        if (state.viewMode === 'detector') updateMobileInfoPill(cernMeta ? cernMeta.badge : null);
         syncSelectionVisuals(state.tGlobal);
         return;
       }
 
       const latest = tracks[tracks.length - 1];
-      if (state.viewMode === 'detector') updateMobileInfoPill(latest.type.toUpperCase());
+      if (state.viewMode === 'detector') updateMobileInfoPill(cernMeta ? cernMeta.badge : latest.type.toUpperCase());
       const p4 = isReco ? latest.recoP4 : latest.truthP4;
       const qText = latest.charge > 0 ? '+1 e' : latest.charge < 0 ? '−1 e' : dict.telNeutral;
       const badgeCol = getTrackDisplayColor(latest, p4, state.colorMode, state.preset);
@@ -10811,6 +11912,7 @@
         : `<div class="hud-hint" style="margin-top:6px;">${dict.telNeedMore}</div>`;
 
       telemetryBody.innerHTML = `
+        ${sampleBannerHTML}
         <div class="telemetry-header">
           <span class="particle-badge" style="color:${badgeCol};border-color:${badgeCol}66">${latest.type.toUpperCase()}</span>
           <span>${dict.telCharge}: <strong>${qText}</strong></span>
@@ -10834,10 +11936,14 @@
       syncSelectionVisuals(state.tGlobal);
     }
 
+    const audioEngine = new HybridAudioEngine();
+
     const selectionMgr = new TrackSelectionManager({
       camera,
       domElement: renderer.domElement,
-      onChange: renderTelemetry
+      onChange: renderTelemetry,
+      onRender: () => requestRender(60),
+      onTrackSelect: (tr) => audioEngine.playTrackSelectPing(tr)
     });
 
     function disposeGroup(grp) {
@@ -10957,13 +12063,51 @@
 
       if (!keepTime) {
         state.tGlobal = -3.5;
-        state.playing = true;
-        updatePlayLabel();
+        setPlaying(true, false);
+        audioEngine.prepareEvent(ev, state.preset);
       }
       updateSimulationVisuals(state.tGlobal);
     }
 
+    function buildShareUrl() {
+      const params = new URLSearchParams();
+      params.set('view', state.viewMode);
+      if (state.viewMode === 'cavern' && typeof cavernView !== 'undefined') {
+        params.set('site', cavernView.siteId);
+      } else if (state.viewMode === 'complex' && lastSelectedFacility) {
+        params.set('facility', lastSelectedFacility.id);
+      } else if (state.viewMode === 'detector') {
+        params.set('preset', state.preset);
+        params.set('mode', state.reconMode);
+        if (state.activeCernSample) params.set('sample', state.activeCernSample);
+      }
+      if (state.dioramaTheme !== 'daylight') params.set('theme', state.dioramaTheme);
+      if (currentLang !== 'id') params.set('lang', currentLang);
+      const base = window.location.href.split('?')[0].split('#')[0];
+      return `${base}?${params.toString()}`;
+    }
+
+    function syncUrlState() {
+      if (!bootComplete) return;
+      if (!window.location.protocol.startsWith('http')) return;
+      try {
+        window.history.replaceState(null, '', buildShareUrl());
+      } catch {
+        // Ignore history restrictions in embedded/sandboxed contexts
+      }
+    }
+
+    function syncCernSampleChips() {
+      document.querySelectorAll('#cern-sample-chips .chip').forEach((c) => {
+        c.classList.toggle('active', c.dataset.cernSample === state.activeCernSample);
+      });
+    }
+
     function fireNewCollision() {
+      const wasCern = Boolean(state.activeCernSample);
+      state.activeCernSample = null;
+      syncCernSampleChips();
+      if (wasCern) syncPhysicsRegimeUI();
       histogram.setPreset(state.preset);
       state.eventData = EventGenerator.generate(state.preset, state.sqrtS, false, state.Bz);
       if (state.eventData.candidateMass) {
@@ -10971,6 +12115,34 @@
       }
       histogram.render(state.reconMode);
       buildEventMeshes(false, false);
+      syncUrlState();
+    }
+
+    function loadCernCandidate(sampleKey, addHist = true) {
+      const cand = EventGenerator.generateCernCandidate(sampleKey, state.Bz);
+      state.activeCernSample = cand.cernMeta.id;
+      state.preset = cand.presetName;
+      document.querySelectorAll('#preset-grid .preset-card').forEach((c) => {
+        c.classList.toggle('active', c.dataset.preset === state.preset);
+      });
+      syncPhysicsRegimeUI();
+      sliderEnergy.value = String(cand.sqrtS_TeV);
+      valEnergy.textContent = `${cand.sqrtS_TeV.toFixed(1)} TeV`;
+      syncCernSampleChips();
+      histogram.setPreset(state.preset);
+      state.eventData = cand;
+      if (addHist && cand.candidateMass) {
+        histogram.addEntry(cand.candidateMass.truth, cand.candidateMass.reco);
+      }
+      histogram.render(state.reconMode);
+      buildEventMeshes(false, false);
+      if (cand.signalTrackIds?.length) {
+        selectionMgr.selectedIds = new Set(cand.signalTrackIds);
+        selectionMgr.syncHighlights();
+        selectionMgr.emit();
+      }
+      if (state.viewMode !== 'detector') setViewMode('detector');
+      else syncUrlState();
     }
 
     function accumulateBatchEvents(count = 50) {
@@ -11093,6 +12265,8 @@
 
       sliderTime.value = t.toFixed(2);
       valTime.textContent = `${t >= 0 ? '+' : ''}${t.toFixed(2)} ns`;
+      audioEngine.tickDetector(t, state.playing, state.speed, state.sqrtS, state.preset, state.reconMode === 'reco');
+      if (!isAnimating) requestRender(60);
     }
 
     // =========================================================================
@@ -11100,6 +12274,10 @@
     // =========================================================================
     const exportBackdrop = document.getElementById('export-backdrop');
     const exportStatusEl = document.getElementById('export-status');
+    const exportConfirmBar = document.getElementById('export-confirm-bar');
+    const exportConfirmFileEl = document.getElementById('export-confirm-file');
+    const btnConfirmDownload = document.getElementById('btn-confirm-download');
+    const btnCancelDownload = document.getElementById('btn-cancel-download');
     const btnRec = document.getElementById('btn-rec');
     const recPopover = document.getElementById('rec-popover');
     const recPopRes = document.getElementById('rec-pop-res');
@@ -11118,6 +12296,7 @@
     const expVideoBadge = document.getElementById('exp-video-badge');
 
     let mediaRecorder = null;
+    let pendingDownload = null;
     let activeCaptureStream = null;
     let recordedChunks = [];
     let recStartTime = 0;
@@ -11130,7 +12309,8 @@
     let recCropH = 0;
     let recVideoTrack = null;
     let recUseManualFrame = false;
-    let recTargetFps = 60;
+    let recPreferredFps = deviceTier === 'true-desktop' ? 60 : 30;
+    let recTargetFps = recPreferredFps;
     let recLastFrameMs = 0;
     let recStartPerf = 0;
     let recFloatPos = null; // { x, y } once user drags, null = auto non-overlapping spawn
@@ -11353,6 +12533,26 @@
       exportStatusEl.className = `export-status visible${isError ? ' error' : ''}`;
     }
 
+    function clearDownloadConfirm() {
+      pendingDownload = null;
+      document.querySelectorAll('#export-backdrop .export-item.confirm-selected').forEach((el) => {
+        el.classList.remove('confirm-selected');
+      });
+      exportConfirmBar?.classList.remove('visible');
+    }
+
+    function requestDownloadConfirm(filename, onConfirm, triggerEl = null) {
+      clearDownloadConfirm();
+      pendingDownload = { filename, onConfirm };
+      if (triggerEl) triggerEl.classList.add('confirm-selected');
+      if (exportConfirmFileEl) exportConfirmFileEl.textContent = filename;
+      exportConfirmBar?.classList.add('visible');
+      exportStatusEl.classList.remove('visible', 'error');
+      requestAnimationFrame(() => {
+        exportConfirmBar?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    }
+
     function triggerDownload(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -11371,11 +12571,13 @@
     }
 
     function openExportModal() {
+      clearDownloadConfirm();
       exportBackdrop.classList.add('open');
       syncVideoButtonUI();
     }
 
     function closeExportModal() {
+      clearDownloadConfirm();
       exportBackdrop.classList.remove('open');
     }
 
@@ -11488,9 +12690,19 @@
       }, 'image/png', 1.0);
     }
 
-    // 4. Direct Canvas Video Recorder (Full / 16:9 / 9:16 + Draggable Floating Indicator)
+    // 4. Direct Canvas Video Recorder (Full / 16:9 / 9:16 + 30/60 FPS Switch + Draggable Floating Indicator)
     function getRecTargetFps() {
-      return deviceTier === 'true-desktop' ? 60 : 30;
+      return recPreferredFps;
+    }
+
+    function setRecFps(fps, persist = true) {
+      const next = Number(fps) === 60 ? 60 : 30;
+      recPreferredFps = next;
+      if (persist && typeof writePref === 'function' && typeof PREF_KEYS !== 'undefined') {
+        writePref(PREF_KEYS.recFps, String(next));
+      }
+      updateRecPopoverMeta();
+      syncVideoButtonUI();
     }
 
     function getRecOutputDims(aspect) {
@@ -11544,6 +12756,9 @@
       recPopRes.textContent = `${tag} • ${dims.w}×${dims.h} • ${fps} FPS`;
       document.querySelectorAll('#rec-aspect-chips .rec-aspect-btn').forEach((b) => {
         b.classList.toggle('active', b.dataset.recAspect === recAspect);
+      });
+      document.querySelectorAll('#rec-fps-chips .rec-fps-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.recFps) === fps);
       });
       updateRecFrameGuide();
     }
@@ -11692,21 +12907,37 @@
 
       // Chromium/Android writes non-seekable 1s-header fMP4 when mp4 is picked first;
       // prefer WebM (patched with exact EBML Duration) everywhere except Apple Safari/iOS WebKit.
+      const wantRecAudio = audioEngine.isEnabled();
       const isAppleWebKit = /iPad|iPhone|iPod/.test(navigator.userAgent)
         || (/Macintosh/.test(navigator.userAgent) && typeof window.chrome === 'undefined');
       const candidates = isAppleWebKit
-        ? [
-            { mime: 'video/mp4', ext: 'mp4' },
-            { mime: 'video/webm;codecs=vp9', ext: 'webm' },
-            { mime: 'video/webm;codecs=vp8', ext: 'webm' },
-            { mime: 'video/webm', ext: 'webm' }
-          ]
-        : [
-            { mime: 'video/webm;codecs=vp9', ext: 'webm' },
-            { mime: 'video/webm;codecs=vp8', ext: 'webm' },
-            { mime: 'video/webm', ext: 'webm' },
-            { mime: 'video/mp4', ext: 'mp4' }
-          ];
+        ? (wantRecAudio
+            ? [
+                { mime: 'video/mp4', ext: 'mp4' },
+                { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' },
+                { mime: 'video/webm;codecs=vp8,opus', ext: 'webm' },
+                { mime: 'video/webm', ext: 'webm' }
+              ]
+            : [
+                { mime: 'video/mp4', ext: 'mp4' },
+                { mime: 'video/webm;codecs=vp9', ext: 'webm' },
+                { mime: 'video/webm;codecs=vp8', ext: 'webm' },
+                { mime: 'video/webm', ext: 'webm' }
+              ])
+        : (wantRecAudio
+            ? [
+                { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' },
+                { mime: 'video/webm;codecs=vp8,opus', ext: 'webm' },
+                { mime: 'video/webm;codecs=h264,opus', ext: 'webm' },
+                { mime: 'video/webm', ext: 'webm' },
+                { mime: 'video/mp4', ext: 'mp4' }
+              ]
+            : [
+                { mime: 'video/webm;codecs=vp9', ext: 'webm' },
+                { mime: 'video/webm;codecs=vp8', ext: 'webm' },
+                { mime: 'video/webm', ext: 'webm' },
+                { mime: 'video/mp4', ext: 'mp4' }
+              ]);
 
       let chosen = { mime: '', ext: 'webm' };
       for (const c of candidates) {
@@ -11744,15 +12975,31 @@
           recVideoTrack = stream.getVideoTracks()[0] || null;
         }
 
+        const recAudioStream = wantRecAudio ? audioEngine.getRecordingStream() : null;
+        const recAudioTrack = recAudioStream ? recAudioStream.getAudioTracks()[0] : null;
+        if (recAudioTrack) {
+          stream.addTrack(recAudioTrack);
+        }
+
         activeCaptureStream = stream;
         recordedChunks = [];
         recExt = chosen.ext;
-        const bitrate = deviceTier === 'true-desktop' ? 6_000_000 : 2_800_000;
+        const bitrate = recTargetFps >= 60 ? (deviceTier === 'true-desktop' ? 6_000_000 : 5_000_000) : 2_800_000;
         const options = chosen.mime
           ? { mimeType: chosen.mime, videoBitsPerSecond: bitrate }
           : { videoBitsPerSecond: bitrate };
 
-        mediaRecorder = new MediaRecorder(stream, options);
+        try {
+          mediaRecorder = new MediaRecorder(stream, options);
+        } catch {
+          if (recAudioTrack) {
+            stream.removeTrack(recAudioTrack);
+            audioEngine.setRecordingActive(false);
+            mediaRecorder = new MediaRecorder(stream, options);
+          } else {
+            throw new Error('MediaRecorder init failed');
+          }
+        }
         mediaRecorder.ondataavailable = (e) => {
           if (e.data && e.data.size > 0) recordedChunks.push(e.data);
         };
@@ -11761,9 +13008,10 @@
           recTimerInterval = null;
           const elapsedMs = Math.max(250, Math.round(performance.now() - recStartPerf));
           if (activeCaptureStream) {
-            activeCaptureStream.getTracks().forEach((t) => t.stop());
+            activeCaptureStream.getVideoTracks().forEach((t) => t.stop());
             activeCaptureStream = null;
           }
+          audioEngine.setRecordingActive(false);
           recVideoTrack = null;
           recUseManualFrame = false;
           recCropCtx = null;
@@ -11801,8 +13049,8 @@
         // Auto-replay if detector collision animation already reached end
         if (state.viewMode === 'detector' && !state.playing && state.tGlobal >= 23.5) {
           state.tGlobal = -3.5;
-          state.playing = true;
-          updatePlayLabel();
+          setPlaying(true);
+          audioEngine.prepareEvent(state.eventData, state.preset);
         }
 
         syncVideoButtonUI();
@@ -11812,9 +13060,10 @@
         }
       } catch {
         if (activeCaptureStream) {
-          activeCaptureStream.getTracks().forEach((t) => t.stop());
+          activeCaptureStream.getVideoTracks().forEach((t) => t.stop());
           activeCaptureStream = null;
         }
+        audioEngine.setRecordingActive(false);
         recVideoTrack = null;
         recUseManualFrame = false;
         recCropCtx = null;
@@ -11828,9 +13077,22 @@
     function exportStandaloneHTML() {
       const clone = document.documentElement.cloneNode(true);
       clone.setAttribute('lang', 'id');
-      clone.querySelector('body')?.classList.remove('complex-view', 'cavern-view', 'antimatter-view', 'diorama-daylight', 'aa-mobile-only', 'mobile-desktop-site', 'mobile-inspector-open', 'hud-hidden');
+      clone.querySelector('body')?.classList.remove('complex-view', 'cavern-view', 'antimatter-view', 'diorama-daylight', 'aa-mobile-only', 'mobile-desktop-site', 'mobile-inspector-open', 'hud-hidden', 'sim-paused');
       const btnSsaaCl = clone.querySelector('#btn-ssaa');
       if (btnSsaaCl) { btnSsaaCl.classList.remove('active'); btnSsaaCl.setAttribute('aria-pressed', 'false'); }
+      clone.querySelector('#btn-play')?.setAttribute('aria-pressed', 'false');
+      clone.querySelector('#icon-pause')?.removeAttribute('style');
+      const iconPlayCl = clone.querySelector('#icon-play');
+      if (iconPlayCl) iconPlayCl.setAttribute('style', 'display:none;');
+      const playLblCl = clone.querySelector('#play-label');
+      if (playLblCl) playLblCl.textContent = 'Jeda';
+      const idleLblCl = clone.querySelector('#sim-idle-label');
+      if (idleLblCl) idleLblCl.textContent = 'Aktif';
+      const audioBtnCl = clone.querySelector('#btn-audio');
+      if (audioBtnCl) { audioBtnCl.classList.remove('active'); audioBtnCl.setAttribute('aria-pressed', 'false'); }
+      clone.querySelector('#icon-audio-off')?.removeAttribute('style');
+      const audioOnCl = clone.querySelector('#icon-audio-on');
+      if (audioOnCl) audioOnCl.setAttribute('style', 'display:none;');
       clone.querySelector('#btn-hide-hud')?.setAttribute('aria-pressed', 'false');
       clone.querySelector('#btn-hide-hud-mobile')?.setAttribute('aria-pressed', 'false');
       const cxThemeCl = clone.querySelector('#cx-theme-toggle');
@@ -11853,6 +13115,7 @@
       if (amBodyClone) amBodyClone.innerHTML = '';
       clone.querySelector('#export-backdrop')?.classList.remove('open');
       clone.querySelector('#kbd-backdrop')?.classList.remove('open');
+      clone.querySelector('#sources-backdrop')?.classList.remove('open');
       clone.querySelector('#webgl-fallback')?.classList.remove('visible');
       const metaThemeCl = clone.querySelector('#meta-theme-color');
       if (metaThemeCl) metaThemeCl.setAttribute('content', '#030712');
@@ -11866,11 +13129,26 @@
       clone.querySelectorAll('#rec-aspect-chips .rec-aspect-btn').forEach((b) => {
         b.classList.toggle('active', b.dataset.recAspect === 'full');
       });
+      clone.querySelectorAll('#rec-fps-chips .rec-fps-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.recFps) === 60);
+      });
       clone.querySelector('#exp-video')?.classList.remove('recording-active');
       clone.querySelector('#control-panel')?.classList.remove('collapsed');
       clone.querySelector('#hist-card')?.classList.remove('mobile-open');
       clone.querySelector('#transverse-card')?.classList.remove('mobile-open');
       clone.querySelector('#btn-multiselect')?.classList.remove('active');
+      const fsBtnClone = clone.querySelector('#btn-fullscreen');
+      if (fsBtnClone) {
+        fsBtnClone.setAttribute('aria-pressed', 'false');
+        fsBtnClone.removeAttribute('style');
+      }
+      clone.querySelector('#icon-fs-enter')?.removeAttribute('style');
+      const fsExitClone = clone.querySelector('#icon-fs-exit');
+      if (fsExitClone) fsExitClone.setAttribute('style', 'display:none');
+      const telBadgeClone = clone.querySelector('#tel-mode-badge');
+      if (telBadgeClone) telBadgeClone.className = 'mode-pill-badge reco';
+      const telTextClone = clone.querySelector('#tel-mode-text');
+      if (telTextClone) telTextClone.textContent = 'RECO';
 
       // Reset interactive control UI back to initial boot state defaults
       const langEl = clone.querySelector('#lang-toggle');
@@ -11880,6 +13158,7 @@
       clone.querySelectorAll('#preset-grid .preset-card').forEach((c) => {
         c.classList.toggle('active', c.dataset.preset === 'higgs_diphoton');
       });
+      clone.querySelectorAll('#cern-sample-chips .chip').forEach((c) => c.classList.remove('active'));
       clone.querySelectorAll('#cx-route-grid .preset-card').forEach((c) => {
         c.classList.toggle('active', c.dataset.cxRoute === 'proton_lhc');
       });
@@ -11958,6 +13237,12 @@
         }
       });
 
+      clone.querySelectorAll('#export-backdrop .export-item.confirm-selected').forEach((el) => {
+        el.classList.remove('confirm-selected');
+      });
+      clone.querySelector('#export-confirm-bar')?.classList.remove('visible');
+      const confirmFileClone = clone.querySelector('#export-confirm-file');
+      if (confirmFileClone) confirmFileClone.textContent = 'file.json';
       const statusClone = clone.querySelector('#export-status');
       if (statusClone) {
         statusClone.className = 'export-status';
@@ -11989,25 +13274,92 @@
       if (e.target === kbdBackdrop) closeKbdModal();
     });
 
+    const sourcesBackdrop = document.getElementById('sources-backdrop');
+    const openSourcesModal = () => { if (sourcesBackdrop) sourcesBackdrop.classList.add('open'); };
+    const closeSourcesModal = () => { if (sourcesBackdrop) sourcesBackdrop.classList.remove('open'); };
+    document.getElementById('btn-data-sources')?.addEventListener('click', openSourcesModal);
+    document.getElementById('btn-sources-close')?.addEventListener('click', closeSourcesModal);
+    sourcesBackdrop?.addEventListener('click', (e) => {
+      if (e.target === sourcesBackdrop) closeSourcesModal();
+    });
+
+    document.getElementById('exp-share-link')?.addEventListener('click', async () => {
+      clearDownloadConfirm();
+      const shareUrl = buildShareUrl();
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+      if (!copied) {
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); copied = true; } catch {}
+        ta.remove();
+      }
+      showExportStatus(copied ? I18N[currentLang].msgShareOk : shareUrl);
+    });
+
     function setHudHidden(hidden) {
       const next = Boolean(hidden);
       document.body.classList.toggle('hud-hidden', next);
       document.getElementById('btn-hide-hud')?.setAttribute('aria-pressed', String(next));
       document.getElementById('btn-hide-hud-mobile')?.setAttribute('aria-pressed', String(next));
       if (next) closeRecPopover();
+      requestRender(80);
     }
 
     document.getElementById('btn-hide-hud')?.addEventListener('click', () => setHudHidden(true));
     document.getElementById('btn-hide-hud-mobile')?.addEventListener('click', () => setHudHidden(true));
     document.getElementById('btn-show-hud')?.addEventListener('click', () => setHudHidden(false));
 
+    const btnFullscreen = document.getElementById('btn-fullscreen');
+    const iconFsEnter = document.getElementById('icon-fs-enter');
+    const iconFsExit = document.getElementById('icon-fs-exit');
+    const getFullscreenEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+    const syncFullscreenUI = () => {
+      const active = Boolean(getFullscreenEl());
+      if (btnFullscreen) btnFullscreen.setAttribute('aria-pressed', String(active));
+      if (iconFsEnter) iconFsEnter.style.display = active ? 'none' : '';
+      if (iconFsExit) iconFsExit.style.display = active ? '' : 'none';
+    };
+    const toggleFullscreen = async () => {
+      try {
+        if (getFullscreenEl()) {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } else {
+          const el = document.documentElement;
+          if (el.requestFullscreen) await el.requestFullscreen();
+          else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        }
+      } catch {}
+    };
+    if (btnFullscreen && !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+      btnFullscreen.style.display = 'none';
+    }
+    btnFullscreen?.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', syncFullscreenUI);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
+    syncFullscreenUI();
+
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         const hadOverlay = exportBackdrop.classList.contains('open')
           || (kbdBackdrop && kbdBackdrop.classList.contains('open'))
+          || (sourcesBackdrop && sourcesBackdrop.classList.contains('open'))
           || recPopover.classList.contains('open');
         if (exportBackdrop.classList.contains('open')) closeExportModal();
         if (kbdBackdrop && kbdBackdrop.classList.contains('open')) closeKbdModal();
+        if (sourcesBackdrop && sourcesBackdrop.classList.contains('open')) closeSourcesModal();
         if (recPopover.classList.contains('open')) closeRecPopover();
         if (!hadOverlay && document.body.classList.contains('hud-hidden')) setHudHidden(false);
         return;
@@ -12015,7 +13367,19 @@
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (exportBackdrop.classList.contains('open')) return;
+
+      const k = e.key.toLowerCase();
+      if (k === 'i' && !exportBackdrop.classList.contains('open') && !kbdBackdrop?.classList.contains('open')) {
+        if (sourcesBackdrop?.classList.contains('open')) closeSourcesModal();
+        else openSourcesModal();
+        return;
+      }
+      if (k === 'e' && !sourcesBackdrop?.classList.contains('open') && !kbdBackdrop?.classList.contains('open')) {
+        if (exportBackdrop.classList.contains('open')) closeExportModal();
+        else openExportModal();
+        return;
+      }
+      if (exportBackdrop.classList.contains('open') || sourcesBackdrop?.classList.contains('open')) return;
 
       if (e.key === '?' || (e.key === '/' && e.shiftKey)) {
         e.preventDefault();
@@ -12025,17 +13389,17 @@
       }
       if (kbdBackdrop?.classList.contains('open')) return;
 
-      const k = e.key.toLowerCase();
       if (e.code === 'Space') {
         e.preventDefault();
-        if (state.viewMode === 'detector') document.getElementById('btn-play')?.click();
-        else if (state.viewMode === 'cavern') document.getElementById('btn-cv-autohoist')?.click();
-        else if (state.viewMode === 'antimatter') document.getElementById('btn-am-auto')?.click();
+        document.getElementById('btn-play')?.click();
       } else if (k === 'c') {
         if (state.viewMode === 'detector') fireNewCollision();
         else if (state.viewMode === 'antimatter') document.getElementById('btn-am-annih')?.click();
       } else if (k === 'r') {
         document.getElementById('btn-reset-cam')?.click();
+      } else if (k === 'f') {
+        e.preventDefault();
+        toggleFullscreen();
       } else if (k === 'h') {
         document.getElementById('btn-drawer')?.click();
       } else if (k === 'z') {
@@ -12044,6 +13408,10 @@
         if (state.viewMode === 'complex' || state.viewMode === 'cavern') {
           setDioramaTheme(state.dioramaTheme === 'daylight' ? 'dark' : 'daylight');
         }
+      } else if (k === 'm' && state.viewMode === 'detector') {
+        setReconMode(state.reconMode === 'truth' ? 'reco' : 'truth');
+      } else if (k === 'a') {
+        document.getElementById('btn-audio')?.click();
       } else if (k === '1') {
         setViewMode('complex');
       } else if (k === '2') {
@@ -12055,11 +13423,27 @@
       }
     });
 
-    document.getElementById('exp-json').addEventListener('click', exportJSON);
-    document.getElementById('exp-csv-tracks').addEventListener('click', exportTracksCSV);
-    document.getElementById('exp-csv-hist').addEventListener('click', exportHistogramCSV);
-    document.getElementById('exp-png').addEventListener('click', exportSnapshotPNG);
-    expVideoBtn.addEventListener('click', toggleVideoRecording);
+    document.getElementById('exp-json').addEventListener('click', (e) => {
+      requestDownloadConfirm(`particle-event-${state.preset}.json`, exportJSON, e.currentTarget);
+    });
+    document.getElementById('exp-csv-tracks').addEventListener('click', (e) => {
+      requestDownloadConfirm(`particle-tracks-${state.preset}.csv`, exportTracksCSV, e.currentTarget);
+    });
+    document.getElementById('exp-csv-hist').addEventListener('click', (e) => {
+      if (!histogram.entries.length) {
+        clearDownloadConfirm();
+        showExportStatus(I18N[currentLang].msgHistEmpty, true);
+        return;
+      }
+      requestDownloadConfirm(`particle-histogram-${histogram.preset}.csv`, exportHistogramCSV, e.currentTarget);
+    });
+    document.getElementById('exp-png').addEventListener('click', (e) => {
+      requestDownloadConfirm('particle-collision-snapshot.png', exportSnapshotPNG, e.currentTarget);
+    });
+    expVideoBtn.addEventListener('click', () => {
+      clearDownloadConfirm();
+      toggleVideoRecording();
+    });
     btnRecStop.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleVideoRecording();
@@ -12076,6 +13460,9 @@
     });
     document.querySelectorAll('#rec-aspect-chips .rec-aspect-btn').forEach((btn) => {
       btn.addEventListener('click', () => setRecAspect(btn.dataset.recAspect));
+    });
+    document.querySelectorAll('#rec-fps-chips .rec-fps-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setRecFps(Number(btn.dataset.recFps)));
     });
     document.addEventListener('pointerdown', (e) => {
       if (!recPopover.classList.contains('open')) return;
@@ -12111,7 +13498,15 @@
     recFloatPill.addEventListener('pointerup', endRecDrag);
     recFloatPill.addEventListener('pointercancel', endRecDrag);
 
-    document.getElementById('exp-html').addEventListener('click', exportStandaloneHTML);
+    document.getElementById('exp-html').addEventListener('click', (e) => {
+      requestDownloadConfirm('particle-accelerator-3d.html', exportStandaloneHTML, e.currentTarget);
+    });
+    btnCancelDownload?.addEventListener('click', clearDownloadConfirm);
+    btnConfirmDownload?.addEventListener('click', () => {
+      const act = pendingDownload;
+      clearDownloadConfirm();
+      if (act && typeof act.onConfirm === 'function') act.onConfirm();
+    });
 
     // =========================================================================
     // 12. UI EVENT BINDINGS, TRUTH/RECO SWITCHER & BILINGUAL ENGINE
@@ -12124,7 +13519,11 @@
     const valBfield = document.getElementById('val-bfield');
     const valCutaway = document.getElementById('val-cutaway');
     const valTime = document.getElementById('val-time');
+    const btnPlay = document.getElementById('btn-play');
+    const iconPause = document.getElementById('icon-pause');
+    const iconPlay = document.getElementById('icon-play');
     const playLabel = document.getElementById('play-label');
+    const simIdleLabel = document.getElementById('sim-idle-label');
     const controlPanel = document.getElementById('control-panel');
     const histCard = document.getElementById('hist-card');
     const transverseCard = document.getElementById('transverse-card');
@@ -12189,7 +13588,26 @@
     }
 
     function updatePlayLabel() {
-      playLabel.textContent = state.playing ? I18N[currentLang].btnPause : I18N[currentLang].btnPlay;
+      const dict = I18N[currentLang];
+      playLabel.textContent = state.playing ? dict.btnPause : dict.btnPlay;
+      if (iconPause) iconPause.style.display = state.playing ? '' : 'none';
+      if (iconPlay) iconPlay.style.display = state.playing ? 'none' : '';
+      if (btnPlay) btnPlay.setAttribute('aria-pressed', String(!state.playing));
+      document.body.classList.toggle('sim-paused', !state.playing);
+      if (simIdleLabel) simIdleLabel.textContent = state.playing ? dict.simActive : dict.simIdle;
+    }
+
+    function setPlaying(nextPlaying, wake = true) {
+      state.playing = Boolean(nextPlaying);
+      updatePlayLabel();
+      audioEngine.syncActivityState(state.playing, document.hidden);
+      if (state.playing) {
+        lastTime = performance.now();
+        if (wake) requestRender();
+      } else {
+        if (wake) requestRender(0);
+        else refreshStatusChip(0);
+      }
     }
 
     function syncReconModeUI() {
@@ -12197,7 +13615,8 @@
       const isTruth = state.reconMode === 'truth';
       modeToggleEl.dataset.state = isTruth ? 'left' : 'right';
       modeCaption.textContent = isTruth ? dict.captionTruth : dict.captionReco;
-      telModeBadge.textContent = isTruth ? 'TRUTH' : 'RECO';
+      if (telModeText) telModeText.textContent = isTruth ? 'TRUTH' : 'RECO';
+      else telModeBadge.textContent = isTruth ? 'TRUTH' : 'RECO';
       telModeBadge.className = `mode-pill-badge ${isTruth ? 'truth' : 'reco'}`;
       histogram.render(state.reconMode);
     }
@@ -12206,6 +13625,7 @@
       lang: 'cern-sim-lang',
       dioramaTheme: 'cern-sim-diorama-theme',
       recAspect: 'cern-sim-rec-aspect',
+      recFps: 'cern-sim-rec-fps',
       ssaa: 'cern-sim-ssaa'
     };
 
@@ -12262,20 +13682,32 @@
       if (typeof renderAntimatterTelemetry === 'function' && typeof antimatterHall !== 'undefined') {
         renderAntimatterTelemetry(antimatterHall.stage, antimatterHall.lastAnnihEvent);
       }
+      syncUrlState();
     }
 
     document.querySelectorAll('[data-set-lang]').forEach((btn) => {
       btn.addEventListener('click', () => applyLanguage(btn.dataset.setLang));
     });
 
+    function setReconMode(nextMode) {
+      if (nextMode !== 'truth' && nextMode !== 'reco') return;
+      if (nextMode === state.reconMode) return;
+      state.reconMode = nextMode;
+      syncReconModeUI();
+      buildEventMeshes(true, true);
+      syncUrlState();
+    }
+
     document.querySelectorAll('[data-set-mode]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextMode = btn.dataset.setMode;
-        if (nextMode === state.reconMode) return;
-        state.reconMode = nextMode;
-        syncReconModeUI();
-        buildEventMeshes(true, true);
-      });
+      btn.addEventListener('click', () => setReconMode(btn.dataset.setMode));
+    });
+
+    telModeBadge?.addEventListener('click', () => {
+      setReconMode(state.reconMode === 'truth' ? 'reco' : 'truth');
+    });
+
+    document.querySelectorAll('#cern-sample-chips .chip').forEach((chip) => {
+      chip.addEventListener('click', () => loadCernCandidate(chip.dataset.cernSample, true));
     });
 
     if (getIsNarrowViewport() || deviceTier === 'mobile-desktop-site' || (deviceTier === 'tablet' && window.innerWidth < window.innerHeight)) {
@@ -12329,10 +13761,30 @@
     });
 
     document.getElementById('btn-play').addEventListener('click', () => {
-      if (state.tGlobal >= 23.95 && !state.playing) state.tGlobal = -3.5;
-      state.playing = !state.playing;
-      updatePlayLabel();
+      if (state.viewMode === 'detector' && state.tGlobal >= 23.95 && !state.playing) {
+        state.tGlobal = -3.5;
+        audioEngine.prepareEvent(state.eventData, state.preset);
+      }
+      setPlaying(!state.playing);
     });
+
+    const btnAudio = document.getElementById('btn-audio');
+    const iconAudioOff = document.getElementById('icon-audio-off');
+    const iconAudioOn = document.getElementById('icon-audio-on');
+    function syncAudioButtonUI() {
+      const on = audioEngine.isEnabled();
+      if (btnAudio) {
+        btnAudio.classList.toggle('active', on);
+        btnAudio.setAttribute('aria-pressed', String(on));
+      }
+      if (iconAudioOff) iconAudioOff.style.display = on ? 'none' : '';
+      if (iconAudioOn) iconAudioOn.style.display = on ? '' : 'none';
+    }
+    btnAudio?.addEventListener('click', () => {
+      audioEngine.setEnabled(!audioEngine.isEnabled(), state.playing);
+      syncAudioButtonUI();
+    });
+    syncAudioButtonUI();
 
     const speeds = [0.15, 0.5, 1.0, 2.0];
     let speedIdx = 1;
@@ -12344,8 +13796,7 @@
     });
 
     sliderTime.addEventListener('input', () => {
-      state.playing = false;
-      updatePlayLabel();
+      setPlaying(false, false);
       state.tGlobal = parseFloat(sliderTime.value);
       updateSimulationVisuals(state.tGlobal);
     });
@@ -12437,6 +13888,7 @@
       const rad = THREE.MathUtils.degToRad(state.cutawayDeg);
       detector.setCutawayAngle(rad);
       lhcbDetector.setCutawayAngle(rad);
+      requestRender(60);
     });
 
     document.querySelectorAll('#color-mode-chips .chip').forEach((chip) => {
@@ -12459,6 +13911,7 @@
         const vis = chip.classList.contains('active');
         detector.setLayerVisibility(chip.dataset.layer, vis);
         lhcbDetector.setLayerVisibility(chip.dataset.layer, vis);
+        requestRender(60);
       });
     });
 
@@ -12484,6 +13937,7 @@
       document.querySelectorAll('#cam-chips .chip').forEach((c) => {
         c.classList.toggle('active', c.dataset.cam === key);
       });
+      requestRender(700);
     }
 
     document.querySelectorAll('#cam-chips .chip').forEach((chip) => {
@@ -12505,8 +13959,7 @@
       }
       moveCameraTo('iso');
       state.tGlobal = -3.5;
-      state.playing = true;
-      updatePlayLabel();
+      setPlaying(true, false);
       updateSimulationVisuals(state.tGlobal);
     });
 
@@ -12532,6 +13985,7 @@
       document.querySelectorAll('#cx-cam-chips .chip').forEach((c) => {
         c.classList.toggle('active', c.dataset.cxCam === key);
       });
+      requestRender(700);
     }
 
     function launchFacilitySimulation(fac) {
@@ -12552,6 +14006,7 @@
 
     function renderFacilityInspector(fac) {
       lastSelectedFacility = fac;
+      syncUrlState();
       const dict = I18N[currentLang];
       if (!fac) {
         facBodyEl.innerHTML = `<div class="hud-hint">${dict.cxFacHint}</div>`;
@@ -12665,6 +14120,7 @@
             if (vNe) vNe.textContent = `${branchMiniLab.awakeNe.toFixed(1)}×10¹⁴ cm⁻³`;
             if (vLam) vLam.textContent = `${m.lambdaMm.toFixed(2)} mm`;
             if (vEz) vEz.textContent = `${m.gradGVm.toFixed(2)} GV/m`;
+            requestRender(60);
           });
         } else if (fac.id === 'isolde') {
           document.querySelectorAll('#isolde-iso-chips .chip').forEach((c) => {
@@ -12673,6 +14129,7 @@
               document.querySelectorAll('#isolde-iso-chips .chip').forEach((b) => {
                 b.classList.toggle('active', Number(b.dataset.isoldeIdx) === branchMiniLab.isoldeIdx);
               });
+              requestRender(60);
             });
           });
         } else if (fac.id === 'ntof') {
@@ -12682,6 +14139,7 @@
               document.querySelectorAll('#ntof-area-chips .chip').forEach((b) => {
                 b.classList.toggle('active', b.dataset.ntofArea === branchMiniLab.ntofArea);
               });
+              requestRender(60);
             });
           });
         }
@@ -12719,6 +14177,7 @@
           pos: new THREE.Vector3(tx + ox, ty + oy, tz + oz),
           target: new THREE.Vector3(tx, ty, tz)
         };
+        requestRender(700);
       },
       dioramaTex
     );
@@ -12748,6 +14207,7 @@
       document.querySelectorAll('#cv-cam-chips .chip').forEach((c) => {
         c.classList.toggle('active', c.dataset.cvCam === key);
       });
+      requestRender(700);
     }
 
     function launchCavernDetector(site) {
@@ -12812,6 +14272,7 @@
       } else {
         moveCavernCamera('full');
         renderCavernInspector(CAVERN_SITES[targetId], CAVERN_ZONES[cavernView.selectedZoneId]);
+        syncUrlState();
       }
     }
 
@@ -12825,11 +14286,14 @@
       const pct = parseFloat(sliderCvCrane.value);
       valCvCrane.textContent = `${Math.round(pct)}%`;
       cavernView.setCraneProgress(pct / 100);
+      requestRender(60);
     });
 
     btnCvAutoHoist.addEventListener('click', () => {
       cavernView.autoHoist = !cavernView.autoHoist;
       btnCvAutoHoist.classList.toggle('active', cavernView.autoHoist);
+      if (cavernView.autoHoist && !state.playing) setPlaying(true);
+      else requestRender(60);
     });
 
     document.getElementById('btn-cv-enter-det').addEventListener('click', () => {
@@ -12840,6 +14304,7 @@
       chip.addEventListener('click', () => {
         chip.classList.toggle('active');
         cavernView.setLayerVisibility(chip.dataset.cvLayer, chip.classList.contains('active'));
+        requestRender(60);
       });
     });
 
@@ -12891,6 +14356,7 @@
       document.querySelectorAll('#am-cam-chips .chip').forEach((c) => {
         c.classList.toggle('active', c.dataset.amCam === key);
       });
+      requestRender(700);
     }
 
     function renderAntimatterTelemetry(stageIdx, annihEv) {
@@ -12970,7 +14436,12 @@
       scene,
       document.getElementById('antimatter-labels'),
       flareTexture,
-      renderAntimatterTelemetry,
+      (stageIdx, annihEv) => {
+        renderAntimatterTelemetry(stageIdx, annihEv);
+        if (stageIdx === 4 && state.viewMode === 'antimatter') {
+          audioEngine.playAnnihilation(annihEv);
+        }
+      },
       (comp) => {
         const [tx, ty, tz] = comp.targetPos || comp.pos;
         const [ox, oy, oz] = comp.camOffset || [2.4, 2.2, 3.2];
@@ -12983,6 +14454,7 @@
         }
         renderAntimatterTelemetry(antimatterHall.stage, antimatterHall.lastAnnihEvent);
         updateMobileInfoPill(comp?.name?.split(' ')[0] || comp?.id?.toUpperCase() || null);
+        requestRender(700);
       }
     );
 
@@ -13031,12 +14503,15 @@
     btnAmAuto.addEventListener('click', () => {
       antimatterHall.autoCycle = !antimatterHall.autoCycle;
       btnAmAuto.classList.toggle('active', antimatterHall.autoCycle);
+      if (antimatterHall.autoCycle && !state.playing) setPlaying(true);
+      else requestRender(60);
     });
 
     document.getElementById('btn-am-annih').addEventListener('click', () => {
       antimatterHall.selectedCompId = 'alpha';
       antimatterHall.labelItems.forEach((item) => item.el.classList.toggle('selected', item.id === 'alpha'));
       antimatterHall.triggerAnnihilation(true);
+      if (!state.playing) setPlaying(true);
       moveAntimatterCamera('trap');
     });
 
@@ -13045,6 +14520,7 @@
       valAmBtrap.textContent = `${b.toFixed(1)} T`;
       antimatterHall.setTrapField(b);
       renderAntimatterTelemetry(antimatterHall.stage, antimatterHall.lastAnnihEvent);
+      requestRender(60);
     });
 
     document.querySelectorAll('#am-scale-chips .chip').forEach((chip) => {
@@ -13054,6 +14530,7 @@
         document.querySelectorAll('#am-scale-chips .chip').forEach((c) => c.classList.toggle('active', c.dataset.amScale === nextScale));
         antimatterHall.setProductionScale(nextScale, antimatterHall.prodEffKey);
         renderAntimatterTelemetry(antimatterHall.stage, antimatterHall.lastAnnihEvent);
+        requestRender(60);
       });
     });
 
@@ -13064,6 +14541,7 @@
         document.querySelectorAll('#am-eff-chips .chip').forEach((c) => c.classList.toggle('active', c.dataset.amEff === nextEff));
         antimatterHall.setProductionScale(antimatterHall.prodScaleKey, nextEff);
         renderAntimatterTelemetry(antimatterHall.stage, antimatterHall.lastAnnihEvent);
+        requestRender(60);
       });
     });
 
@@ -13071,6 +14549,7 @@
       chip.addEventListener('click', () => {
         chip.classList.toggle('active');
         antimatterHall.setLayerVisibility(chip.dataset.amLayer, chip.classList.contains('active'));
+        requestRender(60);
       });
     });
 
@@ -13113,6 +14592,7 @@
       }
       if (ssaaPass) ssaaPass.clearColor = scene.background;
       syncBloomProfile();
+      requestRender(80);
     }
 
     function setDioramaTheme(theme) {
@@ -13127,6 +14607,7 @@
       complexHub.setTheme(theme);
       cavernView.setTheme(theme);
       applyVisualEnvironment();
+      syncUrlState();
     }
 
     document.querySelectorAll('[data-set-diorama-theme]').forEach((btn) => {
@@ -13178,6 +14659,7 @@
       } else {
         moveCameraTo('iso');
       }
+      syncUrlState();
     }
 
     document.querySelectorAll('[data-set-view]').forEach((btn) => {
@@ -13200,6 +14682,7 @@
         } else if (route === 'pb_alice') {
           complexHub.selectFacility('alice');
         }
+        requestRender(700);
       });
     });
 
@@ -13207,6 +14690,7 @@
       chip.addEventListener('click', () => {
         chip.classList.toggle('active');
         complexHub.setLayerVisibility(chip.dataset.cxLayer, chip.classList.contains('active'));
+        requestRender(60);
       });
     });
 
@@ -13294,7 +14778,16 @@
       btnMulti.classList.toggle('active', selectionMgr.multiSelectMode);
     });
 
-    controls.addEventListener('start', () => { state.cameraLerp = null; });
+    controls.addEventListener('start', () => {
+      state.cameraLerp = null;
+      requestRender(250);
+    });
+    controls.addEventListener('change', () => {
+      if (!isInsideAnimateUpdate) requestRender(120);
+    });
+    controls.addEventListener('end', () => {
+      requestRender(550);
+    });
 
     window.addEventListener('resize', () => {
       const w = window.innerWidth;
@@ -13309,10 +14802,11 @@
       positionRecPopover();
       updateRecFrameGuide();
       placeRecFloatPill();
+      requestRender(120);
     });
 
     // =========================================================================
-    // 13. DETERMINISTIC 60 FPS RENDER LOOP (dt Clamping)
+    // 13. ON-DEMAND / POWER-SAVE 60 FPS RENDER LOOP (0 GPU/CPU when Idle/Paused)
     // =========================================================================
     function refreshStatusChip(fpsValue = null) {
       const modeText = state.viewMode === 'complex'
@@ -13322,7 +14816,9 @@
           : state.viewMode === 'antimatter'
             ? 'ANTIMATTER'
             : state.reconMode.toUpperCase();
-      const fpsStr = fpsValue !== null ? `${fpsValue} FPS` : (statusChip.textContent.match(/\d+\s*FPS/)?.[0] || '60 FPS');
+      const fpsStr = !state.playing && fpsValue === 0
+        ? 'IDLE (0 FPS)'
+        : (fpsValue !== null ? `${fpsValue} FPS` : (statusChip.textContent.match(/\d+\s*FPS/)?.[0] || '60 FPS'));
       statusChip.textContent = `WebGL2 • ${aaLabel} • ${modeText} • ${fpsStr}`;
     }
 
@@ -13330,80 +14826,169 @@
       if (isMobileAAOnly) return;
       rebuildAAPipeline(Boolean(enable));
       syncBloomProfile();
-      refreshStatusChip();
+      refreshStatusChip(state.playing ? null : 0);
       if (persist) writePref(PREF_KEYS.ssaa, ssaaActive ? 'on' : 'off');
+      requestRender(100);
     }
 
     document.getElementById('btn-ssaa')?.addEventListener('click', () => {
       setSSAAEnabled(!ssaaActive, true);
     });
 
-    let lastTime = performance.now();
-    let fpsFrames = 0;
-    let fpsAccum = 0;
-
     function animate(now) {
-      requestAnimationFrame(animate);
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
+      rafId = 0;
+      if (document.hidden) return;
 
-      fpsFrames++;
-      fpsAccum += dt;
-      if (fpsAccum >= 0.75) {
-        const fps = Math.round(fpsFrames / fpsAccum);
-        refreshStatusChip(fps);
-        fpsFrames = 0;
-        fpsAccum = 0;
-      }
+      isAnimating = true;
+      renderRequestedInFrame = false;
 
-      if (state.viewMode === 'complex') {
-        complexHub.update(now * 0.001, camera, window.innerWidth, window.innerHeight);
-        branchMiniLab.render(now * 0.001);
-      } else if (state.viewMode === 'cavern') {
-        cavernView.update(dt, now * 0.001, camera, window.innerWidth, window.innerHeight, (p) => {
-          const pct = Math.round(p * 100);
-          sliderCvCrane.value = String(pct);
-          valCvCrane.textContent = `${pct}%`;
-        });
-      } else if (state.viewMode === 'antimatter') {
-        antimatterHall.update(dt, now * 0.001, camera, window.innerWidth, window.innerHeight);
-      } else if (state.playing) {
-        state.tGlobal += dt * 5.5 * state.speed;
-        if (state.tGlobal >= 24.0) {
-          state.tGlobal = 24.0;
-          state.playing = false;
-          updatePlayLabel();
+      let camMoved = false;
+      try {
+        const rawDt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
+        lastTime = now;
+        const dtSim = state.playing ? rawDt : 0;
+        if (state.playing) simElapsedSec += dtSim;
+
+        if (state.playing) {
+          fpsFrames++;
+          fpsAccum += rawDt;
+          if (fpsAccum >= 0.75) {
+            const fps = Math.round(fpsFrames / fpsAccum);
+            refreshStatusChip(fps);
+            fpsFrames = 0;
+            fpsAccum = 0;
+          }
+        } else {
+          fpsFrames = 0;
+          fpsAccum = 0;
         }
-        updateSimulationVisuals(state.tGlobal);
+
+        if (state.viewMode === 'complex') {
+          complexHub.update(simElapsedSec, camera, window.innerWidth, window.innerHeight);
+          branchMiniLab.render(simElapsedSec);
+        } else if (state.viewMode === 'cavern') {
+          cavernView.update(dtSim, simElapsedSec, camera, window.innerWidth, window.innerHeight, (p) => {
+            const pct = Math.round(p * 100);
+            sliderCvCrane.value = String(pct);
+            valCvCrane.textContent = `${pct}%`;
+          });
+        } else if (state.viewMode === 'antimatter') {
+          antimatterHall.update(dtSim, simElapsedSec, camera, window.innerWidth, window.innerHeight);
+        } else if (state.playing) {
+          state.tGlobal += rawDt * 5.5 * state.speed;
+          if (state.tGlobal >= 24.0) {
+            state.tGlobal = 24.0;
+            setPlaying(false, false);
+          }
+          updateSimulationVisuals(state.tGlobal);
+        }
+
+        if (state.cameraLerp) {
+          camera.position.lerp(state.cameraLerp.pos, Math.min(1, rawDt * 6.5));
+          controls.target.lerp(state.cameraLerp.target, Math.min(1, rawDt * 6.5));
+          if (camera.position.distanceTo(state.cameraLerp.pos) < 0.03) state.cameraLerp = null;
+        }
+
+        isInsideAnimateUpdate = true;
+        controls.update();
+        isInsideAnimateUpdate = false;
+
+        composer.render();
+        drawRecCropFrame(now);
+
+        camMoved =
+          camera.position.distanceToSquared(lastCamPos) > 1e-8
+          || controls.target.distanceToSquared(lastCamTarget) > 1e-8
+          || Math.abs(camera.quaternion.dot(lastCamQuat)) < 0.9999999;
+        lastCamPos.copy(camera.position);
+        lastCamTarget.copy(controls.target);
+        lastCamQuat.copy(camera.quaternion);
+      } finally {
+        isAnimating = false;
       }
 
-      if (state.cameraLerp) {
-        camera.position.lerp(state.cameraLerp.pos, Math.min(1, dt * 6.5));
-        controls.target.lerp(state.cameraLerp.target, Math.min(1, dt * 6.5));
-        if (camera.position.distanceTo(state.cameraLerp.pos) < 0.03) state.cameraLerp = null;
-      }
+      if (camMoved) idleSettleFrames = 0;
+      else idleSettleFrames++;
 
-      controls.update();
-      composer.render();
-      drawRecCropFrame(now);
+      const activeBurst = Boolean(state.cameraLerp) || isRecordingActive() || renderRequestedInFrame || now < wakeUntilPerf;
+      const needsContinue = state.playing || activeBurst || (camMoved || idleSettleFrames < 2);
+
+      if (needsContinue && !document.hidden) {
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      } else if (!state.playing) {
+        refreshStatusChip(0);
+      }
     }
 
-    // Initialize Application, Restore Saved Preferences & Seed 20 initial histogram samples
-    const savedLang = readPref(PREF_KEYS.lang, 'id');
-    const savedTheme = readPref(PREF_KEYS.dioramaTheme, 'daylight');
+    document.addEventListener('visibilitychange', () => {
+      audioEngine.syncActivityState(state.playing, document.hidden);
+      if (document.hidden) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        fpsFrames = 0;
+        fpsAccum = 0;
+      } else if (bootComplete) {
+        lastTime = performance.now();
+        requestRender(state.playing ? 0 : 120);
+      }
+    });
+
+    // Initialize Application, Restore Saved Preferences & Parse Optional Deep-Link URL Params
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramLang = urlParams.get('lang');
+    const paramTheme = urlParams.get('theme');
+    const paramMode = urlParams.get('mode');
+    const paramPreset = urlParams.get('preset');
+    const paramSite = urlParams.get('site');
+    const paramFacility = urlParams.get('facility');
+    const paramSample = urlParams.get('sample');
+    const paramView = urlParams.get('view');
+
+    const savedLang = (paramLang === 'en' || paramLang === 'id') ? paramLang : readPref(PREF_KEYS.lang, 'id');
+    const savedTheme = (paramTheme === 'dark' || paramTheme === 'daylight') ? paramTheme : readPref(PREF_KEYS.dioramaTheme, 'daylight');
     const savedRecAspect = readPref(PREF_KEYS.recAspect, 'full');
+    const savedRecFps = Number(readPref(PREF_KEYS.recFps, String(deviceTier === 'true-desktop' ? 60 : 30)));
     const savedSSAA = readPref(PREF_KEYS.ssaa, 'off');
     if (savedSSAA === 'on' && !isMobileAAOnly) setSSAAEnabled(true, false);
     else refreshStatusChip(60);
     setRecAspect(savedRecAspect, false);
+    setRecFps(savedRecFps === 30 || savedRecFps === 60 ? savedRecFps : (deviceTier === 'true-desktop' ? 60 : 30), false);
+    if (paramMode === 'truth' || paramMode === 'reco') state.reconMode = paramMode;
+    if (paramPreset && HIST_PRESET_CONFIG[paramPreset]) {
+      state.preset = paramPreset;
+      document.querySelectorAll('#preset-grid .preset-card').forEach((c) => {
+        c.classList.toggle('active', c.dataset.preset === paramPreset);
+      });
+      syncPhysicsRegimeUI();
+    }
     applyLanguage(savedLang === 'en' ? 'en' : 'id');
     setDioramaTheme(savedTheme === 'dark' ? 'dark' : 'daylight');
     const initCutRad = THREE.MathUtils.degToRad(state.cutawayDeg);
     detector.setCutawayAngle(initCutRad);
     lhcbDetector.setCutawayAngle(initCutRad);
     accumulateBatchEvents(20);
-    fireNewCollision();
-    requestAnimationFrame(animate);
+    if (paramSample === 'h4l' || paramSample === 'hyy') {
+      loadCernCandidate(paramSample, true);
+    } else {
+      fireNewCollision();
+    }
+    if (paramSite && CAVERN_SITES[paramSite]) {
+      cavernView.rebuildSite(paramSite);
+      document.querySelectorAll('#cv-site-grid .preset-card').forEach((c) => {
+        c.classList.toggle('active', c.dataset.cvSite === paramSite);
+      });
+    }
+    if (paramFacility && COMPLEX_FACILITIES[paramFacility]) {
+      complexHub.selectFacility(paramFacility);
+    }
+    if (paramView === 'complex' || paramView === 'cavern' || paramView === 'antimatter' || paramView === 'detector') {
+      setViewMode(paramView);
+    }
+    bootComplete = true;
+    updatePlayLabel();
+    requestRender();
   </script>
 </body>
 </html>
