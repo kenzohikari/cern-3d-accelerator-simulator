@@ -112,3 +112,20 @@ Because the simulator loads **Three.js `v0.165.0`** via ES Module `importmap` (`
 - **Clean View & Social Preview:** Added **Hide HUD** toggle (`HUD` button + `Z` / `Esc` shortcuts) across Desktop, Mobile Portrait, and Mobile Desktop Site; cropped `preview.png` (`1200×630`) with Open Graph & Twitter Card image metadata.
 - **Mobile & Desktop-Site UI Overhaul:** Frameless 2-row mobile header, shrink-fit collapsible parameter drawer, touch-friendly top pills, automatic portrait FOV widening (`46°` → `68°`), and collapsed-by-default object inspector accessed via a live `Info • <Selection>` pill.
 - **Cavern & Complex Diorama Upgrades:** Perforated concrete surface slab (`PX`/`PM` open vertical shafts), aligned crane girder, SX schematic mural, 3-story DAQ mezzanine, cutaway control room, animated bypass cyclists, unified Complex road/river/FR-CH border geography, 8 two-way animated vehicles, and AD/ELENA roof z-fighting fix.
+
+
+---
+
+## 📚 References & Credits
+
+### Scientific References
+- **Particle Data Group (PDG):** resonance and particle masses (H⁰, Z⁰, W±, t, J/ψ, B⁰) and decay constants. [pdg.lbl.gov](https://pdg.lbl.gov/)
+- **CERN Open Data Portal:** published Run 1 and Run 2 datasets that inspire the `H → 4ℓ` and `H → γγ` candidate events. [opendata.cern.ch](https://opendata.cern.ch/)
+- **CERN public pages:** LHC (27 km, Run 3 at 13.6 TeV), injector chain (LINAC 4/3, PSB, LEIR, PS, SPS), AD/ELENA antimatter cycle, ISOLDE, n_TOF, AWAKE, HiRadMat, and the FCC-hh study (91 km). [home.cern](https://home.cern/)
+- **Experiment collaborations:** public detector layouts and field parameters of CMS, ATLAS, ALICE, and LHCb. [cms.cern](https://cms.cern/), [atlas.cern](https://atlas.cern/), [alice-collaboration.web.cern.ch](https://alice-collaboration.web.cern.ch/), [lhcb-outreach.web.cern.ch](https://lhcb-outreach.web.cern.ch/)
+
+### Visual Credits
+- The **Daylight Diorama** palette and some scene elements (meadow and Jura slope colors, hot air balloon) are inspired by the illustration style of **Max Degtyarev** (reference: [The map of CERN and cutaway illustration of LHCb, r/CERN](https://www.reddit.com/r/CERN/comments/8xnwz1/the_map_of_cern_and_cutaway_illustration_of_lhcb/)). All geometry and textures in this project are generated procedurally, and no original artwork is embedded.
+
+### Disclaimer
+This is an independent educational project. It is **not** an official CERN product and is not affiliated with CERN or the LHC experiments. Collisions use a parametric relativistic 4-vector model with Gaussian detector smearing, not research-grade GEANT4/Pythia simulation or raw CERN Open Data `.root` streams.
