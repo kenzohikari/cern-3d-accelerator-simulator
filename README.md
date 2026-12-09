@@ -36,26 +36,26 @@ An interactive, **zero-build single-file HTML/WebGL2** 3D exploration and relati
   - Vertical geological & engineering cutaway featuring a **perforated concrete surface slab** with open **PX** & **PM** vertical shafts, **SX assembly/cryo halls** (`10` LHe silos, detector schematic mural, `5` spinning cooling tower fans, shuttle bus & parking), double-girder **overhead gantry crane hoist slider**, **UX Experimental Cavern**, radiation-shielded **US Service Cavern** (`1.9 K` cryo cold-box & 3-story DAQ mezzanine), cutaway control room, superconducting dipole tunnels, and **animated bypass cyclists**.
   - Supports **LHCb (Point 8)**, **CMS (Point 5)**, **ATLAS (Point 1)**, **ALICE (Point 2)**, and **FCC-hh Point PA (`−200 m` WHAT-IF)**.
 - **Level 3A: Antimatter Factory (`AD + ELENA + Penning Trap`)**
-  - Real-time 5-stage deceleration cycle: `26 GeV` PS protons → Iridium target → **AD (`182 m`)** (`3.5 GeV → 5.3 MeV`) → hexagonal **ELENA (`31 m`)** (`5.3 MeV → 100 keV`) → **ALPHA Penning-Malmberg Trap** (`< 0.5 K`) → p̄p wall annihilation pion/photon star (`1.877 GeV`).
+  - Real-time 5-stage deceleration cycle: `26 GeV` PS protons → Iridium target → **AD (`182 m`)** (`3.5 GeV/c / 2.7 GeV → 5.3 MeV`) → hexagonal **ELENA (`31 m`)** (`5.3 MeV → 100 keV`) → **ALPHA Penning-Malmberg Trap** (`< 0.5 K`) → p̄p wall annihilation pion/photon star (`1.877 GeV`).
   - `9` clickable components including **AEgIS**, **BASE**, **GBAR**, **Electron Cooler**, and **RF Decelerator**, plus an interactive **Antimatter Production Scale & What-If Energy Calculator**.
 - **Level 3B: 3D Collision Detector & Relativistic Reconstruction (`8` Presets)**
   - **Generator Truth vs. Detector Reco:** Compares exact generator 4-vectors against Gaussian detector smearing (<i>B</i><sub>z</sub>-dependent tracker sagitta resolution, ECAL/HCAL energy resolution, and two-zone solenoid + return-yoke bending), with 1-click toggling right on the Inspector **`TRUTH` / `RECO`** pill badge.
-  - **CERN Open Data Candidate Events:** Load pre-built `H → 4ℓ (Run 1)` (`2μ 2e`) or `H → γγ (Run 2)` candidate events styled after published CERN Open Data datasets with auto-selected signal tracks and reconstructed <i>m</i><sub>inv</sub> ≈ `125.1–125.3 GeV`.
-  - **Cylindrical Solenoid-Yoke Presets:** `H → γγ`, `H → ZZ* → 4ℓ`, `t t̄ + MET`, `Pb–Pb QGP` (`1,200+` hadrons + elliptic flow <i>v</i><sub>2</sub>), plus `25–100 TeV` / up to `12 T` **WHAT-IF** presets (`Z' → μ⁺μ⁻`, `Boosted t t̄`, `Pb–Pb FCC QGP` `1,800+` hadrons).
+  - **CERN Open Data Candidate Events:** Load pre-built `H → 4ℓ (Run 1)` (`2μ 2e`) or `H → γγ (Run 2)` candidate events styled after published CERN Open Data datasets with auto-selected signal tracks around generator <i>m</i><sub>inv</sub> = `125.1–125.3 GeV` (with Gaussian detector smearing in `Reco` mode).
+  - **Cylindrical Solenoid-Yoke Presets:** `H → γγ`, `H → ZZ* → 4ℓ`, `t t̄ + MET`, `Pb–Pb QGP` (`1,200` hadrons + elliptic flow <i>v</i><sub>2</sub>), plus `25–100 TeV` / up to `12 T` **WHAT-IF** presets (`Z' → μ⁺μ⁻`, `Boosted t t̄`, `Pb–Pb FCC QGP` `1,800+` hadrons).
   - **Dedicated 3D `LHCb` Forward Spectrometer:** `LHCb B⁰ → J/ψ K*⁰` preset swaps to a single-arm open spectrometer (**VELO** displaced secondary vertex → **RICH 1** → **4 Tm vertical <i>B</i><sub>y</sub> dipole** → **SciFi T1–T3** → **RICH 2** → planar **ECAL/HCAL** → **M2–M5 muon stations**).
   - Click up to `8` tracks to compute real-time invariant mass (<i>m</i><sub>inv</sub>), log events into the cumulative Truth/Reco histogram (`+50` batch simulator), and inspect the live **2D ρ–φ Transverse Mini-Map** with MET arrow.
 
 ---
 
 ## 📱 Responsive UI, Visual Engine & Recording
-- **Universal Play / Pause & Power-Save Idle Engine:** Pause/Play toggle (`Space` shortcut + floating bottom control across **Complex**, **Cavern**, **Antimatter**, and **Detector**) freezes simulation clocks and automatically halts the `requestAnimationFrame` + WebGL compositor loop (`0 FPS` / zero GPU & CPU draw) when paused or backgrounded via `visibilitychange`, waking seamlessly on camera orbit, slider adjustment, or tab focus.
+- **Universal Play / Pause & Power-Save Idle Engine:** Pause/Play toggle (`Space` shortcut + floating bottom control across **Complex**, **Cavern**, **Antimatter**, and **Detector**) freezes simulation clocks and automatically halts the `requestAnimationFrame` + WebGL compositor loop (`0 FPS` / zero WebGL render passes) when paused or backgrounded via `visibilitychange`, waking seamlessly on camera orbit, slider adjustment, or tab focus.
 - **Clean View, Fullscreen & Guide/Shortcuts:** One-tap **HUD** toggle (`Z` shortcut on desktop, overlap-safe floating pill on mobile) hides navigation bars, drawers, telemetry cards, and 3D labels; a top-bar **Fullscreen** toggle (`F`) expands the viewport; and the **Guide & Shortcuts** modal (`?`) provides 3D navigation tips alongside full desktop keyboard shortcuts across desktop and mobile.
 - **Data Sources & Physics Transparency Modal:** Built-in crisp-icon guide (`I` shortcut or Controls header button) explaining CERN public facility specs, Particle Data Group (PDG) masses, CMS/LHCb field parameters, and the distinction between parametric browser physics and research-grade GEANT4/Pythia simulations.
 - **URL Deep-Linking & Shareable Views:** Supports direct query parameters (`?view=cavern&site=cms`, `?view=detector&preset=lhcb_bdecay&mode=truth`, `?sample=h4l`, `?theme=dark&lang=en`) and a 1-click **Copy Current View Link** action in the Export dialog.
 - **Mobile & Desktop-Site Adaptive UX:**
   - **Mobile Portrait (`≤ 768 px`):** Frameless 2-row compact header, auto-hiding right HUD while the parameter drawer is open, and collapsed-by-default inspector/telemetry cards accessed cleanly via a live **`Info • <Selection>`** pill.
   - **Mobile Desktop Site:** Dedicated `mobile-desktop-site` layout with a shrink-fit collapsible parameter drawer, touch-friendly `38 px` top navigation pills, and automatic portrait vertical-FOV camera compensation (`46°` → up to `68°`).
-- **Daylight Architectural Diorama (`Complex` & `Cavern`):** Cutaway illustration styling powered by deterministic **2D fBm (Fractal Brownian Motion)** procedural PBR textures (`terrain`, `strata`, `concrete`, `cladding`, `asphalt`), `PCFSoftShadowMap` (`2048×2048`), crisp architectural outlines (`EdgesGeometry`), and **IndexedDB v2** (`stem-3d-sim-cache`) texture caching with `16×` anisotropy, toggleable anytime between **Daylight Diorama** and **Dark Blueprint**.
+- **Daylight Architectural Diorama (`Complex` & `Cavern`):** Cutaway illustration styling powered by deterministic **2D fBm (Fractal Brownian Motion)** procedural PBR textures (`terrain`, `strata`, `concrete`, `cladding`, `asphalt`), `PCFSoftShadowMap` (`2048×2048`), crisp architectural outlines (`EdgesGeometry`), and **IndexedDB v2** (`stem-3d-sim-cache`) texture caching with up to `16×` anisotropy, toggleable anytime between **Daylight Diorama** and **Dark Blueprint**.
 - **4-Tier Adaptive Anti-Aliasing:**
   - **Desktop (including touchscreen PCs):** `MSAA 4×` by default + live **`SSAA 2×`** toggle (automatically disposes previous compositor buffers and disables MSAA when active).
   - **Tablet / iPad:** `MSAA 2×` by default + **`SSAA 2×`** toggle.
@@ -100,13 +100,13 @@ Because the simulator loads **Three.js `v0.165.0`** via ES Module `importmap` (`
    # or
    python -m http.server 8000
    ```
-3. Open `http://localhost:8000/index_lhc.html` (or rename/alias to `index.html` when deploying to GitHub Pages) in any WebGL2-capable browser (Chrome, Edge, Firefox, Safari).
+3. Open `http://localhost:8000/` (serves `index.html`) in any WebGL2-capable browser (Chrome, Edge, Firefox, Safari).
 
 ---
 
 ## 🛠️ Tech Stack
 - **Rendering:** WebGL2, Three.js (`v0.165.0`), ACES Filmic Tone Mapping, `EffectComposer`, `UnrealBloomPass`, `SSAARenderPass`, `SMAAPass`, custom GLSL shaders.
-- **Physics & Math:** Relativistic `FourVector` Lorentz boosts, exact 2-body phase-space decays, Breit-Wigner resonance sampling, RK/analytical <i>B</i><sub>z</sub> helix & <i>B</i><sub>y</sub> vertical dipole integration.
+- **Physics & Math:** Relativistic `FourVector` Lorentz boosts, exact 2-body phase-space decays, Breit-Wigner resonance sampling, piecewise analytical <i>B</i><sub>z</sub> helix & <i>B</i><sub>y</sub> vertical dipole stepping.
 - **Storage & Media:** Procedural 2D fBm textures cached in **IndexedDB v2**, `localStorage` preferences, synchronous 2D proxy canvas capture, `MediaRecorder`, and EBML WebM `Duration` binary injection.
 
 ---
@@ -117,7 +117,7 @@ Because the simulator loads **Three.js `v0.165.0`** via ES Module `importmap` (`
 - **UI Polish, Guide Modal & Fullscreen Shortcuts:** Replaced pixelated Unicode/emoji glyphs (`ⓘ`, `⌨`, `✕`, `★`, `⇄`, `🔗`, `●`, `■`, `⋮⋮`) with crisp vector inline SVGs, styled custom thin scrollbars inside the rounded glass drawer/cards/modals, upgraded the `?` modal into **Guide & Shortcuts** (accessible on both desktop and mobile), and added top-bar **Fullscreen** (`F`) plus `M` (Truth/Reco), `I` (Data Sources), and `E` (Export) shortcuts.
 - **Recorder & Export UX Polish:** Added a selectable **`30 FPS` / `60 FPS`** recording toggle (`5–6 Mbps` at `60 FPS`), single-line REC popover header, and an auto-scrolling inline download confirmation bar in the Export modal.
 - **Physics Credibility & Shareability:** Added the **Data Sources & Physics Model** modal, embedded `H → 4ℓ` & `H → γγ` CERN Open Data-style candidate loader, tightened `LHCb B⁰` muon forward acceptance (`100%` reach `M2–M5` muon stations), added 1-click `TRUTH / RECO` badge switching, and introduced URL deep-linking (`?view=...&site=...&preset=...`) with a 1-click **Copy Link** export action.
-- **Clean View & Social Preview:** Added **Hide HUD** toggle (`HUD` button + `Z` / `Esc` shortcuts) across Desktop, Mobile Portrait, and Mobile Desktop Site; cropped `preview.png` (`1200×630`) with Open Graph & Twitter Card image metadata.
+- **Clean View & Social Preview:** Added **Hide HUD** toggle (`HUD` button + `Z` / `Esc` shortcuts) across Desktop, Mobile Portrait, and Mobile Desktop Site; `1200×630` `preview.png` with Open Graph & Twitter Card image metadata.
 - **Mobile & Desktop-Site UI Overhaul:** Frameless 2-row mobile header, shrink-fit collapsible parameter drawer, touch-friendly top pills, automatic portrait FOV widening (`46°` → `68°`), and collapsed-by-default object inspector accessed via a live `Info • <Selection>` pill.
 - **Cavern & Complex Diorama Upgrades:** Perforated concrete surface slab (`PX`/`PM` open vertical shafts), aligned crane girder, SX schematic mural, 3-story DAQ mezzanine, cutaway control room, animated bypass cyclists, unified Complex road/river/FR-CH border geography, 8 two-way animated vehicles, and AD/ELENA roof z-fighting fix.
 

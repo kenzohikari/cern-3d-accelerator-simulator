@@ -27,6 +27,7 @@
       }
     }
   </script>
+  <!-- ===== BAGIAN: STYLE CSS ===== -->
   <style>
     :root {
       --azure: #0A84FF;
@@ -2116,6 +2117,7 @@
       }
     }
 
+    /* ===== BAGIAN: STYLE COMPLEX HUB, CAVERN & ANTIMATTER ===== */
     /* =====================================================================
        PHASE 1, 2 & 3: COMPLEX HUB + CAVERN CUTAWAY + ANTIMATTER VIEW STYLES
        ===================================================================== */
@@ -2888,6 +2890,7 @@
     }
   </style>
 </head>
+<!-- ===== BAGIAN: STRUKTUR HTML & HUD ===== -->
 <body>
   <canvas id="webgl-canvas"></canvas>
   <div id="complex-labels" aria-hidden="false"></div>
@@ -3076,7 +3079,7 @@
         </button>
         <button class="preset-card" data-preset="heavy_ion">
           <strong>Pb–Pb QGP</strong>
-          <span data-i18n="presetHeavySub">1.200+ Hadron &amp; Elliptic Flow</span>
+          <span data-i18n="presetHeavySub">1.200 Hadron &amp; Elliptic Flow</span>
         </button>
         <button class="preset-card wide" data-preset="lhcb_bdecay">
           <div class="preset-card-head">
@@ -3326,7 +3329,7 @@
         <div class="am-stage-list" id="am-stage-list">
           <button class="am-stage-btn active" data-am-stage="0">
             <div><strong data-i18n="amSt0Title">1. Produksi Target Iridium</strong><span data-i18n="amSt0Sub">Proton 26 GeV PS → p̄</span></div>
-            <em class="am-stage-energy">3.5 GeV</em>
+            <em class="am-stage-energy">3.5 GeV/c</em>
           </button>
           <button class="am-stage-btn" data-am-stage="1">
             <div><strong data-i18n="amSt1Title">2. Deselerasi Cincin AD</strong><span data-i18n="amSt1Sub">182 m • Stochastic &amp; e⁻ Cooling</span></div>
@@ -3723,6 +3726,7 @@
     </div>
   </div>
 
+  <!-- ===== BAGIAN: SCRIPT MODULE UTAMA ===== -->
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -3733,6 +3737,7 @@
     import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
     import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
+    // ===== BAGIAN: BILINGUAL DICTIONARY =====
     // =========================================================================
     // 1. BILINGUAL DICTIONARY (ID / EN)
     // =========================================================================
@@ -3761,7 +3766,7 @@
         presetDiphotonSub: 'Higgs ke 2 Foton (125.1 GeV)',
         preset4lSub: 'Kanal Emas 2μ + 2e',
         presetTtbarSub: 'W→jj (HCAL), b-Jet & ν',
-        presetHeavySub: '1.200+ Hadron & Elliptic Flow',
+        presetHeavySub: '1.200 Hadron & Elliptic Flow',
         presetLhcbSub: 'Spektrometer 1 Arah: VELO Vertex, Dipol By & μ⁺μ⁻ K⁺π⁻',
         presetZprimeSub: 'Boson Berat 3.0 TeV (25–100 TeV)',
         presetBoostedTtbarSub: 'Top Fat-Jet & B-Dilasi (25–100 TeV)',
@@ -3956,7 +3961,7 @@
         amLblReqPower: 'Daya Kontinu',
         amLblReqEnergy: 'Energi / Bulan',
         amLblAnnihYield: 'Energi 2mc²',
-        antimatterNote: `<strong>Antimatter Factory:</strong> Proton 26 GeV PS menumbuk target iridium menghasilkan antiproton (3.5 GeV), diperlambat di <strong>AD (182 m)</strong> &amp; <strong>ELENA (31 m)</strong> hingga 100 keV, lalu dicampur positron di <strong>Penning Trap</strong> membentuk antihidrogen (H̄). Saat terlepas ke dinding, anihilasi p̄p melepaskan energi diam ≈ 1.877 GeV menjadi bintang pion &amp; foton.`,
+        antimatterNote: `<strong>Antimatter Factory:</strong> Proton 26 GeV PS menumbuk target iridium menghasilkan antiproton (3.5 GeV/c, ~2.7 GeV), diperlambat di <strong>AD (182 m)</strong> &amp; <strong>ELENA (31 m)</strong> hingga 100 keV, lalu dicampur positron di <strong>Penning Trap</strong> membentuk antihidrogen (H̄). Saat terlepas ke dinding, anihilasi p̄p melepaskan energi diam ≈ 1.877 GeV menjadi bintang pion &amp; foton.`,
         cvSecSite: 'Pilih Situs Eksperimen (Cutaway)',
         cvSiteLhcbSub: '−100 m • Forward Wedge',
         cvSiteCmsSub: '−100 m • Solenoid 14 kt',
@@ -4006,7 +4011,7 @@
         presetDiphotonSub: 'Higgs to 2 Photons (125.1 GeV)',
         preset4lSub: 'Golden Channel 2μ + 2e',
         presetTtbarSub: 'W→jj (HCAL), b-Jets & ν',
-        presetHeavySub: '1,200+ Hadrons & Elliptic Flow',
+        presetHeavySub: '1,200 Hadrons & Elliptic Flow',
         presetLhcbSub: 'Forward Spectrometer: VELO Vertex, By Dipole & μ⁺μ⁻ K⁺π⁻',
         presetZprimeSub: 'Heavy 3.0 TeV Boson (25–100 TeV)',
         presetBoostedTtbarSub: 'Collimated Top Fat-Jet (25–100 TeV)',
@@ -4201,7 +4206,7 @@
         amLblReqPower: 'Continuous Power',
         amLblReqEnergy: 'Energy / Month',
         amLblAnnihYield: '2mc² Yield',
-        antimatterNote: `<strong>Antimatter Factory:</strong> 26 GeV PS protons strike an iridium target producing 3.5 GeV antiprotons, decelerated in <strong>AD (182 m)</strong> &amp; <strong>ELENA (31 m)</strong> down to 100 keV, then mixed with positrons inside a <strong>Penning Trap</strong> to synthesize antihydrogen (H̄). On wall release, p̄p annihilation converts 2m_p ≈ 1.877 GeV into a curved pion &amp; photon star.`,
+        antimatterNote: `<strong>Antimatter Factory:</strong> 26 GeV PS protons strike an iridium target producing 3.5 GeV/c (~2.7 GeV) antiprotons, decelerated in <strong>AD (182 m)</strong> &amp; <strong>ELENA (31 m)</strong> down to 100 keV, then mixed with positrons inside a <strong>Penning Trap</strong> to synthesize antihydrogen (H̄). On wall release, p̄p annihilation converts 2m_p ≈ 1.877 GeV into a curved pion &amp; photon star.`,
         cvSecSite: 'Select Experiment Site (Cutaway)',
         cvSiteLhcbSub: '−100 m • Forward Wedge',
         cvSiteCmsSub: '−100 m • 14 kt Solenoid',
@@ -4231,6 +4236,7 @@
 
     let currentLang = 'id';
 
+    // ===== BAGIAN: INDEXEDDB PROCEDURAL TEXTURE CACHE =====
     // =========================================================================
     // 2. INDEXEDDB v2 PROCEDURAL TEXTURE CACHE (16x ANISOTROPY)
     // =========================================================================
@@ -4672,6 +4678,7 @@
       return c.toDataURL('image/png');
     }
 
+    // ===== BAGIAN: RELATIVISTIC PHYSICS & DETECTOR SMEARING =====
     // =========================================================================
     // 3. RELATIVISTIC PHYSICS & DETECTOR SMEARING ENGINE
     // =========================================================================
@@ -5184,6 +5191,7 @@
       }
     }
 
+    // ===== BAGIAN: EVENT GENERATOR (TRUTH + RECO) =====
     // =========================================================================
     // 4. MOMENTUM-BALANCED EVENT GENERATOR (DUAL TRUTH + RECO)
     // =========================================================================
@@ -5769,6 +5777,7 @@
       }
     }
 
+    // ===== BAGIAN: INVARIANT MASS HISTOGRAM =====
     // =========================================================================
     // 5. CUMULATIVE INVARIANT MASS HISTOGRAM (TRUTH vs RECO OVERLAY)
     // =========================================================================
@@ -5974,6 +5983,7 @@
       }
     }
 
+    // ===== BAGIAN: CUSTOM GLSL SHADERS =====
     // =========================================================================
     // 6. CUSTOM GLSL SHADERS (CUTAWAY DETECTOR, GLOWING TRACKS, BATCHED QGP)
     // =========================================================================
@@ -6135,6 +6145,7 @@
       });
     }
 
+    // ===== BAGIAN: 3D DETECTOR ASSEMBLY =====
     // =========================================================================
     // 7. 3D DETECTOR ASSEMBLY + BEAMLINE + CALORIMETER TOWERS (InstancedMesh)
     // =========================================================================
@@ -6415,6 +6426,7 @@
       }
     }
 
+    // ===== BAGIAN: 3D LHCb FORWARD SPECTROMETER =====
     // =========================================================================
     // 7B. PHASE 4 — DEDICATED 3D LHCb FORWARD SPECTROMETER ASSEMBLY
     // =========================================================================
@@ -6737,6 +6749,7 @@
       }
     }
 
+    // ===== BAGIAN: 2D TRANSVERSE VIEW =====
     // =========================================================================
     // 8. 2D TRANSVERSE VIEW (ρ–φ) & MET ARROW
     // =========================================================================
@@ -6875,6 +6888,7 @@
       }
     }
 
+    // ===== BAGIAN: TRACK SELECTION MANAGER =====
     // =========================================================================
     // 9. RAYCASTING TRACK SELECTION MANAGER
     // =========================================================================
@@ -7026,6 +7040,7 @@
       }
     }
 
+    // ===== BAGIAN: HYBRID WEB AUDIO ENGINE =====
     // =========================================================================
     // 9A2. HYBRID WEB AUDIO ENGINE (Default OFF + CERN Sonification + Recording)
     // =========================================================================
@@ -7395,6 +7410,7 @@
       }
     }
 
+    // ===== BAGIAN: 3D CERN & FCC COMPLEX HUB =====
     // =========================================================================
     // 9B. PHASE 1 — 3D CERN & FCC COMPLEX HUB (TUNNELS, SHAFTS, TERRAIN, BEAMS)
     // =========================================================================
@@ -7446,7 +7462,7 @@
       ad_elena: {
         id: 'ad_elena', name: 'Antimatter Factory (AD + ELENA)', short: 'AD / ELENA', badge: 'ANTIMATTER', category: 'antimatter',
         pos: [-2.35, -0.6, 7.25], camTarget: [-2.35, -0.3, 7.25], camOffset: [-4.2, 2.0, 4.8], labelPos: [-2.35, 1.35, 7.25],
-        year: '1999 / 2020', size: 'AD 182 m • ELENA 31 m', energy: '3.5 GeV → 100 keV', depth: 'Permukaan / −8 m',
+        year: '1999 / 2020', size: 'AD 182 m • ELENA 31 m', energy: '3.5 GeV/c → 100 keV', depth: 'Permukaan / −8 m',
         chain: 'LINAC 4 → BOOSTER → PS → Target → AD → ELENA',
         launchView: 'antimatter',
         desc: {
@@ -7566,7 +7582,7 @@
         }
       },
       airport: {
-        id: 'airport', name: 'Geneva Airport (GVA) — Perbatasan CH/FR', short: 'Geneva Airport', badge: 'GEO REF', category: 'surface',
+        id: 'airport', name: 'Geneva Airport (GVA) • Perbatasan CH/FR', short: 'Geneva Airport', badge: 'GEO REF', category: 'surface',
         pos: [9.2, 0.85, 2.3], camTarget: [9.2, 0.75, 2.3], camOffset: [5.4, 4.0, 5.6], labelPos: [9.2, 1.6, 2.3],
         year: '1920', size: 'Landasan 3.9 km', energy: 'Orientasi Skala', depth: 'Permukaan (Swiss)',
         chain: 'Perbatasan Swiss–Prancis • Tepat di sebelah LHCb (Point 8)',
@@ -8811,6 +8827,7 @@
       }
     }
 
+    // ===== BAGIAN: BRANCH MINI-LABS (AWAKE / ISOLDE / n_TOF) =====
     // =========================================================================
     // 9C. PHASE 4 — INTERACTIVE BRANCH MINI-LABS (AWAKE / ISOLDE / n_TOF)
     // =========================================================================
@@ -9101,6 +9118,7 @@
       }
     }
 
+    // ===== BAGIAN: CAVERN CUTAWAY ASSEMBLY =====
     // =========================================================================
     // 9D. PHASE 3 — SITE, SHAFT & CAVERN CUTAWAY ASSEMBLY (LEVEL 2 DIORAMA)
     // =========================================================================
@@ -10426,22 +10444,23 @@
       }
     }
 
+    // ===== BAGIAN: ANTIMATTER FACTORY ASSEMBLY =====
     // =========================================================================
     // 9C. PHASE 2 — ANTIMATTER FACTORY (AD + ELENA + PENNING TRAP + p̄p ANNIH.)
     // =========================================================================
     const AM_STAGES = [
       {
-        id: 0, badge: 'STAGE 1 • TARGET', kinE: '3.5 GeV', beta: '0.966 c', temp: '~10¹³ K', trapped: '0',
+        id: 0, badge: 'STAGE 1 • TARGET', kinE: '2.7 GeV', beta: '0.966 c', temp: '~10¹³ K', trapped: '0',
         desc: {
-          id: 'Berkas proton 26 GeV dari Proton Synchrotron (PS) menghantam target iridium dalam tanduk magnetik, menghasilkan pasangan proton–antiproton (p̄) pada 3.5 GeV.',
-          en: '26 GeV protons from the Proton Synchrotron (PS) strike an iridium target inside a magnetic horn, producing 3.5 GeV antiprotons (p̄).'
+          id: 'Berkas proton 26 GeV dari Proton Synchrotron (PS) menghantam target iridium dalam tanduk magnetik, menghasilkan pasangan proton–antiproton (p̄) pada momentum 3.5 GeV/c (energi kinetik ~2.7 GeV).',
+          en: '26 GeV protons from the Proton Synchrotron (PS) strike an iridium target inside a magnetic horn, producing 3.5 GeV/c (~2.7 GeV kinetic) antiprotons (p̄).'
         }
       },
       {
         id: 1, badge: 'STAGE 2 • AD 182 m', kinE: '5.3 MeV', beta: '0.106 c', temp: '~10¹⁰ K', trapped: '0',
         desc: {
-          id: 'Cincin AD (182 m) memperlambat antiproton dari 3.5 GeV ke 5.3 MeV sambil mendinginkan penyebaran momentum menggunakan Stochastic Cooling dan berkas Elektron Dingin.',
-          en: 'The 182 m AD ring decelerates antiprotons from 3.5 GeV to 5.3 MeV while shrinking beam spread via Stochastic Cooling and an Electron Cooler.'
+          id: 'Cincin AD (182 m) memperlambat antiproton dari 3.5 GeV/c (~2.7 GeV) ke 5.3 MeV sambil mendinginkan penyebaran momentum menggunakan Stochastic Cooling dan berkas Elektron Dingin.',
+          en: 'The 182 m AD ring decelerates antiprotons from 3.5 GeV/c (~2.7 GeV) to 5.3 MeV while shrinking beam spread via Stochastic Cooling and an Electron Cooler.'
         }
       },
       {
@@ -10528,8 +10547,8 @@
           en: [['Input Beam', '26 GeV p (PS)'], ['p̄ Yield Peak', '3.5 GeV/c'], ['Efficiency', '~1 p̄ / 10⁵ p'], ['Pulse Temp', '~2,000 K']]
         },
         desc: {
-          id: 'Batang iridium padat berdiameter 3 mm di dalam tanduk magnetik fokus tinggi; mengubah tumbukan proton PS menjadi berkas antiproton 3.5 GeV.',
-          en: 'Dense 3 mm iridium rod inside a pulsed magnetic horn; focuses secondary 3.5 GeV antiprotons produced by 26 GeV PS proton impacts.'
+          id: 'Batang iridium padat berdiameter 3 mm di dalam tanduk magnetik fokus tinggi; mengubah tumbukan proton PS menjadi berkas antiproton 3.5 GeV/c (~2.7 GeV).',
+          en: 'Dense 3 mm iridium rod inside a pulsed magnetic horn; focuses secondary 3.5 GeV/c (~2.7 GeV kinetic) antiprotons produced by 26 GeV PS proton impacts.'
         }
       },
       ad: {
@@ -10537,8 +10556,8 @@
         pos: [-2.0, 0.8, -3.7], targetPos: [-2.0, 0, -2.8], camOffset: [0.0, 6.2, 8.8], stageLink: 1,
         name: 'AD — Antiproton Decelerator', badge: '182 m RING',
         metrics: {
-          id: [['Energi', '3.5 GeV → 5.3 MeV'], ['Keliling', '182.4 m'], ['Durasi Siklus', '~110 detik'], ['Magnet', '24 Dipol + 58 Quad']],
-          en: [['Energy', '3.5 GeV → 5.3 MeV'], ['Circumference', '182.4 m'], ['Cycle Time', '~110 s'], ['Magnets', '24 Dipoles + 58 Quads']]
+          id: [['Energi', '2.7 GeV → 5.3 MeV'], ['Keliling', '182.4 m'], ['Durasi Siklus', '~110 detik'], ['Magnet', '24 Dipol + 58 Quad']],
+          en: [['Energy', '2.7 GeV → 5.3 MeV'], ['Circumference', '182.4 m'], ['Cycle Time', '~110 s'], ['Magnets', '24 Dipoles + 58 Quads']]
         },
         desc: {
           id: 'Sinkrotron deselerator utama (182 m) dengan Stochastic Cooling di lintasan utara untuk mengecilkan sebaran momentum sebelum pendinginan elektron.',
@@ -10724,8 +10743,8 @@
       const tw = reqMW / 1e6;
       if (reqMW < 900) {
         analogy = isId
-          ? `≈ ${(reqMW / 1000).toFixed(2)} reaktor nuklir 1 GW — namun ini batas ideal 100% (mustahil tanpa rugi-rugi).`
-          : `≈ ${(reqMW / 1000).toFixed(2)}× 1 GW nuclear reactor — strictly the impossible 100% lossless physics floor.`;
+          ? `≈ ${(reqMW / 1000).toFixed(2)} reaktor nuklir 1 GW, namun ini batas ideal 100% (mustahil tanpa rugi-rugi).`
+          : `≈ ${(reqMW / 1000).toFixed(2)}× 1 GW nuclear reactor (strictly the impossible 100% lossless physics floor).`;
       } else if (tw < 0.35) {
         const reactors = Math.round(reqMW / 1000);
         analogy = isId
@@ -10737,8 +10756,8 @@
           : `≈ ${((tw / 3.4) * 100).toFixed(0)}% of Earth’s entire electrical grid (~3.4 TW) nonstop!`;
       } else if (tw < 19) {
         analogy = isId
-          ? `≈ ${(tw / 3.4).toFixed(1)}× seluruh listrik global (~3.4 TW) — atau ${((tw / 19) * 100).toFixed(0)}% total energi primer manusia.`
-          : `≈ ${(tw / 3.4).toFixed(1)}× global electricity (~3.4 TW) — or ${((tw / 19) * 100).toFixed(0)}% of all human primary energy.`;
+          ? `≈ ${(tw / 3.4).toFixed(1)}× seluruh listrik global (~3.4 TW), atau ${((tw / 19) * 100).toFixed(0)}% total energi primer manusia.`
+          : `≈ ${(tw / 3.4).toFixed(1)}× global electricity (~3.4 TW), or ${((tw / 19) * 100).toFixed(0)}% of all human primary energy.`;
       } else if (tw < 1000) {
         analogy = isId
           ? `≈ ${(tw / 19).toFixed(1)}× seluruh energi primer peradaban Bumi (~${((tw / earthSolarTW) * 100).toFixed(2)}% sinar Matahari ke Bumi • skala Kardashev I).`
@@ -10749,8 +10768,8 @@
           : `≈ ${((tw / earthSolarTW) * 100).toFixed(0)}% of ALL sunlight striking planet Earth (173,000 TW)! Would take ~${(grams * 8.5e11).toExponential(1)} parallel AD rings.`;
       } else {
         analogy = isId
-          ? `≈ ${(tw / earthSolarTW).toFixed(0)}× SELURUH sinar Matahari yang jatuh ke Bumi — membutuhkan infrastruktur Dyson Swarm (Kardashev II)!`
-          : `≈ ${(tw / earthSolarTW).toFixed(0)}× ALL sunlight hitting Earth — requires a Dyson Swarm (Kardashev II civilization)!`;
+          ? `≈ ${(tw / earthSolarTW).toFixed(0)}× SELURUH sinar Matahari yang jatuh ke Bumi, membutuhkan infrastruktur Dyson Swarm (Kardashev II)!`
+          : `≈ ${(tw / earthSolarTW).toFixed(0)}× ALL sunlight hitting Earth, requiring a Dyson Swarm (Kardashev II civilization)!`;
       }
 
       return {
@@ -11453,6 +11472,7 @@
       }
     }
 
+    // ===== BAGIAN: APPLICATION BOOTSTRAP & POST-PROCESSING =====
     // =========================================================================
     // 10. MAIN APPLICATION BOOTSTRAP (WebGL2 + Adaptive AA + Bloom + OutputPass)
     // =========================================================================
@@ -12269,6 +12289,7 @@
       if (!isAnimating) requestRender(60);
     }
 
+    // ===== BAGIAN: EXPORT & VIDEO RECORDER ENGINE =====
     // =========================================================================
     // 11. COMPREHENSIVE EXPORT ENGINE (JSON, CSV, PNG, VIDEO, STANDALONE HTML)
     // =========================================================================
@@ -13508,6 +13529,7 @@
       if (act && typeof act.onConfirm === 'function') act.onConfirm();
     });
 
+    // ===== BAGIAN: UI EVENT BINDINGS & BILINGUAL ENGINE =====
     // =========================================================================
     // 12. UI EVENT BINDINGS, TRUTH/RECO SWITCHER & BILINGUAL ENGINE
     // =========================================================================
@@ -13963,6 +13985,7 @@
       updateSimulationVisuals(state.tGlobal);
     });
 
+    // ===== BAGIAN: COMPLEX HUB CONTROLLER & VIEW SWITCHING =====
     // =========================================================================
     // 12B. PHASE 1 — COMPLEX HUB CONTROLLER, RAYCASTING & VIEW SWITCHING
     // =========================================================================
@@ -14805,6 +14828,7 @@
       requestRender(120);
     });
 
+    // ===== BAGIAN: ON-DEMAND 60 FPS RENDER LOOP =====
     // =========================================================================
     // 13. ON-DEMAND / POWER-SAVE 60 FPS RENDER LOOP (0 GPU/CPU when Idle/Paused)
     // =========================================================================
